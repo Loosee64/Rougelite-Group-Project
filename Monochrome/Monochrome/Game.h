@@ -2,6 +2,7 @@
 /// @author Cialan Patterson
 /// @author Stephen Arthur (C00295678)
 /// @author Kacie Franklin (C00299407)
+/// @author RoBert McGregor (C00302210)
 /// @date April 2024
 /// </summary>
 #ifndef GAME_HPP
