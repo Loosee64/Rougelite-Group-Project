@@ -3,6 +3,7 @@
 /// IDAD/Games Games Design Big Project 2024
 /// 
 /// @author Cialan Patterson (C00297034)
+/// @author Stephen Arthur (C00295678)
 /// @date April 2024
 /// </summary>
 

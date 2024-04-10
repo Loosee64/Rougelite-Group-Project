@@ -1,5 +1,6 @@
 /// <summary>
 /// @author Cialan Patterson
+/// @author Stephen Arthur (C00295678)
 /// @date April 2024
 /// </summary>
 #ifndef GAME_HPP
