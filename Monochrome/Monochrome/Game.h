@@ -13,6 +13,7 @@
 /// Don't forget the endif at the bottom
 /// </summary>
 #include <SFML/Graphics.hpp>
+#include "Player.h"
 
 class Game
 {
