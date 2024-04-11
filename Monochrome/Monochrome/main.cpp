@@ -23,8 +23,9 @@
 #pragma comment(lib,"sfml-network.lib") 
 #endif 
 
-
 #include "Game.h"
+#include <random>
+#include <time.h>
 
 /// <summary>
 /// main enrtry point
@@ -32,6 +33,7 @@
 /// <returns>success or failure</returns>
 int main()
 {
+	srand(time(nullptr));
 	Game game;
 	game.run();
 
