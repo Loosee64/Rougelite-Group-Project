@@ -2,6 +2,14 @@
 #pragma once
 
 #include "SFML/Graphics.hpp"
+enum class Direction
+{
+	North,
+	South,
+	East,
+	West,
+};
+
 
 class Player
 {
@@ -15,12 +23,14 @@ class Player
 	int health = 2;
 	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
+	const int SCREEN_WIDTH = 800;
+	const int SCREEN_HEIGHT = 600;
 
 public:
 	Player();
 	void setupSprite();
-	void spriteDirection(int t_direction);
-	void move(int t_direction);
+	void spriteDirection(Direction t_direction);
+	void move(Direction t_direction);
 	void checkBorder();
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
