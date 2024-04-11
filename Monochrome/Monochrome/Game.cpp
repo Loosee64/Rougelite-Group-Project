@@ -8,7 +8,8 @@
 
 #include "Game.h"
 #include <iostream>
-
+#include <cstdlib>  // include support for randomizing
+#include <ctime>   // supports ctime function
 
 
 /// <summary>
@@ -114,6 +115,7 @@ void Game::render()
 	m_window.clear(sf::Color::White);
 	m_window.draw(m_welcomeMessage);
 	m_window.draw(m_logoSprite);
+	m_window.draw(detective.getSprite());
 	m_window.display();
 }
 

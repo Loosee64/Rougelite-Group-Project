@@ -27,6 +27,8 @@ public:
 
 private:
 
+	Player detective;
+
 	void processEvents();
 	void processKeys(sf::Event t_event);
 	void update(sf::Time t_deltaTime);
