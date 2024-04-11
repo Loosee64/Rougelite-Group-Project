@@ -101,6 +101,7 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
+
 	if (m_exitGame)
 	{
 		m_window.close();
@@ -121,6 +122,19 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		detective.move(Direction::East);
 	}
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	{
+		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(m_window));	
+		bullet.prepareFire(mousePos, detective.getPosition());
+	}
+	if (bullet.activeCheck())
+	{
+		bullet.fire(mousePos, detective.getPosition());
+	}
+	
+		
+
+	
 }
 
 /// <summary>
@@ -132,6 +146,7 @@ void Game::render()
 	m_window.draw(m_welcomeMessage);
 	m_window.draw(m_logoSprite);
 	m_window.draw(detective.getSprite());
+	m_window.draw(bullet.getSprite());
 	m_window.display();
 }
 
