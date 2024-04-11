@@ -20,7 +20,7 @@ class Player
 	sf::Vector2f m_location;
 	sf::Vector2f m_movement;
 	int speed;
-	int health = 2;
+	int health = 6;
 	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
 	const int SCREEN_WIDTH = 800;
@@ -29,7 +29,7 @@ class Player
 public:
 	Player();
 	void setupSprite();
-	void spriteDirection(Direction t_direction);
+//	void spriteDirection(Direction t_direction);
 	void move(Direction t_direction);
 	void checkBorder();
 	sf::Sprite getSprite();
@@ -38,5 +38,6 @@ public:
 	bool checkAlive();
 	void reset();
 	void setAlive();
+	void regenHealth();
 
 };

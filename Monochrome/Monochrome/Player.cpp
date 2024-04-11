@@ -15,36 +15,36 @@ Player::Player()
 
 void Player::setupSprite()
 {
-	if (!m_playerTexture.loadFromFile("ASSETS\\IMAGES\\player.png"))
+	if (!m_playerTexture.loadFromFile("ASSETS\\IMAGES\\Detective.png"))
 	{
 		std::cout << "player error\n";
 	}
 	m_sprite.setTexture(m_playerTexture);
 	m_sprite.setPosition(m_location);
 	m_sprite.setScale(2, 2);
-	m_sprite.setTextureRect(sf::IntRect{0, 0, 64, 64});
+	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
 }
 
-void Player::spriteDirection(Direction t_direction)
-{
-	switch (t_direction)
-	{
-	case Direction::South:
-		m_sprite.setTextureRect(sf::IntRect{0, 0, 64, 64});
-		break;
-	case Direction::West:
-		m_sprite.setTextureRect(sf::IntRect{0, 64, 64, 64});
-		break;
-	case Direction::East:
-		m_sprite.setTextureRect(sf::IntRect{0, 128, 64, 64});
-		break;
-	case Direction::North:
-		m_sprite.setTextureRect(sf::IntRect{0, 192, 64, 64});
-		break;
-	default:
-		break;
-	}
-}
+//void Player::spriteDirection(Direction t_direction)
+//{
+//	switch (t_direction)
+//	{
+//	case Direction::South:
+//		m_sprite.setTextureRect(sf::IntRect{0, 0, 64, 64});
+//		break;
+//	case Direction::West:
+//		m_sprite.setTextureRect(sf::IntRect{0, 64, 64, 64});
+//		break;
+//	case Direction::East:
+//		m_sprite.setTextureRect(sf::IntRect{0, 128, 64, 64});
+//		break;
+//	case Direction::North:
+//		m_sprite.setTextureRect(sf::IntRect{0, 192, 64, 64});
+//		break;
+//	default:
+//		break;
+//	}
+//}
 
 sf::Vector2f Player::getPosition()
 {
@@ -78,6 +78,14 @@ void Player::setAlive()
 	m_alive = true;
 }
 
+void Player::regenHealth()
+{
+	if (health <= 6)
+	{
+		health += 1;
+	}
+}
+
 void Player::move(Direction t_direction)
 {
 	switch (t_direction)
@@ -99,7 +107,7 @@ void Player::move(Direction t_direction)
 	}
 	m_sprite.setPosition(m_location);
 
-	spriteDirection(t_direction);
+	//spriteDirection(t_direction);
 	checkBorder();
 }
 
