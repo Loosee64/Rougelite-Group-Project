@@ -51,5 +51,6 @@ public:
 	void reset();
 	void setAlive();
 	void regenHealth();
-
+	void shootingDamage();
+	int getHealth();
 };

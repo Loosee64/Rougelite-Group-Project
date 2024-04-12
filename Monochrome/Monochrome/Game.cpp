@@ -107,8 +107,11 @@ void Game::update(sf::Time t_deltaTime)
 		m_window.close();
 	}
 	detective.update();
-	bullet.update(m_window, detective.getPosition());
-
+	bullet.update(m_window, detective.getPosition(), detective.getHealth());
+	if (bullet.getFrames() == 1)
+	{
+		detective.shootingDamage();
+	}
 	
 		
 

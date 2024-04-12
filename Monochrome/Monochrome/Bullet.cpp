@@ -13,20 +13,26 @@ Bullet::Bullet()
 	setupSprite();
 }
 
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
 {
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
+	
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60 && t_playerHealth > 1)
 	{
 		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
-		prepareFire(mousePos, t_playerPos);
+			prepareFire(mousePos, t_playerPos);
 		m_frames = 0;
 	}
 	if (activeCheck())
 	{
 		fire(mousePos, t_playerPos);
 	}
+	if (t_playerHealth == 1)
+	{
+		std::cout << "Low health";
+	}
+
 	m_frames++;
-	std::cout << m_frames << "\n";
+	//std::cout << m_frames << "\n";
 }
 
 void Bullet::setupSprite()
@@ -95,6 +101,11 @@ void Bullet::reset(sf::Vector2f t_playerPos)
 bool Bullet::activeCheck()
 {
 	return m_active;
+}
+
+int Bullet::getFrames()
+{
+	return m_frames;
 }
 
 

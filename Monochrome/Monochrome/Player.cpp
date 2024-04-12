@@ -32,6 +32,10 @@ void Player::update()
 	{
 		move(Direction::East);
 	}
+	if (!m_alive)
+	{
+		std::cout << "ding";
+	}
 }
 
 
@@ -107,6 +111,20 @@ void Player::regenHealth()
 	{
 		health += 1;
 	}
+}
+
+void Player::shootingDamage()
+{
+	health--;
+	if (health <= 0)
+	{
+		m_alive = false;
+	}
+}
+
+int Player::getHealth()
+{
+	return health;
 }
 
 void Player::move(Direction t_direction)
