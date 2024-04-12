@@ -29,16 +29,19 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
 	{
 		currentWeapon = Weapon::Revolver;
 		newWeapon(currentWeapon);
+		m_frames = 60;
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
 	{
 		currentWeapon = Weapon::Shotgun;
 		newWeapon(currentWeapon);
+		m_frames = 180;
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
 	{
 		currentWeapon = Weapon::Pipe;
 		newWeapon(currentWeapon);
+		m_frames = 30;
 	}
 	m_frames++;
 	std::cout << m_frames << "\n";
