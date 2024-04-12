@@ -32,6 +32,7 @@ void Player::update()
 	{
 		move(Direction::East);
 	}
+	
 }
 
 
