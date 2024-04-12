@@ -108,12 +108,7 @@ void Game::update(sf::Time t_deltaTime)
 		m_window.close();
 	}
 	detective.update();
-	bullet.update(m_window, detective.getPosition());
-
-	
-		
-
-	
+	bullet.update(m_window, detective.getPosition(), t_deltaTime);
 }
 
 /// <summary>

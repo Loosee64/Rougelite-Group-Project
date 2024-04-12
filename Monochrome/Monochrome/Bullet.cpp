@@ -13,9 +13,9 @@ Bullet::Bullet()
 	setupSprite();
 }
 
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time t_deltaTime)
 {
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= frameLimit)
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 	{
 		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
 		prepareFire(mousePos, t_playerPos);
@@ -23,28 +23,39 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
 	}
 	if (activeCheck())
 	{
-		fire(mousePos, t_playerPos);
+		fire(mousePos, t_playerPos, t_deltaTime);
 	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
+	if (!m_active)
 	{
-		currentWeapon = Weapon::Revolver;
-		newWeapon(currentWeapon);
-		m_frames = 60;
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
-	{
-		currentWeapon = Weapon::Shotgun;
-		newWeapon(currentWeapon);
-		m_frames = 180;
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
-	{
-		currentWeapon = Weapon::Pipe;
-		newWeapon(currentWeapon);
-		m_frames = 30;
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
+		{
+			currentWeapon = Weapon::Revolver;
+			newWeapon(currentWeapon);
+			m_frames = 60;
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
+		{
+			currentWeapon = Weapon::Shotgun;
+			newWeapon(currentWeapon);
+			m_frames = 180;
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
+		{
+			currentWeapon = Weapon::Pipe;
+			newWeapon(currentWeapon);
+			m_frames = 30;
+		}
 	}
 	m_frames++;
-	std::cout << m_frames << "\n";
+	//std::cout << m_frames << "\n";
+
+	/*m_degreesTarget = (static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)))-m_location;
+	m_degreesTarget -= m_degrees0;
+	angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
+	angle *= (180 / 3.14159);
+	angle -= 180;
+	angle *= -1;
+	std::cout << angle << "\n";*/
 }
 
 void Bullet::setupSprite()
@@ -71,10 +82,11 @@ void Bullet::setPosition(sf::Vector2f t_newPos)
 
 void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
+	m_sprite.setPosition(t_playerPos);
+	m_location = t_playerPos;
+
 	if (currentWeapon != Weapon::Pipe)
 	{
-		m_sprite.setPosition(t_playerPos);
-		m_location = t_playerPos;
 		m_velocity = t_target - m_location;
 		length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
 		m_velocity /= length;
@@ -82,22 +94,33 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 	}
 	if (currentWeapon == Weapon::Pipe)
 	{
-		m_sprite.setOrigin(48, 32);
-		m_location = t_playerPos;
-		m_sprite.setPosition(m_location);
+		m_degreesTarget = t_target - m_location;
+		m_degreesTarget -= m_degrees0;
+		angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
+		angle *= (180 / 3.14159);
+		angle -= 180;
+		angle *= -1;
+		m_curveStart = angle - 30;
+		m_curveEnd = angle + 30;
 	}
 
 	m_active = true;
 }
 
 
-void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
+void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time t_deltaTime)
 {
 	if (currentWeapon != Weapon::Pipe)
 	{
 		m_location = m_sprite.getPosition();
 		m_location += m_velocity;
 		m_sprite.setPosition(m_location);
+	}
+	else
+	{
+		//std::cout << "Rotating! \n\n";
+		std::cout << "Click angle: " << angle << "\n";
+		m_sprite.setRotation(m_curveStart + t_deltaTime.asSeconds() * (m_curveEnd - m_curveStart));
 	}
 
 	boundaryCheck();

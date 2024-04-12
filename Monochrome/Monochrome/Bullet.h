@@ -22,25 +22,29 @@ class Bullet
 	const int SCREEN_HEIGHT = 600;
 	float speed = 20;
 	int m_damagePoints = 2;
-	int angle;
+	float angle;
 
 	sf::Vector2f mousePos;
+	sf::Vector2f m_degrees0{0, 1};
+	sf::Vector2f m_degreesTarget;
+	float m_curveStart;
+	float m_curveEnd;
 	int m_frames{ 60 };
 	int frameLimit{ 60 };//frame count for the weapon cooldown
 
 	bool m_canInteract{ false };//bool for if the bullet can interact with an enemy or Player
 	bool m_active{ false }; //bool for if the bullet has been fired
 
-	Weapon currentWeapon = Weapon::Shotgun;
+	Weapon currentWeapon = Weapon::Pipe;
 
 public:
 	Bullet();
-	void update(sf::Window& t_window, sf::Vector2f t_playerPos);
+	void update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time t_deltaTime);
 	void setupSprite();
 	sf::Sprite getSprite();
 	void setPosition(sf::Vector2f t_newPos);
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
-	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
+	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time t_deltaTime);
 	void boundaryCheck();
 	void reset(sf::Vector2f t_playerPos);
 	bool activeCheck();
