@@ -4,14 +4,10 @@
 /// </summary>
 /// 
 #pragma once
+#include "Globals.h"
 #include "SFML/Graphics.hpp"
 
-enum class Weapon
-{
-	Revolver,
-	Shotgun,
-	Pipe,
-};
+
 
 class Bullet
 {
@@ -33,7 +29,7 @@ class Bullet
 	bool m_canInteract{ false };//bool for if the bullet can interact with an enemy or Player
 	bool m_active{ false }; //bool for if the bullet has been fired
 
-	Weapon currentWeapon = Weapon::Revolver;
+	Weapon currentWeapon = Weapon::Shotgun;
 
 public:
 	Bullet();

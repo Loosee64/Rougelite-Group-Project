@@ -25,6 +25,21 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
 	{
 		fire(mousePos, t_playerPos);
 	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
+	{
+		currentWeapon = Weapon::Revolver;
+		newWeapon(currentWeapon);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
+	{
+		currentWeapon = Weapon::Shotgun;
+		newWeapon(currentWeapon);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
+	{
+		currentWeapon = Weapon::Pipe;
+		newWeapon(currentWeapon);
+	}
 	m_frames++;
 	std::cout << m_frames << "\n";
 }
@@ -66,11 +81,14 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 
 void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
-	m_location = m_sprite.getPosition();
-	m_location += m_velocity;
-	m_sprite.setPosition(m_location);
+	if (currentWeapon != Weapon::Pipe)
+	{
+		m_location = m_sprite.getPosition();
+		m_location += m_velocity;
+		m_sprite.setPosition(m_location);
 
-	boundaryCheck();
+		boundaryCheck();
+	}
 }
 
 void Bullet::boundaryCheck()
@@ -106,7 +124,7 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_damagePoints = 2;
 		break;
 	case Weapon::Shotgun:
-		m_sprite.setScale(1.5, 1.5);
+		m_sprite.setScale(2, 2);
 		m_damagePoints = 6;
 		break;
 	case Weapon::Pipe:

@@ -15,6 +15,7 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Bullet.h"
+#include "Globals.h"
 
 class Game
 {

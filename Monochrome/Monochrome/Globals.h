@@ -6,3 +6,11 @@
 /// @author RoBert McGregor (C00302210)
 /// @date April 2024
 /// </summary>
+
+enum class Weapon
+{
+	Revolver,
+	Shotgun,
+	Pipe,
+};
+
