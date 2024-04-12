@@ -36,6 +36,13 @@ void Player::update()
 	{
 		std::cout << "ding";
 	}
+	if (m_frames >= 180 && health < 6 && health > 0)
+	{
+		m_frames = 0;
+		regenHealth();
+		std::cout << health << "\n";
+	}
+	m_frames++;
 }
 
 
@@ -107,7 +114,7 @@ void Player::setAlive()
 
 void Player::regenHealth()
 {
-	if (health <= 6)
+	if (health < 6)
 	{
 		health += 1;
 	}
