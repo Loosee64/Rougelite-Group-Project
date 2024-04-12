@@ -15,7 +15,7 @@ Bullet::Bullet()
 
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
 {
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= frameLimit)
 	{
 		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
 		prepareFire(mousePos, t_playerPos);
@@ -122,14 +122,17 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	case Weapon::Revolver:
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 2;
+		frameLimit = 60;
 		break;
 	case Weapon::Shotgun:
 		m_sprite.setScale(2, 2);
 		m_damagePoints = 6;
+		frameLimit = 180;
 		break;
 	case Weapon::Pipe:
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 1;
+		frameLimit = 30;
 		break;
 	default:
 		break;

@@ -25,6 +25,7 @@ class Bullet
 
 	sf::Vector2f mousePos;
 	int m_frames{ 60 };
+	int frameLimit{ 60 };//frame count for the weapon cooldown
 
 	bool m_canInteract{ false };//bool for if the bullet can interact with an enemy or Player
 	bool m_active{ false }; //bool for if the bullet has been fired
