@@ -13,9 +13,9 @@ Bullet::Bullet()
 	setupSprite();
 }
 
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time t_deltaTime)
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_deltaTime)
 {
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= frameLimit)
 	{
 		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
 		prepareFire(mousePos, t_playerPos);
@@ -49,28 +49,16 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time t_d
 	m_frames++;
 	//std::cout << m_frames << "\n";
 
-	/*m_degreesTarget = (static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)))-m_location;
-	m_degreesTarget -= m_degrees0;
-	angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
-	angle *= (180 / 3.14159);
-	angle -= 180;
-	angle *= -1;
-	std::cout << angle << "\n";*/
 }
 
 void Bullet::setupSprite()
 {
-
-
-	if (!m_texture.loadFromFile("ASSETS\\IMAGES\\bullet.png"))
-	{
-		std::cout << "bullet error\n";
-	}
-	m_sprite.setTexture(m_texture);
 	m_sprite.setPosition(m_location);
+	m_sprite.setFillColor(sf::Color::Blue);
+	m_sprite.setRadius(10);
 }
 
-sf::Sprite Bullet::getSprite()
+sf::CircleShape Bullet::getSprite()
 {
 	return m_sprite;
 }
@@ -92,23 +80,24 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 		m_velocity /= length;
 		m_velocity *= speed;
 	}
-	if (currentWeapon == Weapon::Pipe)
+	if (currentWeapon == Weapon::Pipe) //Assisted by Rob
 	{
 		m_degreesTarget = t_target - m_location;
 		m_degreesTarget -= m_degrees0;
 		angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
 		angle *= (180 / 3.14159);
-		angle -= 180;
+		angle -= 270;
 		angle *= -1;
-		m_curveStart = angle - 30;
-		m_curveEnd = angle + 30;
+		m_curveStart = angle - 50;
+		m_curveEnd = angle + 50;
+		lerpy = 0;
 	}
 
 	m_active = true;
 }
 
 
-void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time t_deltaTime)
+void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time &t_deltaTime)
 {
 	if (currentWeapon != Weapon::Pipe)
 	{
@@ -116,11 +105,18 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time t_de
 		m_location += m_velocity;
 		m_sprite.setPosition(m_location);
 	}
-	else
+	else //Assisted by Rob
 	{
-		//std::cout << "Rotating! \n\n";
-		std::cout << "Click angle: " << angle << "\n";
-		m_sprite.setRotation(m_curveStart + t_deltaTime.asSeconds() * (m_curveEnd - m_curveStart));
+		if (lerpy <= m_curveEnd) 
+		{
+			lerpy = m_curveStart + ((m_frames / 60.0f) * 5) * (m_curveEnd - m_curveStart);
+		}
+		m_sprite.setRotation(lerpy);
+		m_sprite.setPosition(t_playerPos);
+		if (lerpy > m_curveEnd)
+		{
+			reset();
+		}
 	}
 
 	boundaryCheck();
@@ -130,19 +126,18 @@ void Bullet::boundaryCheck()
 {
 	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
 	{
-		m_velocity.x = 0;
-		m_active = false;
+		reset();
 	}
 	if (m_location.y > SCREEN_HEIGHT + 232 || m_location.y < 0)
 	{
-		m_active = false;
+		reset();
 	}
 }
 
-void Bullet::reset(sf::Vector2f t_playerPos)
+void Bullet::reset()
 {
 	m_active = false;
-	m_sprite.setPosition(200, 300); // (10000, 10000);
+	m_sprite.setPosition(10000, 10000); // (10000, 10000);
 }
 
 bool Bullet::activeCheck()
@@ -158,16 +153,19 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 2;
 		frameLimit = 60;
+		m_sprite.setOrigin(1, 1);
 		break;
 	case Weapon::Shotgun:
 		m_sprite.setScale(2, 2);
 		m_damagePoints = 6;
 		frameLimit = 180;
+		m_sprite.setOrigin(1, 1);
 		break;
 	case Weapon::Pipe:
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 1;
 		frameLimit = 30;
+		m_sprite.setOrigin(100, 1);
 		break;
 	default:
 		break;

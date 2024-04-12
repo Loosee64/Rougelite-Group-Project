@@ -13,7 +13,7 @@ class Bullet
 {
 	float m_speed;
 	float m_length;
-	sf::Sprite m_sprite;
+	sf::CircleShape m_sprite;
 	sf::Texture m_texture;
 	sf::Vector2f m_location;
 	sf::Vector2f m_velocity;
@@ -31,22 +31,23 @@ class Bullet
 	float m_curveEnd;
 	int m_frames{ 60 };
 	int frameLimit{ 60 };//frame count for the weapon cooldown
+	float lerpy;
 
 	bool m_canInteract{ false };//bool for if the bullet can interact with an enemy or Player
 	bool m_active{ false }; //bool for if the bullet has been fired
 
-	Weapon currentWeapon = Weapon::Pipe;
+	Weapon currentWeapon = Weapon::Revolver;
 
 public:
 	Bullet();
-	void update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time t_deltaTime);
+	void update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_deltaTime);
 	void setupSprite();
-	sf::Sprite getSprite();
+	sf::CircleShape getSprite();
 	void setPosition(sf::Vector2f t_newPos);
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
-	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time t_deltaTime);
+	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time &t_deltaTime);
 	void boundaryCheck();
-	void reset(sf::Vector2f t_playerPos);
+	void reset();
 	bool activeCheck();
 	void newWeapon(Weapon t_newWeapon);
 };
