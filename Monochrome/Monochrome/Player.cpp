@@ -1,4 +1,7 @@
-
+/// <summary> 
+/// @author Stephen Arthur (C00295678)
+/// @date April 2024
+/// </summary>
 
 #include "Player.h"   // include Player header file
 #include <iostream>
@@ -9,6 +12,26 @@ Player::Player()
 	speed = 5;
 	m_location = sf::Vector2f{ 200,200 };
 	setupSprite();
+}
+
+void Player::update()
+{
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+	{
+		move(Direction::North);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+	{
+		move(Direction::South);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+	{
+		move(Direction::West);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+	{
+		move(Direction::East);
+	}
 }
 
 

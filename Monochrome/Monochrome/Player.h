@@ -1,3 +1,8 @@
+/// <summary> 
+/// @author Stephen Arthur (C00295678)
+/// @date April 2024
+/// </summary>
+
 // Player class declaration
 #pragma once
 
@@ -10,6 +15,12 @@ enum class Direction
 	West,
 };
 
+enum class Weapon
+{
+	Revolver,
+	Shotgun,
+	Pipe,
+};
 
 class Player
 {
@@ -28,6 +39,7 @@ class Player
 
 public:
 	Player();
+	void update();
 	void setupSprite();
 //	void spriteDirection(Direction t_direction);
 	void move(Direction t_direction);

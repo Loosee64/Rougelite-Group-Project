@@ -1,3 +1,8 @@
+/// <summary> 
+/// @author Stephen Arthur (C00295678)
+/// @date April 2024
+/// </summary>
+
 #include "Bullet.h"
 #include <iostream>
 
@@ -6,6 +11,22 @@ Bullet::Bullet()
 	m_location = sf::Vector2f(200, 300); // sf::Vector2f{10000, 10000 };
 	m_speed = 5;
 	setupSprite();
+}
+
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos)
+{
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
+	{
+		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
+		prepareFire(mousePos, t_playerPos);
+		m_frames = 0;
+	}
+	if (activeCheck())
+	{
+		fire(mousePos, t_playerPos);
+	}
+	m_frames++;
+	std::cout << m_frames << "\n";
 }
 
 void Bullet::setupSprite()
@@ -18,12 +39,6 @@ void Bullet::setupSprite()
 	}
 	m_sprite.setTexture(m_texture);
 	m_sprite.setPosition(m_location);
-	//m_sprite.setOrigin(235, 200);
-
-
-
-
-
 }
 
 sf::Sprite Bullet::getSprite()
@@ -38,8 +53,6 @@ void Bullet::setPosition(sf::Vector2f t_newPos)
 
 void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
-	float speed = 20;
-
 	m_sprite.setPosition(t_playerPos);
 	m_location = t_playerPos;
 	m_velocity = t_target - m_location;

@@ -106,31 +106,9 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		m_window.close();
 	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
-	{
-		detective.move(Direction::North);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
-	{
-		detective.move(Direction::South);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
-	{
-		detective.move(Direction::West);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
-	{
-		detective.move(Direction::East);
-	}
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
-	{
-		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(m_window));	
-		bullet.prepareFire(mousePos, detective.getPosition());
-	}
-	if (bullet.activeCheck())
-	{
-		bullet.fire(mousePos, detective.getPosition());
-	}
+	detective.update();
+	bullet.update(m_window, detective.getPosition());
+
 	
 		
 

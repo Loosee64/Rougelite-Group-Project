@@ -48,6 +48,7 @@ private:
 
 	sf::Vector2f mousePos;
 
+	int m_frames{ 60 };
 };
 
 #endif // !GAME_HPP
