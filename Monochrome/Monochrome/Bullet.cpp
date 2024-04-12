@@ -68,12 +68,21 @@ void Bullet::setPosition(sf::Vector2f t_newPos)
 
 void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
-	m_sprite.setPosition(t_playerPos);
-	m_location = t_playerPos;
-	m_velocity = t_target - m_location;
-	length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
-	m_velocity /= length;
-	m_velocity *= speed;
+	if (currentWeapon != Weapon::Pipe)
+	{
+		m_sprite.setPosition(t_playerPos);
+		m_location = t_playerPos;
+		m_velocity = t_target - m_location;
+		length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
+		m_velocity /= length;
+		m_velocity *= speed;
+	}
+	if (currentWeapon == Weapon::Pipe)
+	{
+		m_sprite.setOrigin(48, 32);
+		m_location = t_playerPos;
+		m_sprite.setPosition(m_location);
+	}
 
 	m_active = true;
 }
@@ -86,9 +95,9 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 		m_location = m_sprite.getPosition();
 		m_location += m_velocity;
 		m_sprite.setPosition(m_location);
-
-		boundaryCheck();
 	}
+
+	boundaryCheck();
 }
 
 void Bullet::boundaryCheck()

@@ -22,6 +22,7 @@ class Bullet
 	const int SCREEN_HEIGHT = 600;
 	float speed = 20;
 	int m_damagePoints = 2;
+	int angle;
 
 	sf::Vector2f mousePos;
 	int m_frames{ 60 };
