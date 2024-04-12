@@ -15,12 +15,7 @@ enum class Direction
 	West,
 };
 
-enum class Weapon
-{
-	Revolver,
-	Shotgun,
-	Pipe,
-};
+
 
 class Player
 {
@@ -36,6 +31,8 @@ class Player
 	bool m_alive{ true };
 	const int SCREEN_WIDTH = 800;
 	const int SCREEN_HEIGHT = 600;
+
+
 
 public:
 	Player();

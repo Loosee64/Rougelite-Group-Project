@@ -97,5 +97,26 @@ bool Bullet::activeCheck()
 	return m_active;
 }
 
+void Bullet::newWeapon(Weapon t_newWeapon)
+{
+	switch (t_newWeapon)
+	{
+	case Weapon::Revolver:
+		m_sprite.setScale(1, 1);
+		m_damagePoints = 2;
+		break;
+	case Weapon::Shotgun:
+		m_sprite.setScale(1.5, 1.5);
+		m_damagePoints = 6;
+		break;
+	case Weapon::Pipe:
+		m_sprite.setScale(1, 1);
+		m_damagePoints = 1;
+		break;
+	default:
+		break;
+	}
+}
+
 
 

@@ -6,6 +6,13 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 
+enum class Weapon
+{
+	Revolver,
+	Shotgun,
+	Pipe,
+};
+
 class Bullet
 {
 	float m_speed;
@@ -18,12 +25,15 @@ class Bullet
 	const int SCREEN_WIDTH = 800;
 	const int SCREEN_HEIGHT = 600;
 	float speed = 20;
+	int m_damagePoints = 2;
 
 	sf::Vector2f mousePos;
 	int m_frames{ 60 };
 
 	bool m_canInteract{ false };//bool for if the bullet can interact with an enemy or Player
 	bool m_active{ false }; //bool for if the bullet has been fired
+
+	Weapon currentWeapon = Weapon::Revolver;
 
 public:
 	Bullet();
@@ -36,5 +46,6 @@ public:
 	void boundaryCheck();
 	void reset(sf::Vector2f t_playerPos);
 	bool activeCheck();
+	void newWeapon(Weapon t_newWeapon);
 };
 
