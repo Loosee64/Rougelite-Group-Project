@@ -1,6 +1,10 @@
-///<summary>
+/// <summary> 
 /// @author Cialan Patterson (C00297034)
-///</summary>
+/// @author Stephen Arthur (C00295678)
+/// @author Kacie Franklin (C00299407)
+/// @author RoBert McGregor (C00302210)
+/// @date April 2024
+/// </summary>
 #pragma once
 
 const int MAX_COL = 10; // number of columns in room array (roomPos.x)

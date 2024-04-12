@@ -12,11 +12,14 @@
 /// same as #pragma once
 /// Don't forget the endif at the bottom
 /// </summary>
-#include <SFML/Graphics.hpp>7
+
+#include <SFML/Graphics.hpp>
 #include <random>
 #include <time.h>
 #include "RoomGen.h"
 #include "Globals.h"
+#include "Player.h"
+#include "Bullet.h"
 
 class Game
 {
