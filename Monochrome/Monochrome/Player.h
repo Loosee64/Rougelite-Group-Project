@@ -1,5 +1,6 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
 
@@ -7,13 +8,7 @@
 #pragma once
 
 #include "SFML/Graphics.hpp"
-enum class Direction
-{
-	North,
-	South,
-	East,
-	West,
-};
+#include "Globals.h"
 
 enum class Weapon
 {

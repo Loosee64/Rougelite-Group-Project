@@ -19,18 +19,28 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Blinker.cpp" />
+    <ClCompile Include="Crawler.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Eyeris.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Giant.cpp" />
     <ClCompile Include="main.cpp" />
-	<ClCompile Include="Player.cpp" />
-	<ClCompile Include="Bullet.cpp" />
-	<ClCompile Include="RoomGen.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="RoomGen.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Blinker.h" />
+    <ClInclude Include="Crawler.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Eyeris.h" />
     <ClInclude Include="Game.h" />
-	<ClInclude Include="Player.h" />
-	<ClInclude Include="Bullet.h" />
-	<ClInclude Include="RoomGen.h" />
-	<ClInclude Include="Globals.h" />
+    <ClInclude Include="Giant.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="RoomGen.h" />
+    <ClInclude Include="Globals.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">
