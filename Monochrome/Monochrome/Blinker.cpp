@@ -5,11 +5,31 @@ Blinker::Blinker()
 {
 	m_texture.loadFromFile("ASSETS/IMAGES/Blinker.png");
 	m_sprite.setTexture(m_texture);
+	m_sprite.setOrigin(0.f, m_sprite.getGlobalBounds().height);
 	m_sprite.scale(2.f, 2.f);
 	m_location = {600.f, 600.f};
+	m_sprite.setPosition(m_location);
+}
+
+void Blinker::update()
+{
+	animate();
 }
 
 void Blinker::animate()
 {
-
+	m_idling++;
+	if (m_idling > 30)
+	{
+		m_idleUp = !m_idleUp;
+		m_idling = 0;
+	}
+	if (m_idleUp)
+	{
+		m_sprite.setScale(2.f, 2.f);
+	}
+	else
+	{
+		m_sprite.setScale(2.f, 1.5f);
+	}
 }

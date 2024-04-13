@@ -118,6 +118,7 @@ void Game::update(sf::Time t_deltaTime)
 	if (blinker.getHitBox().intersects(detective.getHitBox())) {
 		detective.damage();
 	}
+	blinker.update();
 }
 
 /// <summary>
