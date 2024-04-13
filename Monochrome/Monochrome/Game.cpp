@@ -115,6 +115,9 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		detective.shootingDamage();
 	}
+	if (blinker.getHitBox().intersects(detective.getHitBox())) {
+		detective.damage();
+	}
 }
 
 /// <summary>
@@ -128,6 +131,7 @@ void Game::render()
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
+	m_window.draw(blinker.getBody());
 	m_window.display();
 }
 

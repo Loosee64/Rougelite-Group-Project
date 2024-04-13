@@ -5,6 +5,7 @@
 /// 
 #pragma once
 #include "SFML/Graphics.hpp"
+#include "Globals.h"
 
 class Bullet
 {
@@ -15,8 +16,6 @@ class Bullet
 	sf::Vector2f m_location;
 	sf::Vector2f m_velocity;
 	float length;
-	const int SCREEN_WIDTH = 800;
-	const int SCREEN_HEIGHT = 600;
 	float speed = 20;
 
 	sf::Vector2f mousePos;

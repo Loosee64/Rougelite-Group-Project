@@ -16,6 +16,7 @@ enum class Weapon
 	Shotgun,
 	Pipe,
 };
+const int SPRITE_WIDTH = 64;
 
 class Player
 {
@@ -28,17 +29,14 @@ class Player
 	int speed;
 	int health = 6;
 	int m_frames = 0;
-	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
-	const int SCREEN_WIDTH = 800;
-	const int SCREEN_HEIGHT = 600;
 
 public:
 	Player();
 	void update();
 	void setupSprite();
 //	void spriteDirection(Direction t_direction);
-	void move(Direction t_direction);
+	sf::Vector2f move(Direction t_direction);
 	void checkBorder();
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
@@ -49,4 +47,5 @@ public:
 	void regenHealth();
 	void shootingDamage();
 	int getHealth();
+	sf::FloatRect getHitBox();
 };

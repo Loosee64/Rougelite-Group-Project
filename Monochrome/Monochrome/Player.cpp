@@ -1,5 +1,6 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
 
@@ -16,22 +17,37 @@ Player::Player()
 
 void Player::update()
 {
+	float normalise = 0.f;
+	sf::Vector2f moveAmount{ 0.f, 0.f };
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 	{
-		move(Direction::North);
+		moveAmount += move(Direction::North);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 	{
-		move(Direction::South);
+		moveAmount += move(Direction::South);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
 	{
-		move(Direction::West);
+		moveAmount += move(Direction::West);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 	{
-		move(Direction::East);
+		moveAmount += move(Direction::East);
 	}
+	if (moveAmount == sf::Vector2f{ 0.f, 0.f }) 
+	{
+		m_frames++;
+	}
+	else
+	{
+		normalise = float(speed) / sqrtf((moveAmount.x * moveAmount.x) + (moveAmount.y * moveAmount.x));
+		moveAmount = normalise * moveAmount;
+		m_location += sf::Vector2f(moveAmount);
+		m_sprite.setPosition(m_location);
+		checkBorder();
+	}
+
 	if (!m_alive)
 	{
 		std::cout << "ding";
@@ -42,7 +58,7 @@ void Player::update()
 		regenHealth();
 		std::cout << health << "\n";
 	}
-	m_frames++;
+	
 }
 
 
@@ -88,7 +104,7 @@ sf::Vector2f Player::getPosition()
 void Player::damage()
 {
 	health--;
-	m_location = { 750, 400 };
+	m_location = { 750.f, 400.f };
 	if (health <= 0)
 	{
 		m_alive = false;
@@ -102,7 +118,7 @@ bool Player::checkAlive()
 
 void Player::reset()
 {
-	m_location = sf::Vector2f{ 718,368 };
+	m_location = sf::Vector2f{ 718.f,368.f };
 	health = 10;
 	m_sprite.setPosition(m_location);
 }
@@ -134,29 +150,34 @@ int Player::getHealth()
 	return health;
 }
 
-void Player::move(Direction t_direction)
+sf::FloatRect Player::getHitBox()
 {
+	sf::FloatRect bounds = m_sprite.getGlobalBounds();
+	return bounds;
+}
+
+sf::Vector2f Player::move(Direction t_direction)
+{
+	sf::Vector2f movement = { 0.f, 0.f };
 	switch (t_direction)
 	{
 	case Direction::West:
-		m_location.x -= speed;
+		movement.x--;
 		break;
 	case Direction::East:
-		m_location.x += speed;
+		movement.x++;
 		break;
 	case Direction::North:
-		m_location.y -= speed;
+		movement.y--;
 		break;
 	case Direction::South:
-		m_location.y += speed;
+		movement.y++;
 		break;
 	default:
 		break;
 	}
-	m_sprite.setPosition(m_location);
-
+	return movement;
 	//spriteDirection(t_direction);
-	checkBorder();
 }
 
 void Player::checkBorder()

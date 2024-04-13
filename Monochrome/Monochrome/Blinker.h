@@ -10,5 +10,13 @@ class Blinker : public Enemy
 {
 public:
 	Blinker();
+
+private:
+	// private member variables
+	bool passive = true;
+	int idling = 0;
+	
+	// private member functions
+	void animate();
 };
 
