@@ -44,7 +44,6 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\Blinker.png" />
-    <Image Include="ASSETS\IMAGES\bullet.png" />
     <Image Include="ASSETS\IMAGES\Crawler.png" />
     <Image Include="ASSETS\IMAGES\Detective.png" />
     <Image Include="ASSETS\IMAGES\Eye.png" />

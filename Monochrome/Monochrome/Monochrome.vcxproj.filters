@@ -91,9 +91,6 @@
     <Image Include="ASSETS\IMAGES\Blinker.png">
       <Filter>Resource Files\IMAGES</Filter>
     </Image>
-    <Image Include="ASSETS\IMAGES\bullet.png">
-      <Filter>Resource Files\IMAGES</Filter>
-    </Image>
     <Image Include="ASSETS\IMAGES\Crawler.png">
       <Filter>Resource Files\IMAGES</Filter>
     </Image>
