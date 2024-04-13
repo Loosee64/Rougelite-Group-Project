@@ -24,6 +24,7 @@ Game::Game() :
 {
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
+	setupRoomArray();
 }
 
 /// <summary>
@@ -44,6 +45,7 @@ Game::~Game()
 /// </summary>
 void Game::run()
 {	
+	
 	sf::Clock clock;
 	sf::Time timeSinceLastUpdate = sf::Time::Zero;
 	const float fps{ 60.0f };
@@ -107,10 +109,18 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		m_window.close();
 	}
+	move();
 	detective.update();
 	m_camera.setCenter(detective.getPosition());
 	m_window.setView(m_camera);
-	bullet.update(m_window, detective.getPosition(), t_deltaTime);
+
+}
+	bullet.update(m_window, detective.getPosition(), detective.getHealth());
+	if (bullet.getFrames() == 1)
+	{
+		detective.shootingDamage();
+	}
+}
 }
 
 /// <summary>
@@ -118,9 +128,10 @@ void Game::update(sf::Time t_deltaTime)
 /// </summary>
 void Game::render()
 {
-	m_window.clear(sf::Color::White);
-	m_window.draw(m_welcomeMessage);
-	m_window.draw(m_logoSprite);
+	//m_window.clear(sf::Color::White);
+	//m_window.draw(m_welcomeMessage);
+	//m_window.draw(m_logoSprite);
+	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.display();
@@ -158,4 +169,59 @@ void Game::setupSprite()
 	}
 	m_logoSprite.setTexture(m_logoTexture);
 	m_logoSprite.setPosition(300.0f, 180.0f);
+}
+
+/// <summary>
+/// setup the room array
+/// </summary>
+void Game::setupRoomArray()
+{
+	roomPos = { 5, 3 }; // initialise room position
+	m_roomsArray[roomPos.y * MAX_COL + roomPos.x].generateNew(false); // overwrite room with non-empty room
+	for (int i = 0; i < MAX_ROW * MAX_COL; i++) {
+		// check if room is empty (placeholder for minimap)
+		if (m_roomsArray[i].getRoom() != sf::Color::Black) {
+			std::cout << " (" << std::to_string(i % MAX_COL) << ", " << std::to_string(i / MAX_COL) << ")"; // display vector position of empty room
+		}
+	}
+}
+
+/// <summary>
+/// moves between randomly generated rooms
+/// </summary>
+void Game::move()
+{
+	canMoveRoom--; // decrement each frame
+	bool roomEmpty = false; // true if 
+	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+		if (roomPos.y > 0) {
+			attemptRoom.y--; // room above current
+		}
+	}
+	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+		if (roomPos.y < MAX_ROW - 1) {
+			attemptRoom.y++; // room below current
+		}
+	}
+	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+		if (roomPos.x < MAX_COL - 1) {
+			attemptRoom.x++; // room to right of current
+		}
+	}
+	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+		if (roomPos.x > 0) {
+			attemptRoom.x--; // room to left of current
+		}
+	}
+	roomEmpty = m_roomsArray[attemptRoom.y * MAX_COL + attemptRoom.x].getRoom() == sf::Color::Black; // check if room isn't empty
+	// check if player can move into the room
+	if (canMoveRoom <= 0 && !roomEmpty) {
+		roomPos = attemptRoom; // set vector position to desired position
+		canMoveRoom = 20; // 20 frames
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
+		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
+	}
 }

@@ -12,7 +12,12 @@
 /// same as #pragma once
 /// Don't forget the endif at the bottom
 /// </summary>
+
 #include <SFML/Graphics.hpp>
+#include <random>
+#include <time.h>
+#include "RoomGen.h"
+#include "Globals.h"
 #include "Player.h"
 #include "Bullet.h"
 #include "Globals.h"
@@ -28,10 +33,8 @@ public:
 	void run();
 
 private:
-
 	Player detective;
 	Bullet bullet;
-
 	void processEvents();
 	void processKeys(sf::Event t_event);
 	void update(sf::Time t_deltaTime);
@@ -39,6 +42,8 @@ private:
 	
 	void setupFontAndText();
 	void setupSprite();
+	void setupRoomArray();
+	void move();
 
 	sf::RenderWindow m_window; // main SFML window
 	sf::Font m_ArialBlackfont; // font used by message
@@ -50,10 +55,19 @@ private:
 
 	bool m_exitGame; // control exiting game
 
+	// rooms array and controllers
+	
+	///<summary>
+	/// object array to store room data 
+	/// <para> index = vector.y * MAX_COL + vector.x </para>
+	/// vector.x = index % MAX_COL,
+	/// vector.y = index / MAX_COL
+	///</summary>
+	RoomGen m_roomsArray[MAX_ROW * MAX_COL];
+	sf::Vector2i roomPos{ 0, 0 }; // vector position of current room in array 
+	int canMoveRoom = 0; // temp timer to move through rooms array more smoothly
 	sf::Vector2f mousePos;
-
 	int m_frames{ 60 };
 };
 
 #endif // !GAME_HPP
-

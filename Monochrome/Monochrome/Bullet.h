@@ -40,7 +40,11 @@ class Bullet
 
 public:
 	Bullet();
+<<<<<<< HEAD
 	void update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_deltaTime);
+=======
+	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth);
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 	void setupSprite();
 	sf::CircleShape getSprite();
 	void setPosition(sf::Vector2f t_newPos);
@@ -49,6 +53,10 @@ public:
 	void boundaryCheck();
 	void reset();
 	bool activeCheck();
+<<<<<<< HEAD
 	void newWeapon(Weapon t_newWeapon);
+=======
+	int getFrames();
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 };
 

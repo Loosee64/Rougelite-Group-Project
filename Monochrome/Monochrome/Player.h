@@ -1,5 +1,6 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
 
@@ -8,6 +9,7 @@
 
 #include "SFML/Graphics.hpp"
 #include "Globals.h"
+<<<<<<< HEAD
 enum class Direction
 {
 	North,
@@ -15,6 +17,8 @@ enum class Direction
 	East,
 	West,
 };
+=======
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 
 
 
@@ -27,6 +31,7 @@ class Player
 	sf::Vector2f m_movement;
 	int speed;
 	int health = 6;
+	int m_frames = 0;
 	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
 	const int SCREEN_WIDTH = 800;
@@ -48,5 +53,6 @@ public:
 	void reset();
 	void setAlive();
 	void regenHealth();
-
+	void shootingDamage();
+	int getHealth();
 };

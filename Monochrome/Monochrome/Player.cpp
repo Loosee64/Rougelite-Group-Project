@@ -32,7 +32,21 @@ void Player::update()
 	{
 		move(Direction::East);
 	}
+<<<<<<< HEAD
 	
+=======
+	if (!m_alive)
+	{
+		std::cout << "ding";
+	}
+	if (m_frames >= 180 && health < 6 && health > 0)
+	{
+		m_frames = 0;
+		regenHealth();
+		std::cout << health << "\n";
+	}
+	m_frames++;
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 }
 
 
@@ -105,10 +119,24 @@ void Player::setAlive()
 
 void Player::regenHealth()
 {
-	if (health <= 6)
+	if (health < 6)
 	{
 		health += 1;
 	}
+}
+
+void Player::shootingDamage()
+{
+	health--;
+	if (health <= 0)
+	{
+		m_alive = false;
+	}
+}
+
+int Player::getHealth()
+{
+	return health;
 }
 
 void Player::move(Direction t_direction)

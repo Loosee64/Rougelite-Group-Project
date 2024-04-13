@@ -13,12 +13,19 @@ Bullet::Bullet()
 	setupSprite();
 }
 
+<<<<<<< HEAD
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_deltaTime)
 {
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= frameLimit)
+=======
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
+{
+	
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60 && t_playerHealth > 1)
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 	{
 		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
-		prepareFire(mousePos, t_playerPos);
+			prepareFire(mousePos, t_playerPos);
 		m_frames = 0;
 	}
 	if (activeCheck())
@@ -46,9 +53,17 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_
 			m_frames = 30;
 		}
 	}
+	if (t_playerHealth == 1)
+	{
+		std::cout << "Low health";
+	}
+
 	m_frames++;
 	//std::cout << m_frames << "\n";
+<<<<<<< HEAD
 
+=======
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 }
 
 void Bullet::setupSprite()
@@ -145,6 +160,7 @@ bool Bullet::activeCheck()
 	return m_active;
 }
 
+<<<<<<< HEAD
 void Bullet::newWeapon(Weapon t_newWeapon)
 {
 	switch (t_newWeapon)
@@ -170,6 +186,11 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	default:
 		break;
 	}
+=======
+int Bullet::getFrames()
+{
+	return m_frames;
+>>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 }
 
 
