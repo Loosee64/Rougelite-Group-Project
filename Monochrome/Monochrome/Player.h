@@ -24,8 +24,7 @@ class Player
 	int m_frames = 0;
 	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
-	const int SCREEN_WIDTH = 800;
-	const int SCREEN_HEIGHT = 600;
+	
 
 
 

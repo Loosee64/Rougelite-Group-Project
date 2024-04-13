@@ -22,6 +22,8 @@ Game::Game() :
 	m_window{ sf::VideoMode{ 800U, 600U, 32U }, "SFML Game" },
 	m_exitGame{false} //when true game will exit
 {
+	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
 	setupRoomArray();
@@ -112,13 +114,12 @@ void Game::update(sf::Time t_deltaTime)
 	move();
 	detective.update();
 	m_camera.setCenter(detective.getPosition());
-	m_window.setView(m_camera);
-
-
+	std::cout << m_camera.getCenter().x << std::endl;
 	bullet.update(m_window, detective.getPosition(), detective.getHealth());
+	m_window.setView(m_camera);
 	if (bullet.getFrames() == 1)
 	{
-		detective.shootingDamage(bullet.getWeapon());
+		//detective.shootingDamage(bullet.getWeapon());
 	}
 }
 
@@ -130,8 +131,9 @@ void Game::render()
 {
 	//m_window.clear(sf::Color::White);
 	//m_window.draw(m_welcomeMessage);
-	//m_window.draw(m_logoSprite);
+	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	m_window.draw(m_logoSprite);
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.display();

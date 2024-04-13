@@ -15,10 +15,11 @@ Bullet::Bullet()
 
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
 {
-	
+	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
+	std::cout << mousePos.x << std::endl;
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
 	{
-		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
+	
 		prepareFire(mousePos, t_playerPos, t_playerHealth);
 		m_frames = 0;
 	}
