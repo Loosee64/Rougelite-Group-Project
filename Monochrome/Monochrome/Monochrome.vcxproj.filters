@@ -62,11 +62,6 @@
     <ClInclude Include="Bullet.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-<<<<<<< HEAD
-    <ClInclude Include="Globals.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-=======
     <ClInclude Include="RoomGen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -88,7 +83,6 @@
     <ClInclude Include="Giant.h">
       <Filter>Header Files</Filter>
     </ClInclude>
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">
