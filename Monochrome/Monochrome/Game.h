@@ -20,6 +20,8 @@
 #include "Globals.h"
 #include "Player.h"
 #include "Bullet.h"
+#include "Blinker.h"
+#include "Crawler.h"
 
 class Game
 {
@@ -34,6 +36,8 @@ public:
 private:
 	Player detective;
 	Bullet bullet;
+	Blinker blinker;
+	Crawler crawler;
 	void processEvents();
 	void processKeys(sf::Event t_event);
 	void update(sf::Time t_deltaTime);
