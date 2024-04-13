@@ -32,7 +32,8 @@ public:
 	void run();
 
 private:
-	
+	Player detective;
+	Bullet bullet;
 	void processEvents();
 	void processKeys(sf::Event t_event);
 	void update(sf::Time t_deltaTime);
@@ -61,6 +62,8 @@ private:
 	RoomGen m_roomsArray[MAX_ROW * MAX_COL];
 	sf::Vector2i roomPos{ 0, 0 }; // vector position of current room in array 
 	int canMoveRoom = 0; // temp timer to move through rooms array more smoothly
+	sf::Vector2f mousePos;
+	int m_frames{ 60 };
 };
 
 #endif // !GAME_HPP

@@ -8,7 +8,8 @@
 
 #include "Game.h"
 #include <iostream>
-
+#include <cstdlib>  // include support for randomizing
+#include <ctime>   // supports ctime function
 
 
 /// <summary>
@@ -102,11 +103,18 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
+
 	if (m_exitGame)
 	{
 		m_window.close();
 	}
 	move();
+	detective.update();
+	bullet.update(m_window, detective.getPosition(), detective.getHealth());
+	if (bullet.getFrames() == 1)
+	{
+		detective.shootingDamage();
+	}
 }
 
 /// <summary>
@@ -118,6 +126,8 @@ void Game::render()
 	//m_window.draw(m_welcomeMessage);
 	//m_window.draw(m_logoSprite);
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	m_window.draw(detective.getSprite());
+	m_window.draw(bullet.getSprite());
 	m_window.display();
 }
 

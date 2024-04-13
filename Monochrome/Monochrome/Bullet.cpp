@@ -1,1 +1,112 @@
+/// <summary> 
+/// @author Stephen Arthur (C00295678)
+/// @date April 2024
+/// </summary>
+
 #include "Bullet.h"
+#include <iostream>
+
+Bullet::Bullet()
+{
+	m_location = sf::Vector2f(200, 300); // sf::Vector2f{10000, 10000 };
+	m_speed = 5;
+	setupSprite();
+}
+
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
+{
+	
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60 && t_playerHealth > 1)
+	{
+		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
+			prepareFire(mousePos, t_playerPos);
+		m_frames = 0;
+	}
+	if (activeCheck())
+	{
+		fire(mousePos, t_playerPos);
+	}
+	if (t_playerHealth == 1)
+	{
+		std::cout << "Low health";
+	}
+
+	m_frames++;
+	//std::cout << m_frames << "\n";
+}
+
+void Bullet::setupSprite()
+{
+
+
+	if (!m_texture.loadFromFile("ASSETS\\IMAGES\\bullet.png"))
+	{
+		std::cout << "bullet error\n";
+	}
+	m_sprite.setTexture(m_texture);
+	m_sprite.setPosition(m_location);
+}
+
+sf::Sprite Bullet::getSprite()
+{
+	return m_sprite;
+}
+
+void Bullet::setPosition(sf::Vector2f t_newPos)
+{
+	m_location = t_newPos;
+}
+
+void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
+{
+	m_sprite.setPosition(t_playerPos);
+	m_location = t_playerPos;
+	m_velocity = t_target - m_location;
+	length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
+	m_velocity /= length;
+	m_velocity *= speed;
+
+	m_active = true;
+}
+
+
+void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
+{
+	m_location = m_sprite.getPosition();
+	m_location += m_velocity;
+	m_sprite.setPosition(m_location);
+
+	boundaryCheck();
+}
+
+void Bullet::boundaryCheck()
+{
+	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
+	{
+		m_velocity.x = 0;
+		m_active = false;
+	}
+	if (m_location.y > SCREEN_HEIGHT + 232 || m_location.y < 0)
+	{
+		m_active = false;
+	}
+}
+
+void Bullet::reset(sf::Vector2f t_playerPos)
+{
+	m_active = false;
+	m_sprite.setPosition(200, 300); // (10000, 10000);
+}
+
+bool Bullet::activeCheck()
+{
+	return m_active;
+}
+
+int Bullet::getFrames()
+{
+	return m_frames;
+}
+
+
+
