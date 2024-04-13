@@ -43,6 +43,13 @@
     <ClInclude Include="Globals.h" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="ASSETS\IMAGES\Blinker.png" />
+    <Image Include="ASSETS\IMAGES\bullet.png" />
+    <Image Include="ASSETS\IMAGES\Crawler.png" />
+    <Image Include="ASSETS\IMAGES\Detective.png" />
+    <Image Include="ASSETS\IMAGES\Eye.png" />
+    <Image Include="ASSETS\IMAGES\Eye1.png" />
+    <Image Include="ASSETS\IMAGES\Giant.png" />
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</DeploymentContent>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</DeploymentContent>
