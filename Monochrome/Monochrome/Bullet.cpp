@@ -13,25 +13,24 @@ Bullet::Bullet()
 	setupSprite();
 }
 
-<<<<<<< HEAD
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_deltaTime)
-{
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= frameLimit)
-=======
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
 {
 	
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60 && t_playerHealth > 1)
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
 	{
 		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
-			prepareFire(mousePos, t_playerPos);
+		prepareFire(mousePos, t_playerPos, t_playerHealth);
 		m_frames = 0;
 	}
 	if (activeCheck())
 	{
-		fire(mousePos, t_playerPos, t_deltaTime);
+		fire(mousePos, t_playerPos);
 	}
+	if (t_playerHealth == 1)
+	{
+		std::cout << "Low health";
+	}
+
 	if (!m_active)
 	{
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
@@ -53,23 +52,14 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 			m_frames = 30;
 		}
 	}
-	if (t_playerHealth == 1)
-	{
-		std::cout << "Low health";
-	}
-
 	m_frames++;
 	//std::cout << m_frames << "\n";
-<<<<<<< HEAD
-
-=======
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 }
 
 void Bullet::setupSprite()
 {
 	m_sprite.setPosition(m_location);
-	m_sprite.setFillColor(sf::Color::Blue);
+	m_sprite.setFillColor(sf::Color::Red);
 	m_sprite.setRadius(10);
 }
 
@@ -83,36 +73,40 @@ void Bullet::setPosition(sf::Vector2f t_newPos)
 	m_location = t_newPos;
 }
 
-void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
+void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth)
 {
-	m_sprite.setPosition(t_playerPos);
-	m_location = t_playerPos;
-
-	if (currentWeapon != Weapon::Pipe)
+	if (t_playerHealth > m_healthLimit)
 	{
-		m_velocity = t_target - m_location;
-		length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
-		m_velocity /= length;
-		m_velocity *= speed;
-	}
-	if (currentWeapon == Weapon::Pipe) //Assisted by Rob
-	{
-		m_degreesTarget = t_target - m_location;
-		m_degreesTarget -= m_degrees0;
-		angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
-		angle *= (180 / 3.14159);
-		angle -= 270;
-		angle *= -1;
-		m_curveStart = angle - 50;
-		m_curveEnd = angle + 50;
-		lerpy = 0;
-	}
+		m_sprite.setPosition(t_playerPos);
+		m_location = t_playerPos;
 
-	m_active = true;
+		if (currentWeapon != Weapon::Pipe)
+		{
+			m_velocity = t_target - m_location;
+			length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
+			m_velocity /= length;
+			m_velocity *= speed;
+		}
+		if (currentWeapon == Weapon::Pipe) //Assisted by Rob
+		{
+			m_degreesTarget = t_target - m_location;
+			m_degreesTarget -= m_degrees0;
+			angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
+			angle *= (180 / 3.14159);
+			angle -= 270;
+			angle *= -1;
+			m_curveStart = angle - 50;
+			m_curveEnd = angle + 50;
+			lerpy = 0;
+		}
+
+		m_active = true;
+	}
+	
 }
 
 
-void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time &t_deltaTime)
+void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
 	if (currentWeapon != Weapon::Pipe)
 	{
@@ -160,7 +154,11 @@ bool Bullet::activeCheck()
 	return m_active;
 }
 
-<<<<<<< HEAD
+int Bullet::getFrames()
+{
+	return m_frames;
+}
+
 void Bullet::newWeapon(Weapon t_newWeapon)
 {
 	switch (t_newWeapon)
@@ -170,27 +168,30 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_damagePoints = 2;
 		frameLimit = 60;
 		m_sprite.setOrigin(1, 1);
+		m_healthLimit = 1;
 		break;
 	case Weapon::Shotgun:
 		m_sprite.setScale(2, 2);
 		m_damagePoints = 6;
 		frameLimit = 180;
 		m_sprite.setOrigin(1, 1);
+		m_healthLimit = 2;
 		break;
 	case Weapon::Pipe:
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 1;
 		frameLimit = 30;
 		m_sprite.setOrigin(100, 1);
+		m_healthLimit = 0;
 		break;
 	default:
 		break;
 	}
-=======
-int Bullet::getFrames()
+}
+
+Weapon Bullet::getWeapon()
 {
-	return m_frames;
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
+	return currentWeapon;
 }
 
 

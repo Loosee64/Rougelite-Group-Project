@@ -32,21 +32,18 @@ void Player::update()
 	{
 		move(Direction::East);
 	}
-<<<<<<< HEAD
-	
-=======
 	if (!m_alive)
 	{
-		std::cout << "ding";
+		std::cout << "dead";
 	}
 	if (m_frames >= 180 && health < 6 && health > 0)
 	{
 		m_frames = 0;
 		regenHealth();
-		std::cout << health << "\n";
+		
 	}
 	m_frames++;
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
+	std::cout << health << "\n";
 }
 
 
@@ -125,12 +122,14 @@ void Player::regenHealth()
 	}
 }
 
-void Player::shootingDamage()
+void Player::shootingDamage(Weapon t_weapon)
 {
-	health--;
-	if (health <= 0)
+	if (t_weapon != Weapon::Pipe)
 	{
-		m_alive = false;
+		if (t_weapon == Weapon::Revolver && health > 1){ health--; }
+		else if (t_weapon == Weapon::Shotgun && health > 2){ health -= 2; }
+		
+		if (health <= 0) { m_alive = false; }
 	}
 }
 

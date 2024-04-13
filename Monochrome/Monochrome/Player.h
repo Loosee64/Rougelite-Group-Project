@@ -9,16 +9,6 @@
 
 #include "SFML/Graphics.hpp"
 #include "Globals.h"
-<<<<<<< HEAD
-enum class Direction
-{
-	North,
-	South,
-	East,
-	West,
-};
-=======
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 
 
 
@@ -53,6 +43,6 @@ public:
 	void reset();
 	void setAlive();
 	void regenHealth();
-	void shootingDamage();
+	void shootingDamage(Weapon t_weapon);
 	int getHealth();
 };

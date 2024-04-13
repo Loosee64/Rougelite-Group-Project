@@ -31,15 +31,10 @@
     <ClCompile Include="RoomGen.cpp" />
   </ItemGroup>
   <ItemGroup>
-<<<<<<< HEAD
-     <ClInclude Include="Globals.h" />
-    <ClInclude Include="Bullet.h" />
-=======
     <ClInclude Include="Blinker.h" />
     <ClInclude Include="Crawler.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Eyeris.h" />
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
     <ClInclude Include="Game.h" />
     <ClInclude Include="Giant.h" />
     <ClInclude Include="Player.h" />

@@ -111,17 +111,17 @@ void Game::update(sf::Time t_deltaTime)
 	}
 	move();
 	detective.update();
-	m_camera.setCenter(detective.getPosition());
-	m_window.setView(m_camera);
+	//m_camera.setCenter(detective.getPosition());
+	//m_window.setView(m_camera);
 
-}
+
 	bullet.update(m_window, detective.getPosition(), detective.getHealth());
 	if (bullet.getFrames() == 1)
 	{
-		detective.shootingDamage();
+		detective.shootingDamage(bullet.getWeapon());
 	}
 }
-}
+
 
 /// <summary>
 /// draw the frame and then switch buffers

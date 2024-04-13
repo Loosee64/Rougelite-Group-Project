@@ -30,6 +30,7 @@ class Bullet
 	float m_curveStart;
 	float m_curveEnd;
 	int m_frames{ 60 };
+	int m_healthLimit{ 1 };
 	int frameLimit{ 60 };//frame count for the weapon cooldown
 	float lerpy;
 
@@ -40,23 +41,17 @@ class Bullet
 
 public:
 	Bullet();
-<<<<<<< HEAD
-	void update(sf::Window& t_window, sf::Vector2f t_playerPos, sf::Time &t_deltaTime);
-=======
 	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth);
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
 	void setupSprite();
 	sf::CircleShape getSprite();
 	void setPosition(sf::Vector2f t_newPos);
-	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
-	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos, sf::Time &t_deltaTime);
+	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
+	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
 	void boundaryCheck();
 	void reset();
 	bool activeCheck();
-<<<<<<< HEAD
-	void newWeapon(Weapon t_newWeapon);
-=======
 	int getFrames();
->>>>>>> 0395a086cf5d027f70bdd7a8078b76591397cb6d
+	void newWeapon(Weapon t_newWeapon);
+	Weapon getWeapon();
 };
 
