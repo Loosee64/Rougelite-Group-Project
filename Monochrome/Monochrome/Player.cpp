@@ -34,15 +34,16 @@ void Player::update()
 	}
 	if (!m_alive)
 	{
-		std::cout << "ding";
+		std::cout << "dead";
 	}
 	if (m_frames >= 180 && health < 6 && health > 0)
 	{
 		m_frames = 0;
 		regenHealth();
-		std::cout << health << "\n";
+		
 	}
 	m_frames++;
+	std::cout << health << "\n";
 }
 
 
@@ -55,6 +56,7 @@ void Player::setupSprite()
 	}
 	m_sprite.setTexture(m_playerTexture);
 	m_sprite.setPosition(m_location);
+	m_sprite.setOrigin(24, 16);
 	m_sprite.setScale(2, 2);
 	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
 }
@@ -120,12 +122,14 @@ void Player::regenHealth()
 	}
 }
 
-void Player::shootingDamage()
+void Player::shootingDamage(Weapon t_weapon)
 {
-	health--;
-	if (health <= 0)
+	if (t_weapon != Weapon::Pipe)
 	{
-		m_alive = false;
+		if (t_weapon == Weapon::Revolver && health > 1){ health--; }
+		else if (t_weapon == Weapon::Shotgun && health > 2){ health -= 2; }
+		
+		if (health <= 0) { m_alive = false; }
 	}
 }
 

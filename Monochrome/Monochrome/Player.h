@@ -10,19 +10,13 @@
 #include "SFML/Graphics.hpp"
 #include "Globals.h"
 
-enum class Weapon
-{
-	Revolver,
-	Shotgun,
-	Pipe,
-};
+
 
 class Player
 {
 	// private data members
 	sf::Sprite m_sprite;
 	sf::Texture m_playerTexture;
-
 	sf::Vector2f m_location;
 	sf::Vector2f m_movement;
 	int speed;
@@ -32,6 +26,8 @@ class Player
 	bool m_alive{ true };
 	const int SCREEN_WIDTH = 800;
 	const int SCREEN_HEIGHT = 600;
+
+
 
 public:
 	Player();
@@ -47,6 +43,6 @@ public:
 	void reset();
 	void setAlive();
 	void regenHealth();
-	void shootingDamage();
+	void shootingDamage(Weapon t_weapon);
 	int getHealth();
 };

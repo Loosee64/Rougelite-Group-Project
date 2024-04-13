@@ -17,3 +17,12 @@ enum class Direction
 
 const int MAX_COL = 10; // number of columns in room array (roomPos.x)
 const int MAX_ROW = 5; // number of rows in room array (roomPos.y)
+
+enum class Weapon
+{
+	Revolver,
+	Shotgun,
+	Pipe,
+};
+
+
