@@ -43,15 +43,16 @@ public:
 	Bullet();
 	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset);
 	void setupSprite();
-	sf::CircleShape getSprite();
-	void setPosition(sf::Vector2f t_newPos);
+	sf::CircleShape getSprite() { return m_sprite; }
+	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
 	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
 	void boundaryCheck();
 	void reset();
-	bool activeCheck();
-	int getFrames();
+	bool activeCheck() { return m_active; }
+	int getFrames() { return m_frames; }
 	void newWeapon(Weapon t_newWeapon);
-	Weapon getWeapon();
+	Weapon getWeapon() {return currentWeapon;}
+	void upgradeWeapon();
 };
 

@@ -64,15 +64,7 @@ void Bullet::setupSprite()
 	m_sprite.setRadius(10);
 }
 
-sf::CircleShape Bullet::getSprite()
-{
-	return m_sprite;
-}
 
-void Bullet::setPosition(sf::Vector2f t_newPos)
-{
-	m_location = t_newPos;
-}
 
 void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth)
 {
@@ -150,15 +142,9 @@ void Bullet::reset()
 	m_sprite.setPosition(10000, 10000); // (10000, 10000);
 }
 
-bool Bullet::activeCheck()
-{
-	return m_active;
-}
 
-int Bullet::getFrames()
-{
-	return m_frames;
-}
+
+
 
 void Bullet::newWeapon(Weapon t_newWeapon)
 {
@@ -190,9 +176,8 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	}
 }
 
-Weapon Bullet::getWeapon()
+void Bullet::upgradeWeapon()
 {
-	return currentWeapon;
 }
 
 

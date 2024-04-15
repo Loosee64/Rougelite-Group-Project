@@ -118,7 +118,7 @@ void Game::update(sf::Time t_deltaTime)
 	updateCamera(detective.getPosition());
 	if (bullet.getFrames() == 1)
 	{
-		//detective.shootingDamage(bullet.getWeapon());
+		//detective.shootingDamage(bullet.getWeapon()); (disabled to make testing easier)
 	}
 }
 

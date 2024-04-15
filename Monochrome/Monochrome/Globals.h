@@ -24,8 +24,11 @@ const int SCREEN_HEIGHT = 600;
 enum class Weapon
 {
 	Revolver,
+	Revolver2,
 	Shotgun,
+	Shotgun2,
 	Pipe,
+	Pipe2,
 };
 
 
