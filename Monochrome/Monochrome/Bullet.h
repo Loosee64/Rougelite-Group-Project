@@ -53,6 +53,6 @@ public:
 	int getFrames() { return m_frames; }
 	void newWeapon(Weapon t_newWeapon);
 	Weapon getWeapon() {return currentWeapon;}
-	void upgradeWeapon();
+	void upgradeWeapon(Weapon t_weapon);
 };
 

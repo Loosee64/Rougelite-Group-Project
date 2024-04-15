@@ -62,6 +62,9 @@ void Bullet::setupSprite()
 	m_sprite.setPosition(m_location);
 	m_sprite.setFillColor(sf::Color::Red);
 	m_sprite.setRadius(10);
+
+	m_boom.setFillColor(sf::Color::Yellow);
+	m_boom.setRadius(20);
 }
 
 
@@ -124,6 +127,17 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 	boundaryCheck();
 }
 
+void Bullet::shotgun2Boom()
+{
+	int radius = m_boom.getRadius();
+
+	if (radius < 30 && radius > 10)
+	{
+		m_boom.setRadius(radius++);
+	}
+	//else if(radius > 0 && radius )
+}
+
 void Bullet::boundaryCheck()
 {
 	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
@@ -176,8 +190,23 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	}
 }
 
-void Bullet::upgradeWeapon()
+void Bullet::upgradeWeapon(Weapon t_weapon)
 {
+	switch (t_weapon)
+	{
+	case Weapon::Revolver:
+		currentWeapon = Weapon::Revolver2;
+		break;
+	case Weapon::Shotgun:
+		currentWeapon = Weapon::Shotgun2;
+		break;
+	case Weapon::Pipe:
+		currentWeapon = Weapon::Pipe2;
+		break;
+	default:
+		break;
+	}
+	
 }
 
 
