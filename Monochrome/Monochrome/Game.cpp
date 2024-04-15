@@ -22,6 +22,9 @@ Game::Game() :
 	m_window{ sf::VideoMode{ 800U, 600U, 32U }, "SFML Game" },
 	m_exitGame{false} //when true game will exit
 {
+	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	m_cameraCentre = m_window.getView().getCenter();
+
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
 	setupRoomArray();
@@ -110,7 +113,8 @@ void Game::update(sf::Time t_deltaTime)
 	}
 	move();
 	detective.update();
-	bullet.update(m_window, detective.getPosition(), detective.getHealth());
+	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
+	updateCamera();
 	if (bullet.getFrames() == 1)
 	{
 		detective.shootingDamage();
@@ -124,8 +128,8 @@ void Game::render()
 {
 	//m_window.clear(sf::Color::White);
 	//m_window.draw(m_welcomeMessage);
-	//m_window.draw(m_logoSprite);
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	m_window.draw(m_logoSprite); //for frame of reference when moving
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.display();
@@ -218,4 +222,11 @@ void Game::move()
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
 	}
+}
+
+void Game::updateCamera()
+{
+	m_camera.setCenter(detective.getPosition());
+	m_offset = m_camera.getCenter() - m_cameraCentre;
+	m_window.setView(m_camera);
 }

@@ -43,12 +43,16 @@ private:
 	void setupSprite();
 	void setupRoomArray();
 	void move();
+	void updateCamera();
 
 	sf::RenderWindow m_window; // main SFML window
 	sf::Font m_ArialBlackfont; // font used by message
 	sf::Text m_welcomeMessage; // text used for message on screen
 	sf::Texture m_logoTexture; // texture used for sfml logo
 	sf::Sprite m_logoSprite; // sprite used for sfml logo
+	sf::View m_camera; //View for camera position
+	sf::Vector2f m_cameraCentre; //Default centre of camera
+	sf::Vector2f m_offset; //offset from defaul camera centre (used for mousePos)
 	bool m_exitGame; // control exiting game
 
 	// rooms array and controllers

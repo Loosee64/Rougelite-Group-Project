@@ -13,12 +13,12 @@ Bullet::Bullet()
 	setupSprite();
 }
 
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset)
 {
 	
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60 && t_playerHealth > 1)
 	{
-		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
+		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
 			prepareFire(mousePos, t_playerPos);
 		m_frames = 0;
 	}
