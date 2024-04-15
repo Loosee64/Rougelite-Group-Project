@@ -23,6 +23,7 @@ Game::Game() :
 	m_exitGame{false} //when true game will exit
 {
 	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	m_cameraCentre = m_window.getView().getCenter();
 
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
@@ -113,10 +114,8 @@ void Game::update(sf::Time t_deltaTime)
 	}
 	move();
 	detective.update();
-	m_camera.setCenter(detective.getPosition());
-	std::cout << m_camera.getCenter().x << std::endl;
-	bullet.update(m_window, detective.getPosition(), detective.getHealth());
-	m_window.setView(m_camera);
+	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
+	updateCamera(detective.getPosition());
 	if (bullet.getFrames() == 1)
 	{
 		//detective.shootingDamage(bullet.getWeapon());
@@ -226,4 +225,13 @@ void Game::move()
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
 	}
+}
+
+void Game::updateCamera(sf::Vector2f t_playerPos)
+{
+	m_camera.setCenter(detective.getPosition());
+
+	m_offset = m_camera.getCenter() - m_cameraCentre;
+	std::cout << m_camera.getCenter().x << std::endl;
+	m_window.setView(m_camera);
 }

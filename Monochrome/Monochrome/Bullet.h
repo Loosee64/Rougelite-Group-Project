@@ -41,7 +41,7 @@ class Bullet
 
 public:
 	Bullet();
-	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth);
+	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset);
 	void setupSprite();
 	sf::CircleShape getSprite();
 	void setPosition(sf::Vector2f t_newPos);

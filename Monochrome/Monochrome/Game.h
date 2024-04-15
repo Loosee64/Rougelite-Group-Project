@@ -47,6 +47,7 @@ private:
 	void setupSprite();
 	void setupRoomArray();
 	void move();
+	void updateCamera(sf::Vector2f t_playerPos);
 
 	sf::RenderWindow m_window; // main SFML window
 	sf::Font m_ArialBlackfont; // font used by message
@@ -54,6 +55,8 @@ private:
 	sf::Texture m_logoTexture; // texture used for sfml logo
 	sf::Sprite m_logoSprite; // sprite used for sfml logo
 	sf::View m_camera;
+	sf::Vector2f m_cameraCentre;
+	sf::Vector2f m_offset;
 
 	bool m_exitGame; // control exiting game
 

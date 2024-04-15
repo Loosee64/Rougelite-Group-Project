@@ -13,9 +13,9 @@ Bullet::Bullet()
 	setupSprite();
 }
 
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth)
+void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset)
 {
-	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window));
+	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
 	std::cout << mousePos.x << std::endl;
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
 	{
