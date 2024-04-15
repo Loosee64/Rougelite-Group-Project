@@ -14,6 +14,7 @@ class Bullet
 	float m_speed;
 	float m_length;
 	sf::CircleShape m_sprite;
+	sf::CircleShape m_boom; //circle for Shotgun2 explosive
 	sf::Texture m_texture;
 	sf::Vector2f m_location;
 	sf::Vector2f m_velocity;
@@ -34,7 +35,6 @@ class Bullet
 	int frameLimit{ 60 };//frame count for the weapon cooldown
 	float lerpy;
 
-	bool m_canInteract{ false };//bool for if the bullet can interact with an enemy or Player
 	bool m_active{ false }; //bool for if the bullet has been fired
 
 	Weapon currentWeapon = Weapon::Revolver;
@@ -47,6 +47,7 @@ public:
 	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
 	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
+	void shotgun2Boom();
 	void boundaryCheck();
 	void reset();
 	bool activeCheck() { return m_active; }
