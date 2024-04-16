@@ -41,9 +41,9 @@ void Player::update()
 	}
 	else
 	{
-		normalise = float(speed) / sqrtf((moveAmount.x * moveAmount.x) + (moveAmount.y * moveAmount.x));
+		normalise = float(speed) / sqrtf((moveAmount.x * moveAmount.x) + (moveAmount.y * moveAmount.y));
 		moveAmount = normalise * moveAmount;
-		m_location += sf::Vector2f(moveAmount);
+		m_location += moveAmount;
 		m_sprite.setPosition(m_location);
 		checkBorder();
 	}
@@ -73,6 +73,7 @@ void Player::setupSprite()
 	m_sprite.setPosition(m_location);
 	m_sprite.setScale(2, 2);
 	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
+	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height);
 }
 
 //void Player::spriteDirection(Direction t_direction)
@@ -104,7 +105,7 @@ sf::Vector2f Player::getPosition()
 void Player::damage()
 {
 	health--;
-	m_location = { 750.f, 400.f };
+	//m_location = { 750.f, 400.f };
 	if (health <= 0)
 	{
 		m_alive = false;
@@ -118,7 +119,7 @@ bool Player::checkAlive()
 
 void Player::reset()
 {
-	m_location = sf::Vector2f{ 718.f,368.f };
+	//m_location = sf::Vector2f{ 718.f,368.f };
 	health = 10;
 	m_sprite.setPosition(m_location);
 }
@@ -182,22 +183,23 @@ sf::Vector2f Player::move(Direction t_direction)
 
 void Player::checkBorder()
 {
-	if (m_location.x > SCREEN_WIDTH - 100)
+	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width /2.f)
 	{
-		m_location.x = SCREEN_WIDTH - 100;
+		m_location.x = SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.x < -30)
+	if (m_location.x < m_sprite.getGlobalBounds().width / 2.f)
 	{
-		m_location.x = -30;
+		m_location.x = m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.y > SCREEN_HEIGHT - 130)
+	if (m_location.y > SCREEN_HEIGHT)
 	{
-		m_location.y = SCREEN_HEIGHT - 130;
+		m_location.y = SCREEN_HEIGHT;
 	}
-	if (m_location.y < 0 - 20)
+	if (m_location.y < m_sprite.getGlobalBounds().height)
 	{
-		m_location.y = 0 - 20;
+		m_location.y = m_sprite.getGlobalBounds().height;
 	}
+	m_sprite.setPosition(m_location);
 }
 
 sf::Sprite Player::getSprite()
