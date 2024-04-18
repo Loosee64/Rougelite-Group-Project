@@ -36,13 +36,13 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 	{
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
 		{
-			currentWeapon = Weapon::Revolver;
+			currentWeapon = Weapon::Revolver2;
 			newWeapon(currentWeapon);
 			m_frames = 60;
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
 		{
-			currentWeapon = Weapon::Shotgun;
+			currentWeapon = Weapon::Shotgun2;
 			newWeapon(currentWeapon);
 			m_frames = 180;
 		}
@@ -76,14 +76,14 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 		m_sprite.setPosition(t_playerPos);
 		m_location = t_playerPos;
 
-		if (currentWeapon != Weapon::Pipe)
+		if (currentWeapon < Weapon::Pipe)
 		{
 			m_velocity = t_target - m_location;
 			length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
 			m_velocity /= length;
 			m_velocity *= speed;
 		}
-		if (currentWeapon == Weapon::Pipe) //Assisted by Rob
+		else //Assisted by Rob
 		{
 			m_degreesTarget = t_target - m_location;
 			m_degreesTarget -= m_degrees0;
@@ -104,7 +104,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 
 void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
-	if (currentWeapon != Weapon::Pipe)
+	if (currentWeapon < Weapon::Pipe)
 	{
 		m_location = m_sprite.getPosition();
 		m_location += m_velocity;
@@ -183,6 +183,7 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	switch (t_newWeapon)
 	{
 	case Weapon::Revolver:
+	case Weapon::Revolver2:
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 2;
 		frameLimit = 60;
@@ -190,6 +191,7 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_healthLimit = 1;
 		break;
 	case Weapon::Shotgun:
+	case Weapon::Shotgun2:
 		m_sprite.setScale(2, 2);
 		m_damagePoints = 6;
 		frameLimit = 180;
@@ -197,6 +199,7 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_healthLimit = 2;
 		break;
 	case Weapon::Pipe:
+	case Weapon::Pipe2:
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 1;
 		frameLimit = 30;

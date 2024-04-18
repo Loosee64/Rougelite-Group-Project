@@ -13,6 +13,8 @@ Player::Player()
 	speed = 5;
 	m_location = sf::Vector2f{ 200,200 };
 	setupSprite();
+	std::cout << m_sprite.getOrigin().x;
+	std::cout << "\n" << m_sprite.getOrigin().y;
 }
 
 void Player::update()
@@ -59,7 +61,7 @@ void Player::update()
 		
 	}
 	m_frames++;
-	std::cout << health << "\n";
+	//std::cout << health << "\n";
 }
 
 
@@ -72,10 +74,9 @@ void Player::setupSprite()
 	}
 	m_sprite.setTexture(m_playerTexture);
 	m_sprite.setPosition(m_location);
-	m_sprite.setOrigin(24, 16);
 	m_sprite.setScale(2, 2);
 	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
-	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height);
+	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height / 2.f);
 }
 
 //void Player::spriteDirection(Direction t_direction)
