@@ -1,5 +1,6 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
 
@@ -16,22 +17,37 @@ Player::Player()
 
 void Player::update()
 {
+	float normalise = 0.f;
+	sf::Vector2f moveAmount{ 0.f, 0.f };
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 	{
-		move(Direction::North);
+		moveAmount += move(Direction::North);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 	{
-		move(Direction::South);
+		moveAmount += move(Direction::South);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
 	{
-		move(Direction::West);
+		moveAmount += move(Direction::West);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 	{
-		move(Direction::East);
+		moveAmount += move(Direction::East);
 	}
+	if (moveAmount == sf::Vector2f{ 0.f, 0.f }) 
+	{
+		m_frames++;
+	}
+	else
+	{
+		normalise = float(speed) / sqrtf((moveAmount.x * moveAmount.x) + (moveAmount.y * moveAmount.y));
+		moveAmount = normalise * moveAmount;
+		m_location += moveAmount;
+		m_sprite.setPosition(m_location);
+		checkBorder();
+	}
+
 	if (!m_alive)
 	{
 		std::cout << "dead";
@@ -59,6 +75,7 @@ void Player::setupSprite()
 	m_sprite.setOrigin(24, 16);
 	m_sprite.setScale(2, 2);
 	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
+	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height);
 }
 
 //void Player::spriteDirection(Direction t_direction)
@@ -90,7 +107,7 @@ sf::Vector2f Player::getPosition()
 void Player::damage()
 {
 	health--;
-	m_location = { 750, 400 };
+	//m_location = { 750.f, 400.f };
 	if (health <= 0)
 	{
 		m_alive = false;
@@ -104,7 +121,7 @@ bool Player::checkAlive()
 
 void Player::reset()
 {
-	m_location = sf::Vector2f{ 718,368 };
+	//m_location = sf::Vector2f{ 718.f,368.f };
 	health = 10;
 	m_sprite.setPosition(m_location);
 }
@@ -138,49 +155,55 @@ int Player::getHealth()
 	return health;
 }
 
-void Player::move(Direction t_direction)
+sf::FloatRect Player::getHitBox()
 {
+	sf::FloatRect bounds = m_sprite.getGlobalBounds();
+	return bounds;
+}
+
+sf::Vector2f Player::move(Direction t_direction)
+{
+	sf::Vector2f movement = { 0.f, 0.f };
 	switch (t_direction)
 	{
 	case Direction::West:
-		m_location.x -= speed;
+		movement.x--;
 		break;
 	case Direction::East:
-		m_location.x += speed;
+		movement.x++;
 		break;
 	case Direction::North:
-		m_location.y -= speed;
+		movement.y--;
 		break;
 	case Direction::South:
-		m_location.y += speed;
+		movement.y++;
 		break;
 	default:
 		break;
 	}
-	m_sprite.setPosition(m_location);
-
+	return movement;
 	//spriteDirection(t_direction);
-	checkBorder();
 }
 
 void Player::checkBorder()
 {
-	if (m_location.x > SCREEN_WIDTH - 100)
+	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width /2.f)
 	{
-		m_location.x = SCREEN_WIDTH - 100;
+		m_location.x = SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.x < -30)
+	if (m_location.x < m_sprite.getGlobalBounds().width / 2.f)
 	{
-		m_location.x = -30;
+		m_location.x = m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.y > SCREEN_HEIGHT - 130)
+	if (m_location.y > SCREEN_HEIGHT)
 	{
-		m_location.y = SCREEN_HEIGHT - 130;
+		m_location.y = SCREEN_HEIGHT;
 	}
-	if (m_location.y < 0 - 20)
+	if (m_location.y < m_sprite.getGlobalBounds().height)
 	{
-		m_location.y = 0 - 20;
+		m_location.y = m_sprite.getGlobalBounds().height;
 	}
+	m_sprite.setPosition(m_location);
 }
 
 sf::Sprite Player::getSprite()

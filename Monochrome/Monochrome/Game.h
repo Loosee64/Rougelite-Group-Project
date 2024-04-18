@@ -38,6 +38,7 @@ private:
 	Bullet bullet;
 	Blinker blinker;
 	Crawler crawler;
+
 	void processEvents();
 	void processKeys(sf::Event t_event);
 	void update(sf::Time t_deltaTime);
@@ -48,7 +49,9 @@ private:
 	void setupRoomArray();
 	void move();
 	void updateCamera(sf::Vector2f t_playerPos);
+	void moveRoom();
 
+	sf::Sprite m_doors[4];
 	sf::RenderWindow m_window; // main SFML window
 	sf::Font m_ArialBlackfont; // font used by message
 	sf::Text m_welcomeMessage; // text used for message on screen

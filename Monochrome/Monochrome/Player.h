@@ -22,7 +22,6 @@ class Player
 	int speed;
 	int health = 6;
 	int m_frames = 0;
-	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
 	
 
@@ -33,7 +32,7 @@ public:
 	void update();
 	void setupSprite();
 //	void spriteDirection(Direction t_direction);
-	void move(Direction t_direction);
+	sf::Vector2f move(Direction t_direction);
 	void checkBorder();
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
@@ -44,4 +43,5 @@ public:
 	void regenHealth();
 	void shootingDamage(Weapon t_weapon);
 	int getHealth();
+	sf::FloatRect getHitBox();
 };

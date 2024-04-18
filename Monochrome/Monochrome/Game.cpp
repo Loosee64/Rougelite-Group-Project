@@ -112,7 +112,7 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		m_window.close();
 	}
-	move();
+	moveRoom();
 	detective.update();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
 	updateCamera(detective.getPosition());
@@ -120,9 +120,13 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		//detective.shootingDamage(bullet.getWeapon()); (disabled to make testing easier)
 	}
+	if (blinker.getHitBox().intersects(detective.getHitBox())) {
+		detective.damage();
+	}
+	blinker.update();
+	crawler.update();
 }
-
-
+ 
 /// <summary>
 /// draw the frame and then switch buffers
 /// </summary>
@@ -135,6 +139,11 @@ void Game::render()
 	m_window.draw(m_logoSprite);
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
+	m_window.draw(blinker.getBody());
+	m_window.draw(m_doors[0]);
+	m_window.draw(m_doors[1]);
+	m_window.draw(m_doors[2]);
+	m_window.draw(m_doors[3]);
 	m_window.display();
 }
 
@@ -170,6 +179,17 @@ void Game::setupSprite()
 	}
 	m_logoSprite.setTexture(m_logoTexture);
 	m_logoSprite.setPosition(300.0f, 180.0f);
+
+	sf::Texture nullTexture;
+	for (int i = 0; i < 4; i++) {
+		m_doors[i].setTexture(nullTexture);
+		m_doors[i].setTextureRect(sf::IntRect(0, 0, 32, 32));
+		m_doors[i].setOrigin(16.f, 16.f);
+	}
+	m_doors[0].setPosition(SCREEN_WIDTH / 2.f, 20.f);
+	m_doors[1].setPosition(SCREEN_WIDTH / 2.f, SCREEN_HEIGHT - 20.f);
+	m_doors[2].setPosition(20.f, SCREEN_HEIGHT / 2.f);
+	m_doors[3].setPosition(SCREEN_WIDTH - 20.f, SCREEN_HEIGHT / 2.f);
 }
 
 /// <summary>
@@ -190,28 +210,28 @@ void Game::setupRoomArray()
 /// <summary>
 /// moves between randomly generated rooms
 /// </summary>
-void Game::move()
+void Game::moveRoom()
 {
 	canMoveRoom--; // decrement each frame
 	bool roomEmpty = false; // true if 
 	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+	if (m_doors[0].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.y > 0) {
 			attemptRoom.y--; // room above current
 		}
 	}
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+	else if (m_doors[1].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.y < MAX_ROW - 1) {
 			attemptRoom.y++; // room below current
 		}
 	}
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+	else if (m_doors[3].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.x < MAX_COL - 1) {
 			attemptRoom.x++; // room to right of current
 		}
 	}
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+	else if (m_doors[2].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.x > 0) {
 			attemptRoom.x--; // room to left of current
 		}
