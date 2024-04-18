@@ -48,10 +48,11 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
 		{
-			currentWeapon = Weapon::Pipe;
+			currentWeapon = Weapon::Pipe2;
 			newWeapon(currentWeapon);
 			m_frames = 30;
 		}
+		m_sprite.setPosition(10000, 10000);
 	}
 	m_frames++;
 	//std::cout << m_frames << "\n";
@@ -65,6 +66,10 @@ void Bullet::setupSprite()
 
 	m_boom.setFillColor(sf::Color::Yellow);
 	m_boom.setRadius(20);
+
+	m_flames.setFillColor(sf::Color::Yellow);
+	m_flames.setRadius(5);
+	m_flames.setOrigin(100, 1);
 }
 
 
@@ -94,6 +99,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 			m_curveStart = angle - 50;
 			m_curveEnd = angle + 50;
 			lerpy = 0;
+			lerpy2 = 0;
 		}
 
 		m_active = true;
@@ -116,11 +122,33 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 		{
 			lerpy = m_curveStart + ((m_frames / 60.0f) * 5) * (m_curveEnd - m_curveStart);
 		}
+		if (lerpy2 <= m_curveEnd + 40 && currentWeapon == Weapon::Pipe2)
+		{
+			lerpy2 = (m_curveStart - 40) + ((m_frames / 60.0f) * 1) * (180);
+		}
+
 		m_sprite.setRotation(lerpy);
 		m_sprite.setPosition(t_playerPos);
-		if (lerpy > m_curveEnd)
+
+		if (currentWeapon == Weapon::Pipe2)
 		{
-			reset();
+			m_flames.setRotation(lerpy2);
+			m_flames.setPosition(t_playerPos);
+		}
+		
+		if (currentWeapon != Weapon::Pipe2)
+		{
+			if (lerpy > m_curveEnd)
+			{
+				reset();
+			}
+		}
+		if (currentWeapon == Weapon::Pipe2)
+		{
+			if (lerpy2 > m_curveEnd && lerpy2 > m_curveStart + 180)
+			{
+				reset();
+			}
 		}
 	}
 
@@ -228,6 +256,19 @@ void Bullet::upgradeWeapon(Weapon t_weapon)
 		break;
 	}
 	
+}
+
+void Bullet::setInactive()
+{
+	/*if (currentWeapon <= Weapon::Revolver2 && m_revolver2Bump) {
+		m_revolver2Bump = false; 
+	}
+
+	else if (currentWeapon > Weapon::Revolver2){ 
+		m_active = false; 
+	}*/
+
+	m_active = false;
 }
 
 

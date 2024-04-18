@@ -124,8 +124,12 @@ void Game::update(sf::Time t_deltaTime)
 		detective.damage();
 	}
 	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
-		m_boomTrigger = true;
-		m_boomFinish = 1;
+		bullet.setInactive();
+		if (bullet.getWeapon() == Weapon::Shotgun2)
+		{
+			m_boomTrigger = true;
+			m_boomFinish = 1;
+		}
 	}
 	if (m_boomTrigger && m_boomFinish == 1) {
 		m_boomFinish = bullet.shotgun2Boom(blinker.getPosition());
@@ -148,6 +152,7 @@ void Game::render()
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
 	m_window.draw(bullet.getBoom());
+	m_window.draw(bullet.getFlames());
 	m_window.draw(m_doors[0]);
 	m_window.draw(m_doors[1]);
 	m_window.draw(m_doors[2]);

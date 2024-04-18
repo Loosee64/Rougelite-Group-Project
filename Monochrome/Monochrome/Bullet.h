@@ -16,6 +16,7 @@ class Bullet
 	float m_length;
 	sf::CircleShape m_sprite;
 	sf::CircleShape m_boom; //circle for Shotgun2 explosive
+	sf::CircleShape m_flames;//circle for Pipe2 flames
 	sf::Texture m_texture;
 	sf::Vector2f m_location;
 	sf::Vector2f m_velocity;
@@ -33,7 +34,9 @@ class Bullet
 	int m_healthLimit{ 1 };
 	int frameLimit{ 60 };//frame count for the weapon cooldown
 	float lerpy;
+	float lerpy2;
 
+	bool m_revolver2Bump{ true };//bool for if the revolver2 has bumped through an enemy yet
 	bool m_maxBoomReached{ false }; //bool for if the boom has reached maximum radius yet
 	bool m_active{ false }; //bool for if the bullet has been fired
 
@@ -45,6 +48,7 @@ public:
 	void setupSprite();
 	sf::CircleShape getSprite() { return m_sprite; }
 	sf::CircleShape getBoom() { return m_boom; }
+	sf::CircleShape getFlames() { return m_flames; }
 	sf::FloatRect getHitBox() { return m_sprite.getGlobalBounds(); }
 	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
@@ -57,5 +61,6 @@ public:
 	void newWeapon(Weapon t_newWeapon);
 	Weapon getWeapon() {return currentWeapon;}
 	void upgradeWeapon(Weapon t_weapon);
+	void setInactive();
 };
 
