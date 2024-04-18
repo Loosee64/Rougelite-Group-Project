@@ -16,7 +16,7 @@ Bullet::Bullet()
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset)
 {
 	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
-	std::cout << mousePos.x << std::endl;
+	//std::cout << mousePos.x << std::endl;
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
 	{
 	
@@ -127,15 +127,24 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 	boundaryCheck();
 }
 
-void Bullet::shotgun2Boom()
+void Bullet::shotgun2Boom(sf::Vector2f t_target)
 {
+
 	int radius = m_boom.getRadius();
 
-	if (radius < 30 && radius > 10)
+	m_boom.setPosition(t_target);
+	if (radius < 100 && radius > 10 && !m_maxBoomReached)
 	{
-		m_boom.setRadius(radius++);
+		m_boom.setRadius(radius+= 5);
 	}
-	//else if(radius > 0 && radius )
+	if (radius >= 100)
+	{
+		m_maxBoomReached = true;
+	}
+	if (radius > 0 && m_maxBoomReached)
+	{
+		m_boom.setRadius(radius-=2);
+	}
 }
 
 void Bullet::boundaryCheck()

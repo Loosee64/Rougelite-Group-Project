@@ -123,6 +123,12 @@ void Game::update(sf::Time t_deltaTime)
 	if (blinker.getHitBox().intersects(detective.getHitBox())) {
 		detective.damage();
 	}
+	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
+		m_boomTrigger = true;
+	}
+	if (m_boomTrigger) {
+		bullet.shotgun2Boom(blinker.getPosition());
+	}
 	blinker.update();
 	crawler.update();
 }
@@ -140,6 +146,7 @@ void Game::render()
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
+	m_window.draw(bullet.getBoom());
 	m_window.draw(m_doors[0]);
 	m_window.draw(m_doors[1]);
 	m_window.draw(m_doors[2]);
@@ -252,6 +259,6 @@ void Game::updateCamera(sf::Vector2f t_playerPos)
 	m_camera.setCenter(detective.getPosition());
 
 	m_offset = m_camera.getCenter() - m_cameraCentre;
-	std::cout << m_camera.getCenter().x << std::endl;
+	//std::cout << m_camera.getCenter().x << std::endl;
 	m_window.setView(m_camera);
 }

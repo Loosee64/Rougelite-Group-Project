@@ -34,19 +34,22 @@ class Bullet
 	int frameLimit{ 60 };//frame count for the weapon cooldown
 	float lerpy;
 
+	bool m_maxBoomReached{ false }; //bool for if the boom has reached maximum radius yet
 	bool m_active{ false }; //bool for if the bullet has been fired
 
-	Weapon currentWeapon = Weapon::Revolver;
+	Weapon currentWeapon = Weapon::Shotgun2;
 
 public:
 	Bullet();
 	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset);
 	void setupSprite();
 	sf::CircleShape getSprite() { return m_sprite; }
+	sf::CircleShape getBoom() { return m_boom; }
+	sf::FloatRect getHitBox() { return m_sprite.getGlobalBounds(); }
 	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
 	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
-	void shotgun2Boom();
+	void shotgun2Boom(sf::Vector2f t_target);
 	void boundaryCheck();
 	void reset();
 	bool activeCheck() { return m_active; }
