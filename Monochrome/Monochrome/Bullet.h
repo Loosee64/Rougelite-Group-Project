@@ -49,7 +49,7 @@ public:
 	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
 	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
-	void shotgun2Boom(sf::Vector2f t_target);
+	int shotgun2Boom(sf::Vector2f t_target);
 	void boundaryCheck();
 	void reset();
 	bool activeCheck() { return m_active; }

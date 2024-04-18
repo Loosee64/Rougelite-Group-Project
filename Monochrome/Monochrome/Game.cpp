@@ -118,16 +118,17 @@ void Game::update(sf::Time t_deltaTime)
 	updateCamera(detective.getPosition());
 	if (bullet.getFrames() == 1)
 	{
-		//detective.shootingDamage(bullet.getWeapon()); (disabled to make testing easier)
+		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
 	}
 	if (blinker.getHitBox().intersects(detective.getHitBox())) {
 		detective.damage();
 	}
 	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
 		m_boomTrigger = true;
+		m_boomFinish = 1;
 	}
-	if (m_boomTrigger) {
-		bullet.shotgun2Boom(blinker.getPosition());
+	if (m_boomTrigger && m_boomFinish == 1) {
+		m_boomFinish = bullet.shotgun2Boom(blinker.getPosition());
 	}
 	blinker.update();
 	crawler.update();

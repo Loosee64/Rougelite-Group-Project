@@ -127,13 +127,13 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 	boundaryCheck();
 }
 
-void Bullet::shotgun2Boom(sf::Vector2f t_target)
+int Bullet::shotgun2Boom(sf::Vector2f t_target)
 {
 
 	int radius = m_boom.getRadius();
 
 	m_boom.setPosition(t_target);
-	if (radius < 100 && radius > 10 && !m_maxBoomReached)
+	if (radius < 100 && !m_maxBoomReached)
 	{
 		m_boom.setRadius(radius+= 5);
 	}
@@ -144,6 +144,15 @@ void Bullet::shotgun2Boom(sf::Vector2f t_target)
 	if (radius > 0 && m_maxBoomReached)
 	{
 		m_boom.setRadius(radius-=2);
+	}
+	if (radius < 1)
+	{
+		m_maxBoomReached = false;
+		return 0;
+	}
+	else
+	{
+		return 1;
 	}
 }
 

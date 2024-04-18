@@ -61,6 +61,7 @@ private:
 	sf::Vector2f m_cameraCentre;
 	sf::Vector2f m_offset;
 
+	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates
 	bool m_exitGame; // control exiting game
 
