@@ -138,14 +138,14 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 		
 		if (currentWeapon != Weapon::Pipe2)
 		{
-			if (lerpy > m_curveEnd)
+			if (lerpy >= m_curveEnd)
 			{
 				reset();
 			}
 		}
 		if (currentWeapon == Weapon::Pipe2)
 		{
-			if (lerpy2 > m_curveEnd && lerpy2 > m_curveStart + 180)
+			if (lerpy2 >= m_curveEnd + 40) // && lerpy2 > m_curveStart + 180
 			{
 				reset();
 			}
@@ -200,6 +200,7 @@ void Bullet::reset()
 {
 	m_active = false;
 	m_sprite.setPosition(10000, 10000); // (10000, 10000);
+	m_flames.setPosition(10000, 10000);
 }
 
 
@@ -258,18 +259,6 @@ void Bullet::upgradeWeapon(Weapon t_weapon)
 	
 }
 
-void Bullet::setInactive()
-{
-	/*if (currentWeapon <= Weapon::Revolver2 && m_revolver2Bump) {
-		m_revolver2Bump = false; 
-	}
-
-	else if (currentWeapon > Weapon::Revolver2){ 
-		m_active = false; 
-	}*/
-
-	m_active = false;
-}
 
 
 

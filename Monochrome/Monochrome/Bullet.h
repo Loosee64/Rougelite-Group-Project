@@ -61,6 +61,6 @@ public:
 	void newWeapon(Weapon t_newWeapon);
 	Weapon getWeapon() {return currentWeapon;}
 	void upgradeWeapon(Weapon t_weapon);
-	void setInactive();
+	void setInactive() { m_active = false; }
 };
 

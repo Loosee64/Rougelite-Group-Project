@@ -123,8 +123,12 @@ void Game::update(sf::Time t_deltaTime)
 	if (blinker.getHitBox().intersects(detective.getHitBox())) {
 		detective.damage();
 	}
-	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
-		bullet.setInactive();
+	if (bullet.getHitBox().intersects(blinker.getHitBox()) || bullet.getFlames().getGlobalBounds().intersects(blinker.getHitBox())) {
+		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() < Weapon::Pipe)
+		{
+			bullet.setInactive();
+		}
+		std::cout << "ding\n";
 		if (bullet.getWeapon() == Weapon::Shotgun2)
 		{
 			m_boomTrigger = true;
