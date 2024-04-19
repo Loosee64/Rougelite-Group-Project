@@ -139,6 +139,7 @@ void Game::render()
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	m_window.draw(m_logoSprite);
 	m_window.draw(bullet.getBoom());
+	m_window.draw(upStation.getBody());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
@@ -270,6 +271,17 @@ void Game::checkCollisions()
 	if (bullet.getBoomBox().intersects(blinker.getHitBox()))
 	{
 		std::cout << "ding\n";
+	}
+	if (detective.getHitBox().intersects(upStation.getBody().getGlobalBounds()))
+	{
+		//std::cout << "collide station\n";
+	}
+	if (detective.getPosition().x >= SCREEN_WIDTH / 2 - 66 && detective.getPosition().x <= SCREEN_WIDTH/2 + 66)
+	{
+		if (detective.getPosition().y >= SCREEN_HEIGHT /2 - 100 && detective.getPosition().y <= SCREEN_HEIGHT/2 + 100)
+		{
+			std::cout << "ding";
+		}
 	}
 }
 
