@@ -50,6 +50,7 @@ private:
 	void move();
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
+	void checkCollisions();
 
 	sf::Sprite m_doors[4];
 	sf::RenderWindow m_window; // main SFML window

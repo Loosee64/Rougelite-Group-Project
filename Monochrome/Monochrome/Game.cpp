@@ -120,21 +120,7 @@ void Game::update(sf::Time t_deltaTime)
 	{
 		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
 	}
-	if (blinker.getHitBox().intersects(detective.getHitBox())) {
-		detective.damage();
-	}
-	if (bullet.getHitBox().intersects(blinker.getHitBox()) || bullet.getFlames().getGlobalBounds().intersects(blinker.getHitBox())) {
-		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() < Weapon::Pipe)
-		{
-			bullet.setInactive();
-		}
-		std::cout << "ding\n";
-		if (bullet.getWeapon() == Weapon::Shotgun2)
-		{
-			m_boomTrigger = true;
-			m_boomFinish = 1;
-		}
-	}
+	checkCollisions();
 	if (m_boomTrigger && m_boomFinish == 1) {
 		m_boomFinish = bullet.shotgun2Boom(blinker.getPosition());
 	}
@@ -261,6 +247,25 @@ void Game::moveRoom()
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
+	}
+}
+
+void Game::checkCollisions()
+{
+	if (blinker.getHitBox().intersects(detective.getHitBox())) {
+		detective.damage();
+	}
+	if (bullet.getHitBox().intersects(blinker.getHitBox()) || bullet.getFlames().getGlobalBounds().intersects(blinker.getHitBox())) {
+		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() < Weapon::Pipe)
+		{
+			bullet.setInactive();
+		}
+		std::cout << "ding\n";
+		if (bullet.getWeapon() == Weapon::Shotgun2)
+		{
+			m_boomTrigger = true;
+			m_boomFinish = 1;
+		}
 	}
 }
 
