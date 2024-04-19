@@ -61,6 +61,7 @@ private:
 	sf::View m_camera;
 	sf::Vector2f m_cameraCentre;
 	sf::Vector2f m_offset;
+	sf::Vector2f m_boomPos;
 
 	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates

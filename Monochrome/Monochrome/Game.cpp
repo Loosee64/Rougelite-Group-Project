@@ -121,8 +121,8 @@ void Game::update(sf::Time t_deltaTime)
 		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
 	}
 	checkCollisions();
-	if (m_boomTrigger && m_boomFinish == 1) {
-		m_boomFinish = bullet.shotgun2Boom(blinker.getPosition());
+	if (m_boomFinish == 1) {
+		m_boomFinish = bullet.shotgun2Boom(m_boomPos);
 	}
 	blinker.update();
 	crawler.update();
@@ -138,10 +138,10 @@ void Game::render()
 	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	m_window.draw(m_logoSprite);
+	m_window.draw(bullet.getBoom());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
-	m_window.draw(bullet.getBoom());
 	m_window.draw(bullet.getFlames());
 	m_window.draw(m_doors[0]);
 	m_window.draw(m_doors[1]);
@@ -255,17 +255,21 @@ void Game::checkCollisions()
 	if (blinker.getHitBox().intersects(detective.getHitBox())) {
 		detective.damage();
 	}
-	if (bullet.getHitBox().intersects(blinker.getHitBox()) || bullet.getFlames().getGlobalBounds().intersects(blinker.getHitBox())) {
+	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
 		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() < Weapon::Pipe)
 		{
 			bullet.setInactive();
 		}
-		std::cout << "ding\n";
+		std::cout << "Blinker hit\n";
 		if (bullet.getWeapon() == Weapon::Shotgun2)
 		{
-			m_boomTrigger = true;
 			m_boomFinish = 1;
+			m_boomPos = bullet.getPosition();
 		}
+	}
+	if (bullet.getBoomBox().intersects(blinker.getHitBox()))
+	{
+		std::cout << "ding\n";
 	}
 }
 

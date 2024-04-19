@@ -159,6 +159,7 @@ int Bullet::shotgun2Boom(sf::Vector2f t_target)
 {
 
 	int radius = m_boom.getRadius();
+	m_boom.setOrigin(radius / 2, radius / 2);
 
 	m_boom.setPosition(t_target);
 	if (radius < 100 && !m_maxBoomReached)

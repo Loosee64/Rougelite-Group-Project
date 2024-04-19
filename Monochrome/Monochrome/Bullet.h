@@ -50,7 +50,9 @@ public:
 	sf::CircleShape getBoom() { return m_boom; }
 	sf::CircleShape getFlames() { return m_flames; }
 	sf::FloatRect getHitBox() { return m_sprite.getGlobalBounds(); }
+	sf::FloatRect getBoomBox() { return m_boom.getGlobalBounds(); }
 	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
+	sf::Vector2f getPosition() { return m_sprite.getPosition(); }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
 	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
 	int shotgun2Boom(sf::Vector2f t_target);
