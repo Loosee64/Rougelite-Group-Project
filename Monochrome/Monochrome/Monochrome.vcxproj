@@ -29,6 +29,7 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="RoomGen.cpp" />
+    <ClCompile Include="UpgradeStation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Blinker.h" />
@@ -41,6 +42,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="RoomGen.h" />
     <ClInclude Include="Globals.h" />
+    <ClInclude Include="UpgradeStation.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\Blinker.png" />

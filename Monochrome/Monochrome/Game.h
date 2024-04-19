@@ -22,6 +22,7 @@
 #include "Bullet.h"
 #include "Blinker.h"
 #include "Crawler.h"
+#include "UpgradeStation.h"
 
 class Game
 {
@@ -38,6 +39,7 @@ private:
 	Bullet bullet;
 	Blinker blinker;
 	Crawler crawler;
+	UpgradeStation upStation;
 
 	void processEvents();
 	void processKeys(sf::Event t_event);
