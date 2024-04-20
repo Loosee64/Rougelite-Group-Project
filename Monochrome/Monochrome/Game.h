@@ -24,6 +24,20 @@
 #include "Crawler.h"
 #include "UpgradeStation.h"
 
+enum GameState		// States for game, currently without 'MedalScreen'
+{
+	SplashScreen,
+	MainMenu,
+	Gameplay,
+	GameplayPause,
+	InvWeapons,		// Might make sense to do separate enums for Inventory,
+	InvMedals,		// but this project is so small it's probably more
+	InvMap,			// convenient to be able to swap on one var.
+	MedalDisplay,
+	WinScreen,
+	LoseScreen
+};
+
 class Game
 {
 public:
@@ -33,13 +47,18 @@ public:
 	/// main method for game
 	/// </summary>
 	void run();
+	static void setGameState(GameState t_gameStateNew);
+	static GameState getGameState();
+	
 
 private:
 	Player detective;
 	Bullet bullet;
 	Blinker blinker;
 	Crawler crawler;
-	UpgradeStation upStation;
+	UpgradeStation upStation; 
+
+	static GameState s_gameStateCur; // Used to branch overall game behavior.
 
 	void processEvents();
 	void processKeys(sf::Event t_event);
@@ -49,10 +68,14 @@ private:
 	void setupFontAndText();
 	void setupSprite();
 	void setupRoomArray();
-	void move();
+	void setupStateImages();
+	void move(); // RoB: Do we need to get rid of this now we have moveRoom?
+	void stateKeys(sf::Event t_event);
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
 	void checkCollisions();
+
+
 
 	sf::Sprite m_doors[4];
 	sf::RenderWindow m_window; // main SFML window
@@ -64,6 +87,18 @@ private:
 	sf::Vector2f m_cameraCentre;
 	sf::Vector2f m_offset;
 	sf::Vector2f m_boomPos;
+
+	sf::Texture m_texSplashScreen;
+	sf::Texture m_texMainMenu;
+	sf::Texture m_texGameplayPause;
+	sf::Texture m_texInvWeapons;
+	sf::Texture m_texInvMedals;
+	sf::Texture m_texInvMap;
+	sf::Texture m_texMedalDisplay;
+	sf::Texture m_texWinScreen;
+	sf::Texture m_texLoseScreen;
+
+	sf::RectangleShape m_rectShapeStateImage;
 
 	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates
@@ -85,3 +120,15 @@ private:
 };
 
 #endif // !GAME_HPP
+
+/* RoB: Some probably unnessary typing, delete this if state switching works
+sf::RectangleShape m_rectShapeSplashScreen;
+sf::RectangleShape m_rectShapeMainMenu;
+sf::RectangleShape m_rectShapeGameplayPause;
+sf::RectangleShape m_rectShapeInvWeapons;
+sf::RectangleShape m_rectShapeInvMedals;
+sf::RectangleShape m_rectShapeInvMap;
+sf::RectangleShape m_rectShapeMedalDisplay;
+sf::RectangleShape m_rectShapeWinScreen;
+sf::RectangleShape m_rectShapeLoseScreen;
+*/

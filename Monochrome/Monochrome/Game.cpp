@@ -11,6 +11,7 @@
 #include <cstdlib>  // include support for randomizing
 #include <ctime>   // supports ctime function
 
+GameState Game::s_gameStateCur = GameState::SplashScreen;
 
 /// <summary>
 /// default constructor
@@ -66,6 +67,21 @@ void Game::run()
 		render(); // as many as possible
 	}
 }
+
+/// <summary>
+/// 
+/// </summary>
+/// <param name="t_gameStateNew"></param>
+void Game::setGameState(GameState t_gameStateNew)
+{
+	s_gameStateCur = t_gameStateNew;
+}
+
+GameState Game::getGameState()
+{
+	return s_gameStateCur;
+}
+
 /// <summary>
 /// handle user and system events/ input
 /// get key presses/ mouse moves etc. from OS
@@ -83,6 +99,7 @@ void Game::processEvents()
 		if (sf::Event::KeyPressed == newEvent.type) //user pressed a key
 		{
 			processKeys(newEvent);
+			stateKeys(newEvent);
 		}
 	}
 }
@@ -98,7 +115,6 @@ void Game::processKeys(sf::Event t_event)
 	{
 		m_exitGame = true;
 	}
-	
 }
 
 /// <summary>
@@ -107,11 +123,47 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
-
 	if (m_exitGame)
 	{
 		m_window.close();
 	}
+
+	switch (s_gameStateCur)
+	{
+	case SplashScreen:
+		std::cout << "I be running SPLASH_SCREEN.";
+		break;
+	case MainMenu:
+		std::cout << "I be running MAIN_MENU.";
+		break;
+	case Gameplay:
+		std::cout << "I be running GAMEPLAY.";
+		break;
+	case GameplayPause:
+		std::cout << "I be running GAMEPLAY_PAUSE.";
+		break;
+	case InvWeapons:
+		std::cout << "I be running INV_WEAPONS.";
+		break;
+	case InvMedals:
+		std::cout << "I be running INV_MEDALS.";
+		break;
+	case InvMap:
+		std::cout << "I be running INV_MAP.";
+		break;
+	case MedalDisplay:
+		std::cout << "I be running MEDAL_DISPLAY.";
+		break;
+	case WinScreen:
+		std::cout << "I be running WIN_SCREEN.";
+		break;
+	case LoseScreen:
+		std::cout << "I be running LOSE_SCREEN.";
+		break;
+	default:
+		break;
+	}
+
 	moveRoom();
 	detective.update();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
@@ -210,6 +262,48 @@ void Game::setupRoomArray()
 	}
 }
 
+void Game::setupStateImages()
+{
+	if (!m_texSplashScreen.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateSplashScreen.png"))
+	{
+		std::cout << "SplashScreen load failed" << std::endl;
+	}
+	if (!m_texMainMenu.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateMainMenu.png"))
+	{
+		std::cout << "StateMainMenu load failed" << std::endl;
+	}
+	if (!m_texGameplayPause.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateGamePlayPause.png"))
+	{
+		std::cout << "StateGamePlayPause load failed" << std::endl;
+	}
+	if (!m_texInvWeapons.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvWeapons.png"))
+	{
+		std::cout << "StateInvWeapons load failed" << std::endl;
+	}
+	if (!m_texInvMedals.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvMedals.png"))
+	{
+		std::cout << "StateInvMedals load failed" << std::endl;
+	}
+	if (!m_texInvMap.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvMap.png"))
+	{
+		std::cout << "StateInvMap load failed" << std::endl;
+	}
+	if (!m_texMedalDisplay.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateMedalDisplay.png"))
+	{
+		std::cout << "StateMedalDisplay load failed" << std::endl;
+	}
+	if (!m_texWinScreen.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateWinScreen.png"))
+	{
+		std::cout << "StateWinScreen load failed" << std::endl;
+	}
+	if (!m_texLoseScreen.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateLoseScreen.png"))
+	{
+		std::cout << "StateLoseScreen load failed" << std::endl;
+	}
+	m_rectShapeStateImage.setTexture(&m_texSplashScreen);
+	m_rectShapeStateImage.setSize(sf::Vector2f(SCREEN_WIDTH, SCREEN_HEIGHT));
+}
+
 /// <summary>
 /// moves between randomly generated rooms
 /// </summary>
@@ -273,6 +367,51 @@ void Game::checkCollisions()
 	}
 }
 
+void Game::stateKeys(sf::Event t_event)
+{
+	std::cout << "State keys running!\n\n";
+	if (sf::Keyboard::F1 == t_event.key.code)
+	{
+		setGameState(GameState::SplashScreen);
+	}
+	if (sf::Keyboard::F2 == t_event.key.code)
+	{
+		setGameState(GameState::MainMenu);
+	}
+	if (sf::Keyboard::F3 == t_event.key.code)
+	{
+		setGameState(GameState::Gameplay);
+	}
+	if (sf::Keyboard::F4 == t_event.key.code)
+	{
+		setGameState(GameState::GameplayPause);
+	}
+	if (sf::Keyboard::F5 == t_event.key.code)
+	{
+		setGameState(GameState::InvWeapons);
+	}
+	if (sf::Keyboard::F6 == t_event.key.code)
+	{
+		setGameState(GameState::InvMedals);
+	}
+	if (sf::Keyboard::F7 == t_event.key.code)
+	{
+		setGameState(GameState::InvMap);
+	}
+	if (sf::Keyboard::F8 == t_event.key.code)
+	{
+		setGameState(GameState::MedalDisplay);
+	}
+	if (sf::Keyboard::F9 == t_event.key.code)
+	{
+		setGameState(GameState::WinScreen);
+	}
+	if (sf::Keyboard::F10 == t_event.key.code)
+	{
+		setGameState(GameState::LoseScreen);
+	}
+}
+
 void Game::updateCamera(sf::Vector2f t_playerPos)
 {
 	m_camera.setCenter(detective.getPosition());
@@ -281,3 +420,4 @@ void Game::updateCamera(sf::Vector2f t_playerPos)
 	//std::cout << m_camera.getCenter().x << std::endl;
 	m_window.setView(m_camera);
 }
+
