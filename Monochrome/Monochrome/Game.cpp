@@ -29,15 +29,15 @@ Game::Game() :
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
 	setupRoomArray();
+
+	setGameState(GameState::SplashScreen);
 }
 
 /// <summary>
 /// default destructor we didn't dynamically allocate anything
 /// so we don't need to free it, but mthod needs to be here
 /// </summary>
-Game::~Game()
-{
-}
+Game::~Game(){}
 
 
 /// <summary>
@@ -82,6 +82,11 @@ GameState Game::getGameState()
 	return s_gameStateCur;
 }
 
+sf::View Game::getCamera()
+{
+	return m_camera;
+}
+
 /// <summary>
 /// handle user and system events/ input
 /// get key presses/ mouse moves etc. from OS
@@ -99,11 +104,10 @@ void Game::processEvents()
 		if (sf::Event::KeyPressed == newEvent.type) //user pressed a key
 		{
 			processKeys(newEvent);
-			stateKeys(newEvent);
+			processEventsStates(newEvent);
 		}
 	}
 }
-
 
 /// <summary>
 /// deal with key presses from the user
@@ -131,10 +135,10 @@ void Game::update(sf::Time t_deltaTime)
 	switch (s_gameStateCur)
 	{
 	case SplashScreen:
-		std::cout << "I be running SPLASH_SCREEN.";
+		m_stSplashScreen.OnUpdate(t_deltaTime);
 		break;
 	case MainMenu:
-		std::cout << "I be running MAIN_MENU.";
+		m_stMainMenu.OnUpdate(t_deltaTime);
 		break;
 	case Gameplay:
 		std::cout << "I be running GAMEPLAY.";
@@ -199,7 +203,45 @@ void Game::render()
 	m_window.draw(m_doors[1]);
 	m_window.draw(m_doors[2]);
 	m_window.draw(m_doors[3]);
+
+	
+	renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
+	
+
+
 	m_window.display();
+}
+
+void Game::renderStates(sf::RenderWindow& t_window)
+{
+	switch (s_gameStateCur)
+	{
+	case SplashScreen:
+		m_stSplashScreen.OnRender(m_window);
+		break;
+	case MainMenu:
+		m_stMainMenu.OnRender(m_window);
+		break;
+	case Gameplay:
+		break;
+	case GameplayPause:
+		break;
+	case InvWeapons:
+		break;
+	case InvMedals:
+		break;
+	case InvMap:
+		break;
+	case MedalDisplay:
+		break;
+	case WinScreen:
+		break;
+	case LoseScreen:
+		break;
+	default:
+		break;
+	}
+	
 }
 
 /// <summary>
@@ -264,10 +306,7 @@ void Game::setupRoomArray()
 
 void Game::setupStateImages()
 {
-	if (!m_texSplashScreen.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateSplashScreen.png"))
-	{
-		std::cout << "SplashScreen load failed" << std::endl;
-	}
+	
 	if (!m_texMainMenu.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateMainMenu.png"))
 	{
 		std::cout << "StateMainMenu load failed" << std::endl;
@@ -300,8 +339,6 @@ void Game::setupStateImages()
 	{
 		std::cout << "StateLoseScreen load failed" << std::endl;
 	}
-	m_rectShapeStateImage.setTexture(&m_texSplashScreen);
-	m_rectShapeStateImage.setSize(sf::Vector2f(SCREEN_WIDTH, SCREEN_HEIGHT));
 }
 
 /// <summary>
@@ -367,48 +404,35 @@ void Game::checkCollisions()
 	}
 }
 
-void Game::stateKeys(sf::Event t_event)
+void Game::processEventsStates(sf::Event t_event)
 {
 	std::cout << "State keys running!\n\n";
-	if (sf::Keyboard::F1 == t_event.key.code)
+	switch (s_gameStateCur)
 	{
-		setGameState(GameState::SplashScreen);
-	}
-	if (sf::Keyboard::F2 == t_event.key.code)
-	{
-		setGameState(GameState::MainMenu);
-	}
-	if (sf::Keyboard::F3 == t_event.key.code)
-	{
-		setGameState(GameState::Gameplay);
-	}
-	if (sf::Keyboard::F4 == t_event.key.code)
-	{
-		setGameState(GameState::GameplayPause);
-	}
-	if (sf::Keyboard::F5 == t_event.key.code)
-	{
-		setGameState(GameState::InvWeapons);
-	}
-	if (sf::Keyboard::F6 == t_event.key.code)
-	{
-		setGameState(GameState::InvMedals);
-	}
-	if (sf::Keyboard::F7 == t_event.key.code)
-	{
-		setGameState(GameState::InvMap);
-	}
-	if (sf::Keyboard::F8 == t_event.key.code)
-	{
-		setGameState(GameState::MedalDisplay);
-	}
-	if (sf::Keyboard::F9 == t_event.key.code)
-	{
-		setGameState(GameState::WinScreen);
-	}
-	if (sf::Keyboard::F10 == t_event.key.code)
-	{
-		setGameState(GameState::LoseScreen);
+	case SplashScreen:
+		m_stSplashScreen.OnProcessEvents(t_event);
+		break;
+	case MainMenu:
+		m_stMainMenu.OnProcessEvents(t_event);
+		break;
+	case Gameplay:
+		break;
+	case GameplayPause:
+		break;
+	case InvWeapons:
+		break;
+	case InvMedals:
+		break;
+	case InvMap:
+		break;
+	case MedalDisplay:
+		break;
+	case WinScreen:
+		break;
+	case LoseScreen:
+		break;
+	default:
+		break;
 	}
 }
 

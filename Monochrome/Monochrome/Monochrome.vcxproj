@@ -29,6 +29,8 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="RoomGen.cpp" />
+    <ClCompile Include="StMainMenu.cpp" />
+    <ClCompile Include="StSplashScreen.cpp" />
     <ClCompile Include="UpgradeStation.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -42,6 +44,8 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="RoomGen.h" />
     <ClInclude Include="Globals.h" />
+    <ClInclude Include="StMainMenu.h" />
+    <ClInclude Include="StSplashScreen.h" />
     <ClInclude Include="UpgradeStation.h" />
   </ItemGroup>
   <ItemGroup>
@@ -68,7 +72,6 @@
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{70f0d5e8-4c3b-4129-98a6-0334d8856714}</ProjectGuid>
     <RootNamespace>Monochrome</RootNamespace>
-    <WindowsTargetPlatformVersion>10.0.22000.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

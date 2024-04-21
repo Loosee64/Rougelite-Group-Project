@@ -24,6 +24,10 @@
 #include "Crawler.h"
 #include "UpgradeStation.h"
 
+// Includes for state classes, with preface 'St
+#include "StSplashScreen.h"
+#include "StMainMenu.h"
+
 enum GameState		// States for game, currently without 'MedalScreen'
 {
 	SplashScreen,
@@ -49,7 +53,7 @@ public:
 	void run();
 	static void setGameState(GameState t_gameStateNew);
 	static GameState getGameState();
-	
+	sf::View getCamera();
 
 private:
 	Player detective;
@@ -64,18 +68,17 @@ private:
 	void processKeys(sf::Event t_event);
 	void update(sf::Time t_deltaTime);
 	void render();
+	void renderStates(sf::RenderWindow& t_window);
 	
 	void setupFontAndText();
 	void setupSprite();
 	void setupRoomArray();
 	void setupStateImages();
 	void move(); // RoB: Do we need to get rid of this now we have moveRoom?
-	void stateKeys(sf::Event t_event);
+	void processEventsStates(sf::Event t_event);
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
 	void checkCollisions();
-
-
 
 	sf::Sprite m_doors[4];
 	sf::RenderWindow m_window; // main SFML window
@@ -88,7 +91,9 @@ private:
 	sf::Vector2f m_offset;
 	sf::Vector2f m_boomPos;
 
-	sf::Texture m_texSplashScreen;
+	StSplashScreen m_stSplashScreen{ *this }; // Screen for opening of game
+	StMainMenu m_stMainMenu{ *this }; // Screen for main menu
+
 	sf::Texture m_texMainMenu;
 	sf::Texture m_texGameplayPause;
 	sf::Texture m_texInvWeapons;
@@ -97,8 +102,6 @@ private:
 	sf::Texture m_texMedalDisplay;
 	sf::Texture m_texWinScreen;
 	sf::Texture m_texLoseScreen;
-
-	sf::RectangleShape m_rectShapeStateImage;
 
 	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates
