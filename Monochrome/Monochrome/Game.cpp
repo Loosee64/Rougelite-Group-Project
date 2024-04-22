@@ -141,7 +141,7 @@ void Game::update(sf::Time t_deltaTime)
 	moveRoom();
 	detective.update();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
-	updateCamera(detective.getPosition());
+	//updateCamera(detective.getPosition()); RoB commented out
 	if (bullet.getFrames() == 1)
 	{
 		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
@@ -206,6 +206,9 @@ void Game::render()
 	//m_window.draw(m_welcomeMessage);
 	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+
+	updateCamera(detective.getPosition());
+
 	m_window.draw(m_logoSprite);
 	m_window.draw(bullet.getBoom());
 	m_window.draw(detective.getSprite());
