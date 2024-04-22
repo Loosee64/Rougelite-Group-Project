@@ -275,6 +275,7 @@ void Game::checkCollisions()
 	else
 	{
 		detective.setPosition(m_playerSafePos);
+		bullet.setWeaponsArray(upStation.getType());
 	}
 	
 

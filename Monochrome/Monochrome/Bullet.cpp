@@ -36,19 +36,19 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 	{
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
 		{
-			currentWeapon = Weapon::Revolver2;
+			currentWeapon = weapons[0];
 			newWeapon(currentWeapon);
 			m_frames = 60;
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
 		{
-			currentWeapon = Weapon::Shotgun2;
+			currentWeapon = weapons[1];
 			newWeapon(currentWeapon);
 			m_frames = 180;
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
 		{
-			currentWeapon = Weapon::Pipe2;
+			currentWeapon = weapons[2];
 			newWeapon(currentWeapon);
 			m_frames = 30;
 		}
@@ -81,7 +81,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 		m_sprite.setPosition(t_playerPos);
 		m_location = t_playerPos;
 
-		if (currentWeapon < Weapon::Pipe)
+		if (currentWeapon != Weapon::Pipe || currentWeapon != Weapon::Pipe2)
 		{
 			m_velocity = t_target - m_location;
 			length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
@@ -259,6 +259,44 @@ void Bullet::upgradeWeapon(Weapon t_weapon)
 	}
 	
 }
+
+void Bullet::setWeaponsArray(int t_cell)
+{
+	if (t_cell > 0)
+	{
+		if (weapons[t_cell] == Weapon::Revolver)
+		{
+			weapons[t_cell] = Weapon::Revolver2;
+			std::cout << "Revolver2\n";
+		}
+		if (weapons[t_cell] == Weapon::Shotgun)
+		{
+			weapons[t_cell] = Weapon::Shotgun2;
+			std::cout << "Shotgun2\n";
+		}
+		if (weapons[t_cell] == Weapon::Pipe)
+		{
+			weapons[t_cell] = Weapon::Pipe2;
+			std::cout << "Pipe2\n";
+		}
+
+		if (weapons[t_cell] == Weapon::None)
+		{
+			if (t_cell == 1)
+			{
+				weapons[t_cell] = Weapon::Shotgun;
+				std::cout << "Shotgun\n";
+			}
+			if (t_cell == 2)
+			{
+				weapons[t_cell] = Weapon::Pipe;
+				std::cout << "Pipe\n";
+			}
+		}
+	}
+}
+
+
 
 
 

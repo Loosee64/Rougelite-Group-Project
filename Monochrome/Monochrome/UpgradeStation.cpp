@@ -7,6 +7,7 @@
 UpgradeStation::UpgradeStation()
 {
 	setupBody();
+	m_type = (rand() % 3) + 1;
 }
 
 void UpgradeStation::setupBody()
@@ -17,13 +18,27 @@ void UpgradeStation::setupBody()
 	m_body.setPosition({ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 });
 }
 
-sf::Vector2f UpgradeStation::collidePlayer(sf::Sprite t_playerBody)
+void UpgradeStation::upgradeWeapon(Weapon t_weapon)
 {
-	sf::Vector2f outsidePos = t_playerBody.getPosition();
-
-	if (m_body.getGlobalBounds().intersects(t_playerBody.getGlobalBounds()))
+	if (m_active)
 	{
-		return outsidePos;
+		
 	}
 }
+
+int UpgradeStation::getType()
+{
+	if (m_active)
+	{
+		m_active = false;
+		return m_type;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+
+
 

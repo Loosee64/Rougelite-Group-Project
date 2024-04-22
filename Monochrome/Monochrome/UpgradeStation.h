@@ -11,12 +11,16 @@
 class UpgradeStation
 {
 	sf::RectangleShape m_body; //Body of upgrade station
+	int m_type;//what type of upgrade station is this
+	Weapon m_newWeapon;
+	bool m_active;
 
 public:
 	UpgradeStation();
 	void setupBody();
 	sf::RectangleShape getBody() { return m_body; }
 	sf::Vector2f getPosition() { return m_body.getPosition(); }
-	sf::Vector2f collidePlayer(sf::Sprite t_playerBody);
+	void upgradeWeapon(Weapon t_weapon);
+	int getType();
 };
 
