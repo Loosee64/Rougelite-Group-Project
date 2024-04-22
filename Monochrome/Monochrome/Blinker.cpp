@@ -7,8 +7,10 @@ Blinker::Blinker()
 	m_sprite.setTexture(m_texture);
 	m_sprite.setOrigin(0.f, m_sprite.getGlobalBounds().height);
 	m_sprite.scale(2.f, 2.f);
-	m_location = {600.f, 600.f};
+	m_location = {300.f, 300.f};
 	m_sprite.setPosition(m_location);
+	health = 2;
+	max_health = 2;
 }
 
 void Blinker::update()

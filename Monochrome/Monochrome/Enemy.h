@@ -15,6 +15,7 @@ public:
 	// public member functions
 	sf::Sprite getBody();
 	sf::FloatRect getHitBox();
+	void checkBounds(sf::FloatRect t_bullet);
 
 protected:
 	// access for enemy types
@@ -22,8 +23,15 @@ protected:
 	sf::Texture m_texture;
 	sf::Vector2f m_location;
 
+	int health;
+	int max_health;
+
+	void respawn();
+
 private:
 	// private member functions
+	void damage();
+	void death();
 
 	// private member variables
 };

@@ -198,13 +198,13 @@ void Player::checkBorder()
 	{
 		m_location.x = m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.y > SCREEN_HEIGHT)
+	if (m_location.y > SCREEN_HEIGHT - m_sprite.getGlobalBounds().height/2.f)
 	{
-		m_location.y = SCREEN_HEIGHT;
+		m_location.y = SCREEN_HEIGHT - m_sprite.getGlobalBounds().height / 2.f;
 	}
-	if (m_location.y < m_sprite.getGlobalBounds().height)
+	if (m_location.y < m_sprite.getGlobalBounds().height /2.f)
 	{
-		m_location.y = m_sprite.getGlobalBounds().height;
+		m_location.y = m_sprite.getGlobalBounds().height /2.f;
 	}
 	m_sprite.setPosition(m_location);
 }

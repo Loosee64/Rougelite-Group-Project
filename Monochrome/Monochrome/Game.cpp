@@ -152,6 +152,8 @@ void Game::update(sf::Time t_deltaTime)
 	}
 	blinker.update();
 	crawler.update();
+
+	blinker.checkBounds(bullet.getHitBox());
 }
 
 /// <summary>
@@ -204,9 +206,9 @@ void Game::render()
 {
 	//m_window.clear(sf::Color::White);
 	//m_window.draw(m_welcomeMessage);
+	//m_window.draw(m_logoSprite);
 	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
-	m_window.draw(m_logoSprite);
 	m_window.draw(bullet.getBoom());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
