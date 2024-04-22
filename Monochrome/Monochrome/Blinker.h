@@ -18,7 +18,11 @@ private:
 	bool m_passive = true;
 	int m_idling = 0;
 	bool m_idleUp = true;
+	sf::Vector2f jump;
 	
 	// private member functions
 	void animate();
+	void move();
+	void movePassive();
+	void moveBy(sf::Vector2f t_moveV);
 };
