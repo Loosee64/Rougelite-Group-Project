@@ -29,6 +29,17 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="RoomGen.cpp" />
+    <ClCompile Include="StGameplay.cpp" />
+    <ClCompile Include="StGameplayPause.cpp" />
+    <ClCompile Include="StInvMap.cpp" />
+    <ClCompile Include="StInvMedals.cpp" />
+    <ClCompile Include="StInvWeapons.cpp" />
+    <ClCompile Include="StLoseScreen.cpp" />
+    <ClCompile Include="StMainMenu.cpp" />
+    <ClCompile Include="StMedalDisplay.cpp" />
+    <ClCompile Include="StSplashScreen.cpp" />
+    <ClCompile Include="StWinScreen.cpp" />
+    <ClCompile Include="UpgradeStation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Blinker.h" />
@@ -41,15 +52,32 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="RoomGen.h" />
     <ClInclude Include="Globals.h" />
+    <ClInclude Include="StGameplay.h" />
+    <ClInclude Include="StGameplayPause.h" />
+    <ClInclude Include="StInvMap.h" />
+    <ClInclude Include="StInvMedals.h" />
+    <ClInclude Include="StInvWeapons.h" />
+    <ClInclude Include="StLoseScreen.h" />
+    <ClInclude Include="StMainMenu.h" />
+    <ClInclude Include="StMedalDisplay.h" />
+    <ClInclude Include="StSplashScreen.h" />
+    <ClInclude Include="StWinScreen.h" />
+    <ClInclude Include="UpgradeStation.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\Blinker.png" />
-    <Image Include="ASSETS\IMAGES\bullet.png" />
     <Image Include="ASSETS\IMAGES\Crawler.png" />
     <Image Include="ASSETS\IMAGES\Detective.png" />
     <Image Include="ASSETS\IMAGES\Eye.png" />
     <Image Include="ASSETS\IMAGES\Eye1.png" />
     <Image Include="ASSETS\IMAGES\Giant.png" />
+    <Image Include="ASSETS\IMAGES\rooms\closed wall.png" />
+    <Image Include="ASSETS\IMAGES\rooms\dark_room.png" />
+    <Image Include="ASSETS\IMAGES\rooms\detective_room.png" />
+    <Image Include="ASSETS\IMAGES\rooms\item_room.png" />
+    <Image Include="ASSETS\IMAGES\rooms\light_room.png" />
+    <Image Include="ASSETS\IMAGES\rooms\rooms.png" />
+    <Image Include="ASSETS\IMAGES\rooms\upgrade_room.png" />
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</DeploymentContent>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</DeploymentContent>
@@ -67,7 +95,6 @@
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{70f0d5e8-4c3b-4129-98a6-0334d8856714}</ProjectGuid>
     <RootNamespace>Monochrome</RootNamespace>
-    <WindowsTargetPlatformVersion>10.0.22621.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
