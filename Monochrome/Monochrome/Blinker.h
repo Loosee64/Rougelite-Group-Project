@@ -11,6 +11,7 @@ class Blinker : public Enemy
 public:
 	Blinker();
 	void update();
+	sf::Vector2f getPosition() { return m_sprite.getPosition(); }
 
 private:
 	// private member variables
