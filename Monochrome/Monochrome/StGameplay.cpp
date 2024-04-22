@@ -5,6 +5,17 @@
 
 StGameplay::StGameplay(Game& t_game) : m_game{ t_game }
 {
+	sf::Vector2f screenSize = sf::Vector2f(SCREEN_WIDTH, SCREEN_HEIGHT);
+	m_rectShapeBG.setSize(screenSize);
+	m_rectShapeBG.setScale(sf::Vector2f(1.15f, 1.15f));
+	sf::Vector2f midScreen = screenSize * 0.5f;
+	m_rectShapeBG.setOrigin(midScreen);
+	m_rectShapeBG.setPosition(midScreen);
+	if (!m_texDefaultRoom.loadFromFile("ASSETS\\IMAGES\\ROOMS\\rooms.png"))
+	{
+		std::cout << "rooms.png load failed" << std::endl;
+	}
+	m_rectShapeBG.setTexture(&m_texDefaultRoom);
 	// Setup HUD here
 }
 
@@ -35,5 +46,6 @@ void StGameplay::OnProcessEvents(sf::Event t_event)
 void StGameplay::OnRender(sf::RenderWindow& t_window)
 {
 	t_window.setView(t_window.getDefaultView()); // Reset view to default for screen furniture
-	// t_window.draw(m_rectShapeBG); Draw hud elements here.
+	t_window.draw(m_rectShapeBG); 
+	// Draw hud elements here.
 }

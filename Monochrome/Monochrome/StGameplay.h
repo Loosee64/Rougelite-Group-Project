@@ -13,8 +13,9 @@ class Game;
 
 class StGameplay
 {
-	//sf::Texture m_texMainMenu;
-	//sf::RectangleShape m_rectShapeBG; Hud stuff goes here - RoB
+	sf::Texture m_texDefaultRoom;
+	sf::RectangleShape m_rectShapeBG;
+	// Hud stuff goes here - RoB
 	Game& m_game;
 
 public:
