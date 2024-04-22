@@ -64,6 +64,7 @@ private:
 	sf::Vector2f m_cameraCentre;
 	sf::Vector2f m_offset;
 	sf::Vector2f m_boomPos;
+	sf::Vector2f m_playerSafePos; //Used for the upgrade station, position before Player collided
 
 	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates

@@ -36,6 +36,7 @@ public:
 	void checkBorder();
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
+	void setPosition(sf::Vector2f t_newPos) { m_location = t_newPos; }
 	void damage();
 	bool checkAlive();
 	void reset();

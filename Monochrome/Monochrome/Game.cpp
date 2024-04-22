@@ -268,14 +268,16 @@ void Game::checkCollisions()
 			m_boomPos = bullet.getPosition();
 		}
 	}
-	if (bullet.getBoomBox().intersects(blinker.getHitBox()))
+	if (!detective.getSprite().getGlobalBounds().intersects(upStation.getBody().getGlobalBounds()))
 	{
-		std::cout << "ding\n";
+		m_playerSafePos = detective.getPosition();
 	}
-	if (detective.getHitBox().intersects(upStation.getBody().getGlobalBounds()))
+	else
 	{
-		//std::cout << "collide station\n";
+		detective.setPosition(m_playerSafePos);
 	}
+	
+
 	if (detective.getPosition().x >= SCREEN_WIDTH / 2 - 66 && detective.getPosition().x <= SCREEN_WIDTH/2 + 66)
 	{
 		if (detective.getPosition().y >= SCREEN_HEIGHT /2 - 100 && detective.getPosition().y <= SCREEN_HEIGHT/2 + 100)
