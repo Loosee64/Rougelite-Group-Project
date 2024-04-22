@@ -5,6 +5,7 @@
 /// </summary>
 
 #include "Player.h"   // include Player header file
+#include "Game.h"
 #include <iostream>
 
 // Player function definitions here
@@ -15,6 +16,7 @@ Player::Player()
 	setupSprite();
 	std::cout << m_sprite.getOrigin().x;
 	std::cout << "\n" << m_sprite.getOrigin().y;
+	Game::setGameState(GameState::Gameplay);
 }
 
 void Player::update()
