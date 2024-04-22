@@ -107,6 +107,11 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
+	{
+		upStation.reset();
+	}
+
 
 	if (m_exitGame)
 	{
@@ -257,7 +262,7 @@ void Game::checkCollisions()
 		detective.damage();
 	}
 	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
-		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() < Weapon::Pipe)
+		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
 		{
 			bullet.setInactive();
 		}
@@ -276,6 +281,11 @@ void Game::checkCollisions()
 	{
 		detective.setPosition(m_playerSafePos);
 		bullet.setWeaponsArray(upStation.getType());
+		if (upStation.getType() == 3)
+		{
+			detective.upgradeHealth();
+		}
+		upStation.setInactive();
 	}
 	
 

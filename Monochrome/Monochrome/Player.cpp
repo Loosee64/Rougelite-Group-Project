@@ -162,6 +162,15 @@ sf::FloatRect Player::getHitBox()
 	return bounds;
 }
 
+void Player::upgradeHealth()
+{
+	if (max_health <= 12)
+	{
+		max_health++;
+		std::cout << "Health2\n";
+	}
+}
+
 sf::Vector2f Player::move(Direction t_direction)
 {
 	sf::Vector2f movement = { 0.f, 0.f };

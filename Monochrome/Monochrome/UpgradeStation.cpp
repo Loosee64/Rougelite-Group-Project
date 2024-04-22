@@ -7,7 +7,8 @@
 UpgradeStation::UpgradeStation()
 {
 	setupBody();
-	m_type = (rand() % 3) + 1;
+	//m_type = (rand() % 4);
+	m_type = 3;
 }
 
 void UpgradeStation::setupBody()
@@ -18,26 +19,27 @@ void UpgradeStation::setupBody()
 	m_body.setPosition({ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 });
 }
 
-void UpgradeStation::upgradeWeapon(Weapon t_weapon)
-{
-	if (m_active)
-	{
-		
-	}
-}
 
 int UpgradeStation::getType()
 {
 	if (m_active)
 	{
-		m_active = false;
 		return m_type;
 	}
 	else
 	{
-		return 0;
+		return -1;
 	}
 }
+
+void UpgradeStation::reset()
+{
+	//m_type = (rand() % 3);
+	m_type = 3;
+	m_active = true;
+}
+
+
 
 
 

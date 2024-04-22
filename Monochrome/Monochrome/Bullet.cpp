@@ -81,7 +81,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 		m_sprite.setPosition(t_playerPos);
 		m_location = t_playerPos;
 
-		if (currentWeapon != Weapon::Pipe || currentWeapon != Weapon::Pipe2)
+		if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
 		{
 			m_velocity = t_target - m_location;
 			length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
@@ -110,7 +110,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 
 void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
-	if (currentWeapon < Weapon::Pipe)
+	if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
 	{
 		m_location = m_sprite.getPosition();
 		m_location += m_velocity;
@@ -262,7 +262,7 @@ void Bullet::upgradeWeapon(Weapon t_weapon)
 
 void Bullet::setWeaponsArray(int t_cell)
 {
-	if (t_cell > 0)
+	if (t_cell > -1)
 	{
 		if (weapons[t_cell] == Weapon::Revolver)
 		{
