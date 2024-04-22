@@ -15,8 +15,8 @@ enum class Direction
 	West,
 };
 
-const int SCREEN_WIDTH = 800;
-const int SCREEN_HEIGHT = 600;
+const int unsigned SCREEN_WIDTH = 768; // 800; <- old settings (RoB)
+const int unsigned SCREEN_HEIGHT = 576; // 600; <- old settings (RoB)
 
 const int MAX_COL = 10; // number of columns in room array (roomPos.x)
 const int MAX_ROW = 5; // number of rows in room array (roomPos.y)

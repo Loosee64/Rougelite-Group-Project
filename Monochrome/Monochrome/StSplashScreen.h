@@ -1,3 +1,7 @@
+/// <summary>
+/// State class, Game::Update/ProcessEvents/Render routed through this if selected
+/// @author RoBert McGregor (C00302210)
+/// </summary>
 #pragma once
 
 #include <SFML/Graphics.hpp>

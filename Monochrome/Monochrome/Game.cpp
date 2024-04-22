@@ -20,7 +20,7 @@ GameState Game::s_gameStateCur = GameState::SplashScreen;
 /// load and setup the image
 /// </summary>
 Game::Game() :
-	m_window{ sf::VideoMode{ 800U, 600U, 32U }, "SFML Game" },
+	m_window{ sf::VideoMode{ SCREEN_WIDTH, SCREEN_HEIGHT, 32U }, "SFML Game" },
 	m_exitGame{false} //when true game will exit
 {
 	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -69,14 +69,18 @@ void Game::run()
 }
 
 /// <summary>
-/// 
+/// Sets private state var, may trigger transitions later.
 /// </summary>
-/// <param name="t_gameStateNew"></param>
+/// <param name="t_gameStateNew">Newly triggered game state</param>
 void Game::setGameState(GameState t_gameStateNew)
 {
 	s_gameStateCur = t_gameStateNew;
 }
 
+/// <summary>
+/// Gets current state var, might be used for state entry/exit code
+/// </summary>
+/// <returns>Current state as enum</returns>
 GameState Game::getGameState()
 {
 	return s_gameStateCur;
@@ -132,41 +136,7 @@ void Game::update(sf::Time t_deltaTime)
 		m_window.close();
 	}
 
-	switch (s_gameStateCur)
-	{
-	case SplashScreen:
-		m_stSplashScreen.OnUpdate(t_deltaTime);
-		break;
-	case MainMenu:
-		m_stMainMenu.OnUpdate(t_deltaTime);
-		break;
-	case Gameplay:
-		std::cout << "I be running GAMEPLAY.";
-		break;
-	case GameplayPause:
-		std::cout << "I be running GAMEPLAY_PAUSE.";
-		break;
-	case InvWeapons:
-		std::cout << "I be running INV_WEAPONS.";
-		break;
-	case InvMedals:
-		std::cout << "I be running INV_MEDALS.";
-		break;
-	case InvMap:
-		std::cout << "I be running INV_MAP.";
-		break;
-	case MedalDisplay:
-		std::cout << "I be running MEDAL_DISPLAY.";
-		break;
-	case WinScreen:
-		std::cout << "I be running WIN_SCREEN.";
-		break;
-	case LoseScreen:
-		std::cout << "I be running LOSE_SCREEN.";
-		break;
-	default:
-		break;
-	}
+	updateStates(t_deltaTime);
 
 	moveRoom();
 	detective.update();
@@ -182,6 +152,49 @@ void Game::update(sf::Time t_deltaTime)
 	}
 	blinker.update();
 	crawler.update();
+}
+
+/// <summary>
+/// Switch for state classes, 1/3. Powers interactions per state.
+/// </summary>
+/// <param name="t_deltaTime">Deltatime copied to state</param>
+void Game::updateStates(sf::Time t_deltaTime)
+{
+	switch (s_gameStateCur)
+	{
+	case SplashScreen:
+		m_stSplashScreen.OnUpdate(t_deltaTime);
+		break;
+	case MainMenu:
+		m_stMainMenu.OnUpdate(t_deltaTime);
+		break;
+	case Gameplay:
+		m_stGameplay.OnUpdate(t_deltaTime);
+		break;
+	case GameplayPause:
+		m_stGameplayPause.OnUpdate(t_deltaTime);
+		break;
+	case InvWeapons:
+		m_stInvWeapons.OnUpdate(t_deltaTime);
+		break;
+	case InvMedals:
+		m_stInvMedals.OnUpdate(t_deltaTime);
+		break;
+	case InvMap:
+		m_stInvMap.OnUpdate(t_deltaTime);
+		break;
+	case MedalDisplay:
+		m_stMedalDisplay.OnUpdate(t_deltaTime);
+		break;
+	case WinScreen:
+		m_stWinScreen.OnUpdate(t_deltaTime);
+		break;
+	case LoseScreen:
+		m_stLoseScreen.OnUpdate(t_deltaTime);
+		break;
+	default:
+		break;
+	}
 }
  
 /// <summary>
@@ -204,14 +217,15 @@ void Game::render()
 	m_window.draw(m_doors[2]);
 	m_window.draw(m_doors[3]);
 
-	
 	renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
 	
-
-
 	m_window.display();
 }
 
+/// <summary>
+/// Switch for state classes, 2/3. Handles rendering objects per state.
+/// </summary>
+/// <param name="t_window">Target window referenced to state</param>
 void Game::renderStates(sf::RenderWindow& t_window)
 {
 	switch (s_gameStateCur)
@@ -223,25 +237,32 @@ void Game::renderStates(sf::RenderWindow& t_window)
 		m_stMainMenu.OnRender(m_window);
 		break;
 	case Gameplay:
+		m_stGameplay.OnRender(m_window);
 		break;
 	case GameplayPause:
+		m_stGameplayPause.OnRender(m_window);
 		break;
 	case InvWeapons:
+		m_stInvWeapons.OnRender(m_window);
 		break;
 	case InvMedals:
+		m_stInvMedals.OnRender(m_window);
 		break;
 	case InvMap:
+		m_stInvMap.OnRender(m_window);
 		break;
 	case MedalDisplay:
+		m_stMedalDisplay.OnRender(m_window);
 		break;
 	case WinScreen:
+		m_stWinScreen.OnRender(m_window);
 		break;
 	case LoseScreen:
+		m_stLoseScreen.OnRender(m_window);
 		break;
 	default:
 		break;
 	}
-	
 }
 
 /// <summary>
@@ -301,43 +322,6 @@ void Game::setupRoomArray()
 		if (m_roomsArray[i].getRoom() != sf::Color::Black) {
 			std::cout << " (" << std::to_string(i % MAX_COL) << ", " << std::to_string(i / MAX_COL) << ")"; // display vector position of empty room
 		}
-	}
-}
-
-void Game::setupStateImages()
-{
-	
-	if (!m_texMainMenu.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateMainMenu.png"))
-	{
-		std::cout << "StateMainMenu load failed" << std::endl;
-	}
-	if (!m_texGameplayPause.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateGamePlayPause.png"))
-	{
-		std::cout << "StateGamePlayPause load failed" << std::endl;
-	}
-	if (!m_texInvWeapons.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvWeapons.png"))
-	{
-		std::cout << "StateInvWeapons load failed" << std::endl;
-	}
-	if (!m_texInvMedals.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvMedals.png"))
-	{
-		std::cout << "StateInvMedals load failed" << std::endl;
-	}
-	if (!m_texInvMap.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvMap.png"))
-	{
-		std::cout << "StateInvMap load failed" << std::endl;
-	}
-	if (!m_texMedalDisplay.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateMedalDisplay.png"))
-	{
-		std::cout << "StateMedalDisplay load failed" << std::endl;
-	}
-	if (!m_texWinScreen.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateWinScreen.png"))
-	{
-		std::cout << "StateWinScreen load failed" << std::endl;
-	}
-	if (!m_texLoseScreen.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateLoseScreen.png"))
-	{
-		std::cout << "StateLoseScreen load failed" << std::endl;
 	}
 }
 
@@ -404,9 +388,12 @@ void Game::checkCollisions()
 	}
 }
 
+/// <summary>
+/// Switch for state classes, 2/3. Handles input per state.
+/// </summary>
+/// <param name="t_event">Current event copied to state</param>
 void Game::processEventsStates(sf::Event t_event)
 {
-	std::cout << "State keys running!\n\n";
 	switch (s_gameStateCur)
 	{
 	case SplashScreen:
@@ -416,23 +403,79 @@ void Game::processEventsStates(sf::Event t_event)
 		m_stMainMenu.OnProcessEvents(t_event);
 		break;
 	case Gameplay:
+		m_stGameplay.OnProcessEvents(t_event);
 		break;
 	case GameplayPause:
+		m_stGameplayPause.OnProcessEvents(t_event);
 		break;
 	case InvWeapons:
+		m_stInvWeapons.OnProcessEvents(t_event);
 		break;
 	case InvMedals:
+		m_stInvMedals.OnProcessEvents(t_event);
 		break;
 	case InvMap:
+		m_stInvMap.OnProcessEvents(t_event);
 		break;
 	case MedalDisplay:
+		m_stMedalDisplay.OnProcessEvents(t_event);
 		break;
 	case WinScreen:
+		m_stWinScreen.OnProcessEvents(t_event);
 		break;
 	case LoseScreen:
+		m_stLoseScreen.OnProcessEvents(t_event);
 		break;
 	default:
 		break;
+	}
+}
+
+/// <summary>
+/// Temporary handling of input to switch between states using F keys
+/// </summary>
+/// <param name="t_event">Current event copied to if statements</param>
+void Game::processEventsTempKeys(sf::Event t_event)
+{
+	if (sf::Keyboard::F1 == t_event.key.code)
+	{
+		setGameState(GameState::SplashScreen);
+	}
+	if (sf::Keyboard::F2 == t_event.key.code)
+	{
+		setGameState(GameState::MainMenu);
+	}
+	if (sf::Keyboard::F3 == t_event.key.code)
+	{
+		setGameState(GameState::Gameplay);
+	}
+	if (sf::Keyboard::F4 == t_event.key.code)
+	{
+		setGameState(GameState::GameplayPause);
+	}
+	if (sf::Keyboard::F5 == t_event.key.code)
+	{
+		setGameState(GameState::InvWeapons);
+	}
+	if (sf::Keyboard::F6 == t_event.key.code)
+	{
+		setGameState(GameState::InvMedals);
+	}
+	if (sf::Keyboard::F7 == t_event.key.code)
+	{
+		setGameState(GameState::InvMap);
+	}
+	if (sf::Keyboard::F8 == t_event.key.code)
+	{
+		setGameState(GameState::MedalDisplay);
+	}
+	if (sf::Keyboard::F9 == t_event.key.code)
+	{
+		setGameState(GameState::WinScreen);
+	}
+	if (sf::Keyboard::F10 == t_event.key.code)
+	{
+		setGameState(GameState::LoseScreen);
 	}
 }
 
