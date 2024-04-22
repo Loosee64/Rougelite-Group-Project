@@ -93,7 +93,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 			m_degreesTarget = t_target - m_location;
 			m_degreesTarget -= m_degrees0;
 			angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
-			angle *= (180 / 3.14159);
+			angle *= (180 / 3.14159f);
 			angle -= 270;
 			angle *= -1;
 			m_curveStart = angle - 50;

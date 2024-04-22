@@ -162,34 +162,34 @@ void Game::updateStates(sf::Time t_deltaTime)
 {
 	switch (s_gameStateCur)
 	{
-	case SplashScreen:
+	case GameState::SplashScreen:
 		m_stSplashScreen.OnUpdate(t_deltaTime);
 		break;
-	case MainMenu:
+	case GameState::MainMenu:
 		m_stMainMenu.OnUpdate(t_deltaTime);
 		break;
-	case Gameplay:
+	case GameState::Gameplay:
 		m_stGameplay.OnUpdate(t_deltaTime);
 		break;
-	case GameplayPause:
+	case GameState::GameplayPause:
 		m_stGameplayPause.OnUpdate(t_deltaTime);
 		break;
-	case InvWeapons:
+	case GameState::InvWeapons:
 		m_stInvWeapons.OnUpdate(t_deltaTime);
 		break;
-	case InvMedals:
+	case GameState::InvMedals:
 		m_stInvMedals.OnUpdate(t_deltaTime);
 		break;
-	case InvMap:
+	case GameState::InvMap:
 		m_stInvMap.OnUpdate(t_deltaTime);
 		break;
-	case MedalDisplay:
+	case GameState::MedalDisplay:
 		m_stMedalDisplay.OnUpdate(t_deltaTime);
 		break;
-	case WinScreen:
+	case GameState::WinScreen:
 		m_stWinScreen.OnUpdate(t_deltaTime);
 		break;
-	case LoseScreen:
+	case GameState::LoseScreen:
 		m_stLoseScreen.OnUpdate(t_deltaTime);
 		break;
 	default:
@@ -230,34 +230,34 @@ void Game::renderStates(sf::RenderWindow& t_window)
 {
 	switch (s_gameStateCur)
 	{
-	case SplashScreen:
+	case GameState::SplashScreen:
 		m_stSplashScreen.OnRender(m_window);
 		break;
-	case MainMenu:
+	case GameState::MainMenu:
 		m_stMainMenu.OnRender(m_window);
 		break;
-	case Gameplay:
+	case GameState::Gameplay:
 		m_stGameplay.OnRender(m_window);
 		break;
-	case GameplayPause:
+	case GameState::GameplayPause:
 		m_stGameplayPause.OnRender(m_window);
 		break;
-	case InvWeapons:
+	case GameState::InvWeapons:
 		m_stInvWeapons.OnRender(m_window);
 		break;
-	case InvMedals:
+	case GameState::InvMedals:
 		m_stInvMedals.OnRender(m_window);
 		break;
-	case InvMap:
+	case GameState::InvMap:
 		m_stInvMap.OnRender(m_window);
 		break;
-	case MedalDisplay:
+	case GameState::MedalDisplay:
 		m_stMedalDisplay.OnRender(m_window);
 		break;
-	case WinScreen:
+	case GameState::WinScreen:
 		m_stWinScreen.OnRender(m_window);
 		break;
-	case LoseScreen:
+	case GameState::LoseScreen:
 		m_stLoseScreen.OnRender(m_window);
 		break;
 	default:
@@ -396,34 +396,34 @@ void Game::processEventsStates(sf::Event t_event)
 {
 	switch (s_gameStateCur)
 	{
-	case SplashScreen:
+	case GameState::SplashScreen:
 		m_stSplashScreen.OnProcessEvents(t_event);
 		break;
-	case MainMenu:
+	case GameState::MainMenu:
 		m_stMainMenu.OnProcessEvents(t_event);
 		break;
-	case Gameplay:
+	case GameState::Gameplay:
 		m_stGameplay.OnProcessEvents(t_event);
 		break;
-	case GameplayPause:
+	case GameState::GameplayPause:
 		m_stGameplayPause.OnProcessEvents(t_event);
 		break;
-	case InvWeapons:
+	case GameState::InvWeapons:
 		m_stInvWeapons.OnProcessEvents(t_event);
 		break;
-	case InvMedals:
+	case GameState::InvMedals:
 		m_stInvMedals.OnProcessEvents(t_event);
 		break;
-	case InvMap:
+	case GameState::InvMap:
 		m_stInvMap.OnProcessEvents(t_event);
 		break;
-	case MedalDisplay:
+	case GameState::MedalDisplay:
 		m_stMedalDisplay.OnProcessEvents(t_event);
 		break;
-	case WinScreen:
+	case GameState::WinScreen:
 		m_stWinScreen.OnProcessEvents(t_event);
 		break;
-	case LoseScreen:
+	case GameState::LoseScreen:
 		m_stLoseScreen.OnProcessEvents(t_event);
 		break;
 	default:
