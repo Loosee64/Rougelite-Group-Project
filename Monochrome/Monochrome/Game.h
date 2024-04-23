@@ -64,6 +64,10 @@ public:
 	void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
 
+	sf::Font m_fontAmaticSCRegular;	// Handwriting font for Monochrome
+	sf::Font m_fontMoinho_1;		// Handwriting font for Monochrome
+	
+
 private:
 	Player detective;
 	Bullet bullet;
@@ -90,11 +94,11 @@ private:
 	void checkCollisions();
 
 	sf::Sprite m_doors[4];
-	sf::RenderWindow m_window; // main SFML window
-	sf::Font m_ArialBlackfont; // font used by message
-	sf::Text m_welcomeMessage; // text used for message on screen
-	sf::Texture m_logoTexture; // texture used for sfml logo
-	sf::Sprite m_logoSprite; // sprite used for sfml logo
+	sf::RenderWindow m_window;	// main SFML window
+	sf::Font m_ArialBlackfont;	// font used by message
+	sf::Text m_welcomeMessage;	// text used for message on screen
+	sf::Texture m_logoTexture;	// texture used for sfml logo
+	sf::Sprite m_logoSprite;	// sprite used for sfml logo
 	sf::View m_camera;
 	sf::Vector2f m_cameraCentre;
 	sf::Vector2f m_offset;
