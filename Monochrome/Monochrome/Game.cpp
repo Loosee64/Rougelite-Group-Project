@@ -215,7 +215,6 @@ void Game::render()
 
 	updateCamera(detective.getPosition());
 
-	m_window.draw(m_logoSprite);
 	m_window.draw(bullet.getBoom());
 	m_window.draw(upStation.getBody());
 	m_window.draw(detective.getSprite());
