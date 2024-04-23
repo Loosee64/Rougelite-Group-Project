@@ -7,16 +7,14 @@
 UpgradeStation::UpgradeStation()
 {
 	setupBody();
-	//m_type = (rand() % 4);
-	m_type = 3;
+	m_type = (rand() % 4);
 }
 
 void UpgradeStation::setupBody()
 {
 	m_body.setFillColor(sf::Color::Color(255, 192, 203, 255));
-	m_body.setSize({ 100, 100 });
-	m_body.setOrigin(50, 50);
-	m_body.setPosition({ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 });
+	m_body.setSize({ 384, 222 });
+	m_body.setPosition(10000, 10000);
 }
 
 
@@ -34,9 +32,20 @@ int UpgradeStation::getType()
 
 void UpgradeStation::reset()
 {
-	//m_type = (rand() % 3);
-	m_type = 3;
+	m_type = (rand() % 3);
 	m_active = true;
+}
+
+void UpgradeStation::spawn()
+{
+	m_body.setPosition({ 190, 288 });
+	m_active = true;
+}
+
+void UpgradeStation::despawn()
+{
+	m_body.setPosition(10000, 10000);
+	m_active = false;
 }
 
 

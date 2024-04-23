@@ -13,7 +13,7 @@ class UpgradeStation
 	sf::RectangleShape m_body; //Body of upgrade station
 	int m_type;//what type of upgrade station is this
 	Weapon m_newWeapon;
-	bool m_active{ true };
+	bool m_active{ false };
 
 public:
 	UpgradeStation();
@@ -23,5 +23,7 @@ public:
 	int getType();
 	void reset();
 	void setInactive() { m_active = false; }
+	void spawn();
+	void despawn();
 };
 

@@ -373,6 +373,15 @@ void Game::moveRoom()
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
 	}
+
+	if (m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom() == sf::Color::Blue)
+	{
+		upStation.spawn();
+	}
+	else
+	{
+		upStation.despawn();
+	}
 }
 
 void Game::checkCollisions()
@@ -407,14 +416,6 @@ void Game::checkCollisions()
 		upStation.setInactive();
 	}
 	
-
-	if (detective.getPosition().x >= SCREEN_WIDTH / 2 - 66 && detective.getPosition().x <= SCREEN_WIDTH/2 + 66)
-	{
-		if (detective.getPosition().y >= SCREEN_HEIGHT /2 - 100 && detective.getPosition().y <= SCREEN_HEIGHT/2 + 100)
-		{
-			std::cout << "ding";
-		}
-	}
 }
 
 /// <summary>
