@@ -36,19 +36,6 @@
 #include "StWinScreen.h"
 #include "StMedalDisplay.h"
 
-enum class GameState		// States for game, currently without 'MedalScreen'
-{
-	SplashScreen,
-	MainMenu,
-	Gameplay,
-	GameplayPause,
-	InvWeapons,		// Might make sense to do separate enums for Inventory,
-	InvMedals,		// but this project is so small it's probably more
-	InvMap,			// convenient to be able to swap on one var.
-	MedalDisplay,
-	WinScreen,
-	LoseScreen
-};
 
 class Game
 {
@@ -63,6 +50,10 @@ public:
 	static GameState getGameState();
 	void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
+	
+	sf::RenderWindow m_window; // main SFML window
+	void processEvents();
+	void update(sf::Time t_deltaTime);
 
 private:
 	Player detective;
@@ -73,9 +64,9 @@ private:
 
 	static GameState s_gameStateCur; // Used to branch overall game behavior.
 
-	void processEvents();
+	
 	void processKeys(sf::Event t_event);
-	void update(sf::Time t_deltaTime);
+	
 	void updateStates(sf::Time t_deltaTime);
 	void render();
 	void renderStates(sf::RenderWindow& t_window);
@@ -90,7 +81,7 @@ private:
 	void checkCollisions();
 
 	sf::Sprite m_doors[4];
-	sf::RenderWindow m_window; // main SFML window
+	
 	sf::Font m_ArialBlackfont; // font used by message
 	sf::Text m_welcomeMessage; // text used for message on screen
 	sf::Texture m_logoTexture; // texture used for sfml logo

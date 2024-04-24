@@ -40,32 +40,10 @@ Game::Game() :
 Game::~Game(){}
 
 
-/// <summary>
-/// main game loop
-/// update 60 times per second,
-/// process update as often as possible and at least 60 times per second
-/// draw as often as possible but only updates are on time
-/// if updates run slow then don't render frames
-/// </summary>
+
 void Game::run()
-{	
+{
 	
-	sf::Clock clock;
-	sf::Time timeSinceLastUpdate = sf::Time::Zero;
-	const float fps{ 60.0f };
-	sf::Time timePerFrame = sf::seconds(1.0f / fps); // 60 fps
-	while (m_window.isOpen())
-	{
-		processEvents(); // as many as possible
-		timeSinceLastUpdate += clock.restart();
-		while (timeSinceLastUpdate > timePerFrame)
-		{
-			timeSinceLastUpdate -= timePerFrame;
-			processEvents(); // at least 60 fps
-			update(timePerFrame); //60 fps
-		}
-		render(); // as many as possible
-	}
 }
 
 /// <summary>
@@ -214,22 +192,7 @@ void Game::render()
 	//m_window.draw(m_welcomeMessage);
 	//m_window.draw(m_logoSprite);
 	
-	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
-	updateCamera(detective.getPosition());
-	m_window.draw(bullet.getBoom());
-	m_window.draw(upStation.getBody());
-	m_window.draw(detective.getSprite());
-	m_window.draw(bullet.getSprite());
-	m_window.draw(blinker.getBody());
-	m_window.draw(bullet.getFlames());
-	m_window.draw(m_doors[0]);
-	m_window.draw(m_doors[1]);
-	m_window.draw(m_doors[2]);
-	m_window.draw(m_doors[3]);
 
-	renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
-	
-	m_window.display();
 }
 
 /// <summary>
