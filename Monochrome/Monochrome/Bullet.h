@@ -12,36 +12,34 @@
 
 class Bullet
 {
-	float m_speed;
-	float m_length;
-	sf::CircleShape m_sprite;
+	sf::CircleShape m_sprite; //Sprite for bullet
 	sf::CircleShape m_boom; //circle for Shotgun2 explosive
 	sf::CircleShape m_flames;//circle for Pipe2 flames
-	sf::Texture m_texture;
-	sf::Vector2f m_location;
-	sf::Vector2f m_velocity;
-	float length;
-	float speed = 20;
-	int m_damagePoints = 2;
-	float angle;
+	sf::Texture m_texture; //Texture for bullet sprite
+	sf::Vector2f m_location; //current location of the bullet
+	sf::Vector2f m_velocity; //velocity of the bullet
+	float length; //Length of the line the bullet travels
+	float speed = 20; //Speed the bullet travels at
+	int m_damagePoints = 2; //How much damage an bullet deals
+	float angle; //angle the Pipe bullet travels
 
-	sf::Vector2f mousePos;
-	sf::Vector2f m_degrees0{0, 1};
-	sf::Vector2f m_degreesTarget;
-	float m_curveStart;
-	float m_curveEnd;
-	int m_frames{ 60 };
-	int m_healthLimit{ 1 };
+	sf::Vector2f mousePos; //Position of the mouse
+	sf::Vector2f m_degrees0{0, 1}; //Location of angle 0
+	sf::Vector2f m_degreesTarget; //Angle of the target for Pipe trajectory
+	float m_curveStart; //start of the curved trajectory of Pipe
+	float m_curveEnd; //end of the curved trajectory of Pipe
+	int m_frames{ 60 }; //counter of frames that have passed
+	int m_healthLimit{ 1 }; //Minimum health detective can have for weapon to fire
 	int frameLimit{ 60 };//frame count for the weapon cooldown
-	float lerpy;
-	float lerpy2;
+	float lerpy; //lerp to move bullet in Pipe mode in curved direction
+	float lerpy2; //Lerp to move flame following bullet in Pipe2 mode in curved direction
 
 	bool m_revolver2Bump{ true };//bool for if the revolver2 has bumped through an enemy yet
 	bool m_maxBoomReached{ false }; //bool for if the boom has reached maximum radius yet
 	bool m_active{ false }; //bool for if the bullet has been fired
 
-	Weapon currentWeapon = weapons[0];
-	Weapon weapons[3] = {Weapon::Revolver};
+	Weapon currentWeapon = weapons[0];  //Current weapon equiped
+	Weapon weapons[3] = {Weapon::Revolver}; //Array of weapons unlocked
 
 public:
 	Bullet();
@@ -63,7 +61,6 @@ public:
 	int getFrames() { return m_frames; }
 	void newWeapon(Weapon t_newWeapon);
 	Weapon getWeapon() {return currentWeapon;}
-	void upgradeWeapon(Weapon t_weapon);
 	void setInactive() { m_active = false; }
 	void setWeaponsArray(int t_cell);
 };

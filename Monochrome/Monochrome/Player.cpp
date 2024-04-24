@@ -19,6 +19,9 @@ Player::Player()
 	Game::setGameState(GameState::Gameplay);
 }
 
+/// <summary>
+/// Update function for the Player
+/// </summary>
 void Player::update()
 {
 	float normalise = 0.f;
@@ -67,7 +70,9 @@ void Player::update()
 }
 
 
-
+/// <summary>
+/// Sets up assets for the Player
+/// </summary>
 void Player::setupSprite()
 {
 	if (!m_playerTexture.loadFromFile("ASSETS\\IMAGES\\Detective.png"))
@@ -102,11 +107,18 @@ void Player::setupSprite()
 //	}
 //}
 
+/// <summary>
+/// Returns current location of Player
+/// </summary>
+/// <returns>Location of Player</returns>
 sf::Vector2f Player::getPosition()
 {
 	return m_location;
 }
 
+/// <summary>
+/// Deals damage to Player
+/// </summary>
 void Player::damage()
 {
 	health--;
@@ -117,11 +129,18 @@ void Player::damage()
 	}
 }
 
+/// <summary>
+/// Checks current status of Player life
+/// </summary>
+/// <returns>If Player is alive</returns>
 bool Player::checkAlive()
 {
 	return m_alive;
 }
 
+/// <summary>
+/// Resets Player
+/// </summary>
 void Player::reset()
 {
 	//m_location = sf::Vector2f{ 718.f,368.f };
@@ -129,11 +148,17 @@ void Player::reset()
 	m_sprite.setPosition(m_location);
 }
 
+/// <summary>
+/// Sets the Player to alive
+/// </summary>
 void Player::setAlive()
 {
 	m_alive = true;
 }
 
+/// <summary>
+/// Regenerates Player health
+/// </summary>
 void Player::regenHealth()
 {
 	if (health < 6)
@@ -142,6 +167,10 @@ void Player::regenHealth()
 	}
 }
 
+/// <summary>
+/// Damages the Player when they fire
+/// </summary>
+/// <param name="t_weapon"></param>
 void Player::shootingDamage(Weapon t_weapon)
 {
 	if (t_weapon != Weapon::Pipe)
@@ -153,17 +182,28 @@ void Player::shootingDamage(Weapon t_weapon)
 	}
 }
 
+/// <summary>
+/// Gets the current health value
+/// </summary>
+/// <returns>Player health</returns>
 int Player::getHealth()
 {
 	return health;
 }
 
+/// <summary>
+/// Gets the hitbox of the player
+/// </summary>
+/// <returns>Global Bounds of Player</returns>
 sf::FloatRect Player::getHitBox()
 {
 	sf::FloatRect bounds = m_sprite.getGlobalBounds();
 	return bounds;
 }
 
+/// <summary>
+/// Increases Health
+/// </summary>
 void Player::upgradeHealth()
 {
 	if (max_health <= 12)
@@ -173,6 +213,11 @@ void Player::upgradeHealth()
 	}
 }
 
+/// <summary>
+/// Moves the Player
+/// </summary>
+/// <param name="t_direction">Direction the Player is heading</param>
+/// <returns>Movement for the Player</returns>
 sf::Vector2f Player::move(Direction t_direction)
 {
 	sf::Vector2f movement = { 0.f, 0.f };
@@ -197,6 +242,9 @@ sf::Vector2f Player::move(Direction t_direction)
 	//spriteDirection(t_direction);
 }
 
+/// <summary>
+/// Keeps Player within game border
+/// </summary>
 void Player::checkBorder()
 {
 	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f)
@@ -218,6 +266,10 @@ void Player::checkBorder()
 	m_sprite.setPosition(m_location);
 }
 
+/// <summary>
+/// Gets the sprite for the Player
+/// </summary>
+/// <returns>Player sprite</returns>
 sf::Sprite Player::getSprite()
 {
 	return m_sprite;

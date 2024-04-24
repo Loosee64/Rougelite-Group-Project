@@ -15,15 +15,15 @@
 class Player
 {
 	// private data members
-	sf::Sprite m_sprite;
-	sf::Texture m_playerTexture;
-	sf::Vector2f m_location;
-	sf::Vector2f m_movement;
-	int speed;
-	int max_health = 6;
-	int health = 6;
-	int m_frames = 0;
-	bool m_alive{ true };
+	sf::Sprite m_sprite; //Sprite for Player
+	sf::Texture m_playerTexture; //Texture for Player sprite
+	sf::Vector2f m_location; //Location of Player
+	sf::Vector2f m_movement; //Movement for Player
+	int speed; //Speed of Player movement 
+	int max_health = 6; //Maximum health for Player
+	int health = 6; //Current health for Player
+	int m_frames = 0; //Frame counter
+	bool m_alive{ true }; //Bool for if the Player is alive
 	
 
 

@@ -12,8 +12,7 @@ class UpgradeStation
 {
 	sf::RectangleShape m_body; //Body of upgrade station
 	int m_type;//what type of upgrade station is this
-	Weapon m_newWeapon;
-	bool m_active{ false };
+	bool m_active{ false }; //Bool for if Upgrade Station is active
 
 public:
 	UpgradeStation();

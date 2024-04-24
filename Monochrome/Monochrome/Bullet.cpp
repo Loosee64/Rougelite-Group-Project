@@ -9,7 +9,6 @@
 Bullet::Bullet()
 {
 	m_location = sf::Vector2f(200, 300); // sf::Vector2f{10000, 10000 };
-	m_speed = 5;
 	setupSprite();
 }
 
@@ -65,6 +64,9 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 	//std::cout << m_frames << "\n";
 }
 
+// <summary>
+/// Sets up assets
+/// </summary>
 void Bullet::setupSprite()
 {
 	m_sprite.setPosition(m_location);
@@ -80,7 +82,12 @@ void Bullet::setupSprite()
 }
 
 
-
+// <summary>
+/// Calculates the velocity and trajectory of bullets fired
+/// </summary>
+/// <param name="t_target">Location of where the mouse clicked</param>
+/// <param name="t_playerPos">Location of the detective</param>
+/// <param name="t_playerHealth">Current health of detective</param>
 void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth)
 {
 	if (t_playerHealth > m_healthLimit)
@@ -114,7 +121,11 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 	
 }
 
-
+// <summary>
+/// Calculates the movement of the fired bullet 
+/// </summary>
+/// <param name="t_target">Location of where the mouse clicked</param>
+/// <param name="t_playerPos">Location of the detective</param>
 void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
 	if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
@@ -162,6 +173,10 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 	boundaryCheck();
 }
 
+// <summary>
+/// Managed the boom caused by Shotgun2
+/// </summary>
+/// <param name="t_target">Location of where the mouse clicked</param>
 int Bullet::shotgun2Boom(sf::Vector2f t_target)
 {
 
@@ -192,6 +207,9 @@ int Bullet::shotgun2Boom(sf::Vector2f t_target)
 	}
 }
 
+// <summary>
+/// Resets the bullet if it exits the screen
+/// </summary>
 void Bullet::boundaryCheck()
 {
 	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
@@ -204,6 +222,9 @@ void Bullet::boundaryCheck()
 	}
 }
 
+// <summary>
+/// Resets the bullet to a default position
+/// </summary>
 void Bullet::reset()
 {
 	m_active = false;
@@ -211,10 +232,10 @@ void Bullet::reset()
 	m_flames.setPosition(10000, 10000);
 }
 
-
-
-
-
+// <summary>
+/// Alters bullet behaviour with a switch statement if the weapon is switched
+/// </summary>
+/// <param name="t_newWeapon">What weapon is being switched to</param>
 void Bullet::newWeapon(Weapon t_newWeapon)
 {
 	switch (t_newWeapon)
@@ -248,25 +269,10 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	}
 }
 
-void Bullet::upgradeWeapon(Weapon t_weapon)
-{
-	switch (t_weapon)
-	{
-	case Weapon::Revolver:
-		currentWeapon = Weapon::Revolver2;
-		break;
-	case Weapon::Shotgun:
-		currentWeapon = Weapon::Shotgun2;
-		break;
-	case Weapon::Pipe:
-		currentWeapon = Weapon::Pipe2;
-		break;
-	default:
-		break;
-	}
-	
-}
-
+// <summary>
+/// Alters contents of weapons array to add or upgrade weapons
+/// </summary>
+/// <param name="t_cell">Which cell of the array is being altered</param>
 void Bullet::setWeaponsArray(int t_cell)
 {
 	if (t_cell > -1)

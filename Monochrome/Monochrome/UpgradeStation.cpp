@@ -4,12 +4,18 @@
 /// </summary>
 #include "UpgradeStation.h"
 
+/// <summary>
+/// Constructor
+/// </summary>
 UpgradeStation::UpgradeStation()
 {
 	setupBody();
 	m_type = (rand() % 4);
 }
 
+/// <summary>
+/// Sets up Upgrade Station assets
+/// </summary>
 void UpgradeStation::setupBody()
 {
 	m_body.setFillColor(sf::Color::Color(255, 192, 203, 255));
@@ -17,7 +23,10 @@ void UpgradeStation::setupBody()
 	m_body.setPosition(10000, 10000);
 }
 
-
+/// <summary>
+/// Gets the station's "type" i.e what upgrade it provided
+/// </summary>
+/// <returns>Station Type</returns>
 int UpgradeStation::getType()
 {
 	if (m_active)
@@ -30,18 +39,27 @@ int UpgradeStation::getType()
 	}
 }
 
+/// <summary>
+/// Resets Station
+/// </summary>
 void UpgradeStation::reset()
 {
 	m_type = (rand() % 3);
 	m_active = true;
 }
 
+/// <summary>
+/// Spawns station
+/// </summary>
 void UpgradeStation::spawn()
 {
 	m_body.setPosition({ 190, 288 });
 	m_active = true;
 }
 
+/// <summary>
+/// Despawns Station
+/// </summary>
 void UpgradeStation::despawn()
 {
 	m_body.setPosition(10000, 10000);
