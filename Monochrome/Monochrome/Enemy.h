@@ -16,6 +16,7 @@ public:
 	// public member functions
 	sf::Sprite getBody();
 	sf::FloatRect getHitBox();
+	sf::Vector2f getPosition();
 	void checkBounds(sf::FloatRect t_bullet);
 
 protected:

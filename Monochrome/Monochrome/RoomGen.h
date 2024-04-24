@@ -6,6 +6,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include "Globals.h"
 
 class RoomGen {
 public:
@@ -13,6 +14,7 @@ public:
 	RoomGen();
 	void generateNew(bool t_empty);
 	sf::Color getRoom();
+	sf::Vector2f getSize();
 
 	// public member variables
 
@@ -21,6 +23,7 @@ private:
 
 	//private member variables and SFML objects
 	sf::Color roomType; // temp, will be sf::Sprite
+	sf::Vector2i roomSize = { SCREEN_WIDTH, SCREEN_HEIGHT };
 };
 
 #endif
