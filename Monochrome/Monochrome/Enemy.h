@@ -8,6 +8,7 @@
 #define ENEMY_HPP
 
 #include <SFML/Graphics.hpp>
+#include "Globals.h"
 
 class Enemy
 {
