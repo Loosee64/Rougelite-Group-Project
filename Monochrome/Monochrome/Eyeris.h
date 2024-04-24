@@ -5,7 +5,6 @@
 /// </summary>
 #pragma once
 #include "Enemy.h"
-#include "Globals.h"
 
 class Eyeris : public Enemy
 {

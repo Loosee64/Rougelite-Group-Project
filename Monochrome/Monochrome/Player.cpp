@@ -164,6 +164,15 @@ sf::FloatRect Player::getHitBox()
 	return bounds;
 }
 
+void Player::upgradeHealth()
+{
+	if (max_health <= 12)
+	{
+		max_health++;
+		std::cout << "Health2\n";
+	}
+}
+
 sf::Vector2f Player::move(Direction t_direction)
 {
 	sf::Vector2f movement = { 0.f, 0.f };
@@ -190,7 +199,7 @@ sf::Vector2f Player::move(Direction t_direction)
 
 void Player::checkBorder()
 {
-	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width /2.f)
+	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f)
 	{
 		m_location.x = SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f;
 	}
@@ -198,13 +207,13 @@ void Player::checkBorder()
 	{
 		m_location.x = m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.y > SCREEN_HEIGHT - m_sprite.getGlobalBounds().height/2.f)
+	if (m_location.y > SCREEN_HEIGHT - m_sprite.getGlobalBounds().height / 2.f)
 	{
 		m_location.y = SCREEN_HEIGHT - m_sprite.getGlobalBounds().height / 2.f;
 	}
-	if (m_location.y < m_sprite.getGlobalBounds().height /2.f)
+	if (m_location.y < m_sprite.getGlobalBounds().height / 2.f)
 	{
-		m_location.y = m_sprite.getGlobalBounds().height /2.f;
+		m_location.y = m_sprite.getGlobalBounds().height / 2.f;
 	}
 	m_sprite.setPosition(m_location);
 }

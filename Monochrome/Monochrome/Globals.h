@@ -28,11 +28,12 @@ const int MAX_ROW = 5; // number of rows in room array (roomPos.y)
 
 enum class Weapon
 {
+	None,
 	Revolver,
-	Revolver2,
 	Shotgun,
-	Shotgun2,
 	Pipe,
+	Revolver2,
+	Shotgun2,
 	Pipe2,
 };
 

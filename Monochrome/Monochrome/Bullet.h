@@ -40,7 +40,8 @@ class Bullet
 	bool m_maxBoomReached{ false }; //bool for if the boom has reached maximum radius yet
 	bool m_active{ false }; //bool for if the bullet has been fired
 
-	Weapon currentWeapon = Weapon::Shotgun2;
+	Weapon currentWeapon = weapons[0];
+	Weapon weapons[3] = {Weapon::Revolver};
 
 public:
 	Bullet();
@@ -64,5 +65,6 @@ public:
 	Weapon getWeapon() {return currentWeapon;}
 	void upgradeWeapon(Weapon t_weapon);
 	void setInactive() { m_active = false; }
+	void setWeaponsArray(int t_cell);
 };
 

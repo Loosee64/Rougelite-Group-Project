@@ -99,6 +99,7 @@ private:
 	sf::Vector2f m_cameraCentre;
 	sf::Vector2f m_offset;
 	sf::Vector2f m_boomPos;
+	sf::Vector2f m_playerSafePos; //Used for the upgrade station, position before Player collided
 
 	StSplashScreen m_stSplashScreen{ *this }; // Screen for opening of game
 	StMainMenu m_stMainMenu{ *this }; // Screen for main menu
