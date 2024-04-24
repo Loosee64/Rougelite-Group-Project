@@ -13,6 +13,13 @@ Bullet::Bullet()
 	setupSprite();
 }
 
+/// <summary>
+/// Update function for the Bullet class
+/// </summary>
+/// <param name="t_window">Reference to the game m_window</param>
+/// <param name="t_playerPos">Current position of detective</param>
+/// <param name="t_playerHealth">Current detective health</param>
+/// <param name="t_offset">How offset the current View centre is from the default</param>
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset)
 {
 	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
