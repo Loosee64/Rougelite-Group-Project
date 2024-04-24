@@ -1,0 +1,13 @@
+> Passing by refs (RoB)
+--player health	
+Added setPlayerHealth() in Player.h public
+
+--death player + enemy
+Copied Enemy death to Player
+
+--regen counter
+
+
+--weapon
+--weapon level
+--rest sorted out on Saturday

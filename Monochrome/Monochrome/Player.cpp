@@ -54,19 +54,6 @@ void Player::update()
 		m_sprite.setPosition(m_location);
 		checkBorder();
 	}
-
-	if (!m_alive)
-	{
-		std::cout << "dead";
-	}
-	if (m_frames >= 180 && health < 6 && health > 0)
-	{
-		m_frames = 0;
-		regenHealth();
-		
-	}
-	m_frames++;
-	//std::cout << health << "\n";
 }
 
 
@@ -167,6 +154,20 @@ void Player::regenHealth()
 	}
 }
 
+void Player::playerHealth()
+{
+	if (!m_alive)
+	{
+		std::cout << "dead";
+	}
+	if (m_frames >= 180 && health < 6 && health > 0)
+	{
+		m_frames = 0;
+		regenHealth();
+	}
+	m_frames++;
+}
+
 /// <summary>
 /// Damages the Player when they fire
 /// </summary>
@@ -211,6 +212,25 @@ void Player::upgradeHealth()
 		max_health++;
 		std::cout << "Health2\n";
 	}
+}
+
+void Player::setPlayerHealth(int valueAddedToHealth)
+{
+	health += valueAddedToHealth;
+	if (health > max_health)
+	{
+		health = max_health;
+	}
+	if (health < 0)
+	{
+		health = 0;
+	}
+}
+
+void Player::death()
+{
+	m_sprite.setColor(sf::Color::Red);
+	m_sprite.rotate(90.f);
 }
 
 /// <summary>

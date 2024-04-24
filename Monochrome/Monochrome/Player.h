@@ -42,9 +42,17 @@ public:
 	bool checkAlive();
 	void reset();
 	void setAlive();
+
 	void regenHealth();
+	void playerHealth();
+
 	void shootingDamage(Weapon t_weapon);
 	int getHealth();
 	sf::FloatRect getHitBox();
 	void upgradeHealth();
+
+	void setPlayerHealth(int valueAddedToHealth);
+	
+
+	void death();
 };
