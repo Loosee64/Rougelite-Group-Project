@@ -154,6 +154,9 @@ void Player::regenHealth()
 	}
 }
 
+/// <summary>
+/// Alerts (via cout) if player dead, otherwise increases current health on 180 frame loop
+/// </summary>
 void Player::playerHealth()
 {
 	if (!m_alive)
