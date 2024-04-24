@@ -11,6 +11,7 @@
 #include <cstdlib>  // include support for randomizing
 #include <ctime>   // supports ctime function
 
+GameState Game::s_gameStateCur = GameState::SplashScreen;
 
 /// <summary>
 /// default constructor
@@ -19,7 +20,7 @@
 /// load and setup the image
 /// </summary>
 Game::Game() :
-	m_window{ sf::VideoMode{ 800U, 600U, 32U }, "SFML Game" },
+	m_window{ sf::VideoMode{ SCREEN_WIDTH, SCREEN_HEIGHT, 32U }, "SFML Game" },
 	m_exitGame{false} //when true game will exit
 {
 	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -28,15 +29,15 @@ Game::Game() :
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
 	setupRoomArray();
+
+	setGameState(GameState::SplashScreen);
 }
 
 /// <summary>
 /// default destructor we didn't dynamically allocate anything
 /// so we don't need to free it, but mthod needs to be here
 /// </summary>
-Game::~Game()
-{
-}
+Game::~Game(){}
 
 
 /// <summary>
@@ -66,6 +67,30 @@ void Game::run()
 		render(); // as many as possible
 	}
 }
+
+/// <summary>
+/// Sets private state var, may trigger transitions later.
+/// </summary>
+/// <param name="t_gameStateNew">Newly triggered game state</param>
+void Game::setGameState(GameState t_gameStateNew)
+{
+	s_gameStateCur = t_gameStateNew;
+}
+
+/// <summary>
+/// Gets current state var, might be used for state entry/exit code
+/// </summary>
+/// <returns>Current state as enum</returns>
+GameState Game::getGameState()
+{
+	return s_gameStateCur;
+}
+
+sf::View Game::getCamera()
+{
+	return m_camera;
+}
+
 /// <summary>
 /// handle user and system events/ input
 /// get key presses/ mouse moves etc. from OS
@@ -83,10 +108,10 @@ void Game::processEvents()
 		if (sf::Event::KeyPressed == newEvent.type) //user pressed a key
 		{
 			processKeys(newEvent);
+			processEventsStates(newEvent);
 		}
 	}
 }
-
 
 /// <summary>
 /// deal with key presses from the user
@@ -106,21 +131,78 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
+	{
+		upStation.reset();
+	}
+
 
 	if (m_exitGame)
 	{
 		m_window.close();
 	}
-	move();
+
+	updateStates(t_deltaTime);
+
+	moveRoom();
 	detective.update();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
-	updateCamera();
+	//updateCamera(detective.getPosition()); RoB commented out
 	if (bullet.getFrames() == 1)
 	{
-		detective.shootingDamage();
+		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
 	}
+	checkCollisions();
+	if (m_boomFinish == 1) {
+		m_boomFinish = bullet.shotgun2Boom(m_boomPos);
+	}
+	blinker.update();
+	crawler.update();
 }
 
+/// <summary>
+/// Switch for state classes, 1/3. Powers interactions per state.
+/// </summary>
+/// <param name="t_deltaTime">Deltatime copied to state</param>
+void Game::updateStates(sf::Time t_deltaTime)
+{
+	switch (s_gameStateCur)
+	{
+	case SplashScreen:
+		m_stSplashScreen.OnUpdate(t_deltaTime);
+		break;
+	case MainMenu:
+		m_stMainMenu.OnUpdate(t_deltaTime);
+		break;
+	case Gameplay:
+		m_stGameplay.OnUpdate(t_deltaTime);
+		break;
+	case GameplayPause:
+		m_stGameplayPause.OnUpdate(t_deltaTime);
+		break;
+	case InvWeapons:
+		m_stInvWeapons.OnUpdate(t_deltaTime);
+		break;
+	case InvMedals:
+		m_stInvMedals.OnUpdate(t_deltaTime);
+		break;
+	case InvMap:
+		m_stInvMap.OnUpdate(t_deltaTime);
+		break;
+	case MedalDisplay:
+		m_stMedalDisplay.OnUpdate(t_deltaTime);
+		break;
+	case WinScreen:
+		m_stWinScreen.OnUpdate(t_deltaTime);
+		break;
+	case LoseScreen:
+		m_stLoseScreen.OnUpdate(t_deltaTime);
+		break;
+	default:
+		break;
+	}
+}
+ 
 /// <summary>
 /// draw the frame and then switch buffers
 /// </summary>
@@ -128,11 +210,68 @@ void Game::render()
 {
 	//m_window.clear(sf::Color::White);
 	//m_window.draw(m_welcomeMessage);
+	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
-	m_window.draw(m_logoSprite); //for frame of reference when moving
+
+	updateCamera(detective.getPosition());
+
+	m_window.draw(bullet.getBoom());
+	m_window.draw(upStation.getBody());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
+	m_window.draw(blinker.getBody());
+	m_window.draw(bullet.getFlames());
+	m_window.draw(m_doors[0]);
+	m_window.draw(m_doors[1]);
+	m_window.draw(m_doors[2]);
+	m_window.draw(m_doors[3]);
+
+	renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
+	
 	m_window.display();
+}
+
+/// <summary>
+/// Switch for state classes, 2/3. Handles rendering objects per state.
+/// </summary>
+/// <param name="t_window">Target window referenced to state</param>
+void Game::renderStates(sf::RenderWindow& t_window)
+{
+	switch (s_gameStateCur)
+	{
+	case SplashScreen:
+		m_stSplashScreen.OnRender(m_window);
+		break;
+	case MainMenu:
+		m_stMainMenu.OnRender(m_window);
+		break;
+	case Gameplay:
+		m_stGameplay.OnRender(m_window);
+		break;
+	case GameplayPause:
+		m_stGameplayPause.OnRender(m_window);
+		break;
+	case InvWeapons:
+		m_stInvWeapons.OnRender(m_window);
+		break;
+	case InvMedals:
+		m_stInvMedals.OnRender(m_window);
+		break;
+	case InvMap:
+		m_stInvMap.OnRender(m_window);
+		break;
+	case MedalDisplay:
+		m_stMedalDisplay.OnRender(m_window);
+		break;
+	case WinScreen:
+		m_stWinScreen.OnRender(m_window);
+		break;
+	case LoseScreen:
+		m_stLoseScreen.OnRender(m_window);
+		break;
+	default:
+		break;
+	}
 }
 
 /// <summary>
@@ -167,6 +306,17 @@ void Game::setupSprite()
 	}
 	m_logoSprite.setTexture(m_logoTexture);
 	m_logoSprite.setPosition(300.0f, 180.0f);
+
+	sf::Texture nullTexture;
+	for (int i = 0; i < 4; i++) {
+		m_doors[i].setTexture(nullTexture);
+		m_doors[i].setTextureRect(sf::IntRect(0, 0, 32, 32));
+		m_doors[i].setOrigin(16.f, 16.f);
+	}
+	m_doors[0].setPosition(SCREEN_WIDTH / 2.f, 20.f);
+	m_doors[1].setPosition(SCREEN_WIDTH / 2.f, SCREEN_HEIGHT - 20.f);
+	m_doors[2].setPosition(20.f, SCREEN_HEIGHT / 2.f);
+	m_doors[3].setPosition(SCREEN_WIDTH - 20.f, SCREEN_HEIGHT / 2.f);
 }
 
 /// <summary>
@@ -187,28 +337,28 @@ void Game::setupRoomArray()
 /// <summary>
 /// moves between randomly generated rooms
 /// </summary>
-void Game::move()
+void Game::moveRoom()
 {
 	canMoveRoom--; // decrement each frame
 	bool roomEmpty = false; // true if 
 	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+	if (m_doors[0].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.y > 0) {
 			attemptRoom.y--; // room above current
 		}
 	}
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+	else if (m_doors[1].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.y < MAX_ROW - 1) {
 			attemptRoom.y++; // room below current
 		}
 	}
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+	else if (m_doors[3].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.x < MAX_COL - 1) {
 			attemptRoom.x++; // room to right of current
 		}
 	}
-	else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+	else if (m_doors[2].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.x > 0) {
 			attemptRoom.x--; // room to left of current
 		}
@@ -222,11 +372,148 @@ void Game::move()
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
 	}
+
+	if (m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom() == sf::Color::Blue)
+	{
+		upStation.spawn();
+	}
+	else
+	{
+		upStation.despawn();
+	}
 }
 
-void Game::updateCamera()
+void Game::checkCollisions()
+{
+	if (blinker.getHitBox().intersects(detective.getHitBox())) {
+		detective.damage();
+	}
+	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
+		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
+		{
+			bullet.setInactive();
+		}
+		std::cout << "Blinker hit\n";
+		if (bullet.getWeapon() == Weapon::Shotgun2)
+		{
+			m_boomFinish = 1;
+			m_boomPos = bullet.getPosition();
+		}
+	}
+	if (!detective.getSprite().getGlobalBounds().intersects(upStation.getBody().getGlobalBounds()))
+	{
+		m_playerSafePos = detective.getPosition();
+	}
+	else
+	{
+		detective.setPosition(m_playerSafePos);
+		bullet.setWeaponsArray(upStation.getType());
+		if (upStation.getType() == 3)
+		{
+			detective.upgradeHealth();
+		}
+		upStation.setInactive();
+	}
+	
+}
+
+/// <summary>
+/// Switch for state classes, 2/3. Handles input per state.
+/// </summary>
+/// <param name="t_event">Current event copied to state</param>
+void Game::processEventsStates(sf::Event t_event)
+{
+	switch (s_gameStateCur)
+	{
+	case SplashScreen:
+		m_stSplashScreen.OnProcessEvents(t_event);
+		break;
+	case MainMenu:
+		m_stMainMenu.OnProcessEvents(t_event);
+		break;
+	case Gameplay:
+		m_stGameplay.OnProcessEvents(t_event);
+		break;
+	case GameplayPause:
+		m_stGameplayPause.OnProcessEvents(t_event);
+		break;
+	case InvWeapons:
+		m_stInvWeapons.OnProcessEvents(t_event);
+		break;
+	case InvMedals:
+		m_stInvMedals.OnProcessEvents(t_event);
+		break;
+	case InvMap:
+		m_stInvMap.OnProcessEvents(t_event);
+		break;
+	case MedalDisplay:
+		m_stMedalDisplay.OnProcessEvents(t_event);
+		break;
+	case WinScreen:
+		m_stWinScreen.OnProcessEvents(t_event);
+		break;
+	case LoseScreen:
+		m_stLoseScreen.OnProcessEvents(t_event);
+		break;
+	default:
+		break;
+	}
+}
+
+/// <summary>
+/// Temporary handling of input to switch between states using F keys
+/// </summary>
+/// <param name="t_event">Current event copied to if statements</param>
+void Game::processEventsTempKeys(sf::Event t_event)
+{
+	if (sf::Keyboard::F1 == t_event.key.code)
+	{
+		setGameState(GameState::SplashScreen);
+	}
+	if (sf::Keyboard::F2 == t_event.key.code)
+	{
+		setGameState(GameState::MainMenu);
+	}
+	if (sf::Keyboard::F3 == t_event.key.code)
+	{
+		setGameState(GameState::Gameplay);
+	}
+	if (sf::Keyboard::F4 == t_event.key.code)
+	{
+		setGameState(GameState::GameplayPause);
+	}
+	if (sf::Keyboard::F5 == t_event.key.code)
+	{
+		setGameState(GameState::InvWeapons);
+	}
+	if (sf::Keyboard::F6 == t_event.key.code)
+	{
+		setGameState(GameState::InvMedals);
+	}
+	if (sf::Keyboard::F7 == t_event.key.code)
+	{
+		setGameState(GameState::InvMap);
+	}
+	if (sf::Keyboard::F8 == t_event.key.code)
+	{
+		setGameState(GameState::MedalDisplay);
+	}
+	if (sf::Keyboard::F9 == t_event.key.code)
+	{
+		setGameState(GameState::WinScreen);
+	}
+	if (sf::Keyboard::F10 == t_event.key.code)
+	{
+		setGameState(GameState::LoseScreen);
+	}
+}
+
+void Game::updateCamera(sf::Vector2f t_playerPos)
 {
 	m_camera.setCenter(detective.getPosition());
+
 	m_offset = m_camera.getCenter() - m_cameraCentre;
+	//std::cout << m_camera.getCenter().x << std::endl;
 	m_window.setView(m_camera);
 }
+

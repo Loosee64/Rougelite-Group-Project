@@ -10,26 +10,22 @@
 #include "SFML/Graphics.hpp"
 #include "Globals.h"
 
-enum class Weapon
-{
-	Revolver,
-	Shotgun,
-	Pipe,
-};
+
 
 class Player
 {
 	// private data members
 	sf::Sprite m_sprite;
 	sf::Texture m_playerTexture;
-
 	sf::Vector2f m_location;
 	sf::Vector2f m_movement;
 	int speed;
+	int max_health = 6;
 	int health = 6;
 	int m_frames = 0;
-	const int SPRITE_WIDTH = 64;
 	bool m_alive{ true };
+	
+
 
 
 public:
@@ -37,15 +33,18 @@ public:
 	void update();
 	void setupSprite();
 //	void spriteDirection(Direction t_direction);
-	void move(Direction t_direction);
+	sf::Vector2f move(Direction t_direction);
 	void checkBorder();
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
+	void setPosition(sf::Vector2f t_newPos) { m_location = t_newPos; }
 	void damage();
 	bool checkAlive();
 	void reset();
 	void setAlive();
 	void regenHealth();
-	void shootingDamage();
+	void shootingDamage(Weapon t_weapon);
 	int getHealth();
+	sf::FloatRect getHitBox();
+	void upgradeHealth();
 };

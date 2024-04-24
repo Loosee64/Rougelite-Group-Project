@@ -19,6 +19,8 @@
     <Filter Include="Resource Files\IMAGES">
       <UniqueIdentifier>{1d793ccc-0d22-4eea-8d0e-c5b5a5270a40}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\ROOMS">
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -49,6 +51,39 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Giant.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UpgradeStation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StSplashScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StMainMenu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StGameplay.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StGameplayPause.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StInvMap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StInvMedals.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StInvWeapons.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StLoseScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StMedalDisplay.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StWinScreen.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -83,15 +118,45 @@
     <ClInclude Include="Giant.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="UpgradeStation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StSplashScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StMainMenu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StGameplay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StGameplayPause.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StInvMap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StInvMedals.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StInvWeapons.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StLoseScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StMedalDisplay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StWinScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">
       <Filter>Resource Files\IMAGES</Filter>
     </Image>
     <Image Include="ASSETS\IMAGES\Blinker.png">
-      <Filter>Resource Files\IMAGES</Filter>
-    </Image>
-    <Image Include="ASSETS\IMAGES\bullet.png">
       <Filter>Resource Files\IMAGES</Filter>
     </Image>
     <Image Include="ASSETS\IMAGES\Crawler.png">
@@ -108,6 +173,27 @@
     </Image>
     <Image Include="ASSETS\IMAGES\Giant.png">
       <Filter>Resource Files\IMAGES</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\closed wall.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\dark_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\detective_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\item_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\light_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\rooms.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\upgrade_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>

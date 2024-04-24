@@ -1,9 +1,11 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
 
 #include "Player.h"   // include Player header file
+#include "Game.h"
 #include <iostream>
 
 // Player function definitions here
@@ -12,37 +14,56 @@ Player::Player()
 	speed = 5;
 	m_location = sf::Vector2f{ 200,200 };
 	setupSprite();
+	std::cout << m_sprite.getOrigin().x;
+	std::cout << "\n" << m_sprite.getOrigin().y;
+	Game::setGameState(GameState::Gameplay);
 }
 
 void Player::update()
 {
+	float normalise = 0.f;
+	sf::Vector2f moveAmount{ 0.f, 0.f };
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 	{
-		move(Direction::North);
+		moveAmount += move(Direction::North);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 	{
-		move(Direction::South);
+		moveAmount += move(Direction::South);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
 	{
-		move(Direction::West);
+		moveAmount += move(Direction::West);
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 	{
-		move(Direction::East);
+		moveAmount += move(Direction::East);
 	}
+	if (moveAmount == sf::Vector2f{ 0.f, 0.f }) 
+	{
+		m_frames++;
+	}
+	else
+	{
+		normalise = float(speed) / sqrtf((moveAmount.x * moveAmount.x) + (moveAmount.y * moveAmount.y));
+		moveAmount = normalise * moveAmount;
+		m_location += moveAmount;
+		m_sprite.setPosition(m_location);
+		checkBorder();
+	}
+
 	if (!m_alive)
 	{
-		std::cout << "ding";
+		std::cout << "dead";
 	}
 	if (m_frames >= 180 && health < 6 && health > 0)
 	{
 		m_frames = 0;
 		regenHealth();
-		std::cout << health << "\n";
+		
 	}
 	m_frames++;
+	//std::cout << health << "\n";
 }
 
 
@@ -58,6 +79,7 @@ void Player::setupSprite()
 	m_sprite.setOrigin(24, 16);
 	m_sprite.setScale(2, 2);
 	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
+	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height / 2.f);
 }
 
 //void Player::spriteDirection(Direction t_direction)
@@ -89,7 +111,7 @@ sf::Vector2f Player::getPosition()
 void Player::damage()
 {
 	health--;
-	m_location = { 750, 400 };
+	//m_location = { 750.f, 400.f };
 	if (health <= 0)
 	{
 		m_alive = false;
@@ -103,7 +125,7 @@ bool Player::checkAlive()
 
 void Player::reset()
 {
-	m_location = sf::Vector2f{ 718,368 };
+	//m_location = sf::Vector2f{ 718.f,368.f };
 	health = 10;
 	m_sprite.setPosition(m_location);
 }
@@ -121,12 +143,14 @@ void Player::regenHealth()
 	}
 }
 
-void Player::shootingDamage()
+void Player::shootingDamage(Weapon t_weapon)
 {
-	health--;
-	if (health <= 0)
+	if (t_weapon != Weapon::Pipe)
 	{
-		m_alive = false;
+		if (t_weapon == Weapon::Revolver && health > 1){ health--; }
+		else if (t_weapon == Weapon::Shotgun && health > 2){ health -= 2; }
+		
+		if (health <= 0) { m_alive = false; }
 	}
 }
 
@@ -135,49 +159,64 @@ int Player::getHealth()
 	return health;
 }
 
-void Player::move(Direction t_direction)
+sf::FloatRect Player::getHitBox()
 {
+	sf::FloatRect bounds = m_sprite.getGlobalBounds();
+	return bounds;
+}
+
+void Player::upgradeHealth()
+{
+	if (max_health <= 12)
+	{
+		max_health++;
+		std::cout << "Health2\n";
+	}
+}
+
+sf::Vector2f Player::move(Direction t_direction)
+{
+	sf::Vector2f movement = { 0.f, 0.f };
 	switch (t_direction)
 	{
 	case Direction::West:
-		m_location.x -= speed;
+		movement.x--;
 		break;
 	case Direction::East:
-		m_location.x += speed;
+		movement.x++;
 		break;
 	case Direction::North:
-		m_location.y -= speed;
+		movement.y--;
 		break;
 	case Direction::South:
-		m_location.y += speed;
+		movement.y++;
 		break;
 	default:
 		break;
 	}
-	m_sprite.setPosition(m_location);
-
+	return movement;
 	//spriteDirection(t_direction);
-	checkBorder();
 }
 
 void Player::checkBorder()
 {
-	if (m_location.x > SCREEN_WIDTH - 100)
+	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width /2.f)
 	{
-		m_location.x = SCREEN_WIDTH - 100;
+		m_location.x = SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.x < -30)
+	if (m_location.x < m_sprite.getGlobalBounds().width / 2.f)
 	{
-		m_location.x = -30;
+		m_location.x = m_sprite.getGlobalBounds().width / 2.f;
 	}
-	if (m_location.y > SCREEN_HEIGHT - 130)
+	if (m_location.y > SCREEN_HEIGHT)
 	{
-		m_location.y = SCREEN_HEIGHT - 130;
+		m_location.y = SCREEN_HEIGHT;
 	}
-	if (m_location.y < 0 - 20)
+	if (m_location.y < m_sprite.getGlobalBounds().height / 2.f)
 	{
-		m_location.y = 0 - 20;
+		m_location.y = m_sprite.getGlobalBounds().height / 2.f;
 	}
+	m_sprite.setPosition(m_location);
 }
 
 sf::Sprite Player::getSprite()

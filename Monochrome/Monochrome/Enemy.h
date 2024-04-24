@@ -1,5 +1,31 @@
-#pragma once
+/// <summary>
+/// Enemy class declaration
+/// children: Blinker, Crawler, Eyeris, Giant
+/// @author Cialan Patterson (C00297034)
+/// </summary>
+
+#ifndef ENEMY_HPP
+#define ENEMY_HPP
+
+#include <SFML/Graphics.hpp>
+
 class Enemy
 {
+public:
+	// public member functions
+	sf::Sprite getBody();
+	sf::FloatRect getHitBox();
+
+protected:
+	// access for enemy types
+	sf::Sprite m_sprite;
+	sf::Texture m_texture;
+	sf::Vector2f m_location;
+
+private:
+	// private member functions
+
+	// private member variables
 };
 
+#endif // ENEMY_HPP

@@ -15,11 +15,12 @@ Bullet::Bullet()
 
 void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset)
 {
-	
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60 && t_playerHealth > 1)
+	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
+	//std::cout << mousePos.x << std::endl;
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
 	{
-		mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
-			prepareFire(mousePos, t_playerPos);
+	
+		prepareFire(mousePos, t_playerPos, t_playerHealth);
 		m_frames = 0;
 	}
 	if (activeCheck())
@@ -31,82 +32,272 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 		std::cout << "Low health";
 	}
 
+	if (!m_active)
+	{
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
+		{
+			currentWeapon = weapons[0];
+			newWeapon(currentWeapon);
+			m_frames = 60;
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
+		{
+			currentWeapon = weapons[1];
+			newWeapon(currentWeapon);
+			m_frames = 180;
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
+		{
+			currentWeapon = weapons[2];
+			newWeapon(currentWeapon);
+			m_frames = 30;
+		}
+		m_sprite.setPosition(10000, 10000);
+	}
 	m_frames++;
 	//std::cout << m_frames << "\n";
 }
 
 void Bullet::setupSprite()
 {
-
-
-	if (!m_texture.loadFromFile("ASSETS\\IMAGES\\bullet.png"))
-	{
-		std::cout << "bullet error\n";
-	}
-	m_sprite.setTexture(m_texture);
 	m_sprite.setPosition(m_location);
+	m_sprite.setFillColor(sf::Color::Red);
+	m_sprite.setRadius(10);
+
+	m_boom.setFillColor(sf::Color::Yellow);
+	m_boom.setRadius(20);
+
+	m_flames.setFillColor(sf::Color::Yellow);
+	m_flames.setRadius(5);
+	m_flames.setOrigin(100, 1);
 }
 
-sf::Sprite Bullet::getSprite()
-{
-	return m_sprite;
-}
 
-void Bullet::setPosition(sf::Vector2f t_newPos)
-{
-	m_location = t_newPos;
-}
 
-void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
+void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth)
 {
-	m_sprite.setPosition(t_playerPos);
-	m_location = t_playerPos;
-	m_velocity = t_target - m_location;
-	length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
-	m_velocity /= length;
-	m_velocity *= speed;
+	if (t_playerHealth > m_healthLimit)
+	{
+		m_sprite.setPosition(t_playerPos);
+		m_location = t_playerPos;
 
-	m_active = true;
+		if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
+		{
+			m_velocity = t_target - m_location;
+			length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
+			m_velocity /= length;
+			m_velocity *= speed;
+		}
+		else //Assisted by Rob
+		{
+			m_degreesTarget = t_target - m_location;
+			m_degreesTarget -= m_degrees0;
+			angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
+			angle *= (180 / 3.14159);
+			angle -= 270;
+			angle *= -1;
+			m_curveStart = angle - 50;
+			m_curveEnd = angle + 50;
+			lerpy = 0;
+			lerpy2 = 0;
+		}
+
+		m_active = true;
+	}
+	
 }
 
 
 void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 {
-	m_location = m_sprite.getPosition();
-	m_location += m_velocity;
-	m_sprite.setPosition(m_location);
+	if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
+	{
+		m_location = m_sprite.getPosition();
+		m_location += m_velocity;
+		m_sprite.setPosition(m_location);
+	}
+	else //Assisted by Rob
+	{
+		if (lerpy <= m_curveEnd) 
+		{
+			lerpy = m_curveStart + ((m_frames / 60.0f) * 5) * (m_curveEnd - m_curveStart);
+		}
+		if (lerpy2 <= m_curveEnd + 40 && currentWeapon == Weapon::Pipe2)
+		{
+			lerpy2 = (m_curveStart - 40) + ((m_frames / 60.0f) * 1) * (180);
+		}
+
+		m_sprite.setRotation(lerpy);
+		m_sprite.setPosition(t_playerPos);
+
+		if (currentWeapon == Weapon::Pipe2)
+		{
+			m_flames.setRotation(lerpy2);
+			m_flames.setPosition(t_playerPos);
+		}
+		
+		if (currentWeapon != Weapon::Pipe2)
+		{
+			if (lerpy >= m_curveEnd)
+			{
+				reset();
+			}
+		}
+		if (currentWeapon == Weapon::Pipe2)
+		{
+			if (lerpy2 >= m_curveEnd + 40) // && lerpy2 > m_curveStart + 180
+			{
+				reset();
+			}
+		}
+	}
 
 	boundaryCheck();
+}
+
+int Bullet::shotgun2Boom(sf::Vector2f t_target)
+{
+
+	int radius = m_boom.getRadius();
+	m_boom.setOrigin(radius / 2, radius / 2);
+
+	m_boom.setPosition(t_target);
+	if (radius < 100 && !m_maxBoomReached)
+	{
+		m_boom.setRadius(radius+= 5);
+	}
+	if (radius >= 100)
+	{
+		m_maxBoomReached = true;
+	}
+	if (radius > 0 && m_maxBoomReached)
+	{
+		m_boom.setRadius(radius-=2);
+	}
+	if (radius < 1)
+	{
+		m_maxBoomReached = false;
+		return 0;
+	}
+	else
+	{
+		return 1;
+	}
 }
 
 void Bullet::boundaryCheck()
 {
 	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
 	{
-		m_velocity.x = 0;
-		m_active = false;
+		reset();
 	}
 	if (m_location.y > SCREEN_HEIGHT + 232 || m_location.y < 0)
 	{
-		m_active = false;
+		reset();
 	}
 }
 
-void Bullet::reset(sf::Vector2f t_playerPos)
+void Bullet::reset()
 {
 	m_active = false;
-	m_sprite.setPosition(200, 300); // (10000, 10000);
+	m_sprite.setPosition(10000, 10000); // (10000, 10000);
+	m_flames.setPosition(10000, 10000);
 }
 
-bool Bullet::activeCheck()
+
+
+
+
+void Bullet::newWeapon(Weapon t_newWeapon)
 {
-	return m_active;
+	switch (t_newWeapon)
+	{
+	case Weapon::Revolver:
+	case Weapon::Revolver2:
+		m_sprite.setScale(1, 1);
+		m_damagePoints = 2;
+		frameLimit = 60;
+		m_sprite.setOrigin(1, 1);
+		m_healthLimit = 1;
+		break;
+	case Weapon::Shotgun:
+	case Weapon::Shotgun2:
+		m_sprite.setScale(2, 2);
+		m_damagePoints = 6;
+		frameLimit = 180;
+		m_sprite.setOrigin(1, 1);
+		m_healthLimit = 2;
+		break;
+	case Weapon::Pipe:
+	case Weapon::Pipe2:
+		m_sprite.setScale(1, 1);
+		m_damagePoints = 1;
+		frameLimit = 30;
+		m_sprite.setOrigin(100, 1);
+		m_healthLimit = 0;
+		break;
+	default:
+		break;
+	}
 }
 
-int Bullet::getFrames()
+void Bullet::upgradeWeapon(Weapon t_weapon)
 {
-	return m_frames;
+	switch (t_weapon)
+	{
+	case Weapon::Revolver:
+		currentWeapon = Weapon::Revolver2;
+		break;
+	case Weapon::Shotgun:
+		currentWeapon = Weapon::Shotgun2;
+		break;
+	case Weapon::Pipe:
+		currentWeapon = Weapon::Pipe2;
+		break;
+	default:
+		break;
+	}
+	
 }
+
+void Bullet::setWeaponsArray(int t_cell)
+{
+	if (t_cell > -1)
+	{
+		if (weapons[t_cell] == Weapon::Revolver)
+		{
+			weapons[t_cell] = Weapon::Revolver2;
+			std::cout << "Revolver2\n";
+		}
+		if (weapons[t_cell] == Weapon::Shotgun)
+		{
+			weapons[t_cell] = Weapon::Shotgun2;
+			std::cout << "Shotgun2\n";
+		}
+		if (weapons[t_cell] == Weapon::Pipe)
+		{
+			weapons[t_cell] = Weapon::Pipe2;
+			std::cout << "Pipe2\n";
+		}
+
+		if (weapons[t_cell] == Weapon::None)
+		{
+			if (t_cell == 1)
+			{
+				weapons[t_cell] = Weapon::Shotgun;
+				std::cout << "Shotgun\n";
+			}
+			if (t_cell == 2)
+			{
+				weapons[t_cell] = Weapon::Pipe;
+				std::cout << "Pipe\n";
+			}
+		}
+	}
+}
+
+
+
 
 
 
