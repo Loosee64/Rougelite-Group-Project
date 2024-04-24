@@ -6,8 +6,7 @@ Crawler::Crawler()
 	m_sprite.setTexture(m_texture);
 	m_sprite.setOrigin(0.f, m_sprite.getGlobalBounds().height);
 	m_sprite.scale(2.f, 2.f);
-	m_location = { 200.f, 200.f };
-	m_sprite.setPosition(m_location);
+	respawn();
 }
 
 void Crawler::update()
