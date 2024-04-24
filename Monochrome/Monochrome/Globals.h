@@ -18,6 +18,11 @@ enum class Direction
 const int unsigned SCREEN_WIDTH = 768; // 800; <- old settings (RoB)
 const int unsigned SCREEN_HEIGHT = 576; // 600; <- old settings (RoB)
 
+const int unsigned WALL_BUFFER = 50;
+const int unsigned ENEMY_SPAWN_X = SCREEN_WIDTH - (WALL_BUFFER * 4);
+const int unsigned ENEMY_SPAWN_Y = SCREEN_HEIGHT - (WALL_BUFFER * 4);
+
+
 const int MAX_COL = 10; // number of columns in room array (roomPos.x)
 const int MAX_ROW = 5; // number of rows in room array (roomPos.y)
 

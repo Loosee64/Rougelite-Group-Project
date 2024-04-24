@@ -36,7 +36,7 @@
 #include "StWinScreen.h"
 #include "StMedalDisplay.h"
 
-enum GameState		// States for game, currently without 'MedalScreen'
+enum class GameState		// States for game, currently without 'MedalScreen'
 {
 	SplashScreen,
 	MainMenu,
