@@ -33,24 +33,18 @@
     <Filter Include="Source Files\Game State Files">
       <UniqueIdentifier>{d13a09b0-2cbd-4ff0-8610-b24047698f82}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Player and Weapons Files">
+      <UniqueIdentifier>{1af1578b-9474-4e67-b745-368769a5a313}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Player and Weapons Headers">
+      <UniqueIdentifier>{70177a84-2a87-4aa7-a1b1-5f5f55f91fc5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Game.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Bullet.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="RoomGen.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeStation.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Blinker.cpp">
@@ -98,24 +92,24 @@
     <ClCompile Include="StWinScreen.cpp">
       <Filter>Source Files\Game State Files</Filter>
     </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>Source Files\Player and Weapons Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Source Files\Player and Weapons Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UpgradeStation.cpp">
+      <Filter>Source Files\Player and Weapons Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RoomGen.cpp">
+      <Filter>Source Files\Player and Weapons Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Bullet.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="RoomGen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Globals.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="UpgradeStation.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Blinker.h">
@@ -162,6 +156,18 @@
     </ClInclude>
     <ClInclude Include="StWinScreen.h">
       <Filter>Header Files\Game State Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>Header Files\Player and Weapons Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Header Files\Player and Weapons Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="UpgradeStation.h">
+      <Filter>Header Files\Player and Weapons Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="RoomGen.h">
+      <Filter>Header Files\Player and Weapons Headers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
