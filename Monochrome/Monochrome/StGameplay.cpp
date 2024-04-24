@@ -15,7 +15,7 @@ StGameplay::StGameplay(Game& t_game) : m_game{ t_game }
 	{
 		std::cout << "rooms.png load failed" << std::endl;
 	}
-	m_rectShapeBG.setTexture(&m_texDefaultRoom)
+	m_rectShapeBG.setTexture(&m_texDefaultRoom);
 	// Setup HUD here
 }
 
