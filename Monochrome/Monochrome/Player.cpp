@@ -24,36 +24,7 @@ Player::Player()
 /// </summary>
 void Player::update()
 {
-	float normalise = 0.f;
-	sf::Vector2f moveAmount{ 0.f, 0.f };
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
-	{
-		moveAmount += move(Direction::North);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
-	{
-		moveAmount += move(Direction::South);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
-	{
-		moveAmount += move(Direction::West);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
-	{
-		moveAmount += move(Direction::East);
-	}
-	if (moveAmount == sf::Vector2f{ 0.f, 0.f }) 
-	{
-		m_frames++;
-	}
-	else
-	{
-		normalise = float(speed) / sqrtf((moveAmount.x * moveAmount.x) + (moveAmount.y * moveAmount.y));
-		moveAmount = normalise * moveAmount;
-		m_location += moveAmount;
-		m_sprite.setPosition(m_location);
-		checkBorder();
-	}
+	
 
 	if (!m_alive)
 	{
@@ -242,29 +213,22 @@ sf::Vector2f Player::move(Direction t_direction)
 	//spriteDirection(t_direction);
 }
 
-/// <summary>
-/// Keeps Player within game border
-/// </summary>
-void Player::checkBorder()
+void Player::normaliseMove(sf::Vector2f t_move)
 {
-	if (m_location.x > SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f)
+	float normalise = 0.f;
+	if (t_move == sf::Vector2f{ 0.f, 0.f })
 	{
-		m_location.x = SCREEN_WIDTH - m_sprite.getGlobalBounds().width / 2.f;
+		m_frames++;
 	}
-	if (m_location.x < m_sprite.getGlobalBounds().width / 2.f)
+	else
 	{
-		m_location.x = m_sprite.getGlobalBounds().width / 2.f;
+		normalise = float(speed) / sqrtf((t_move.x * t_move.x) + (t_move.y * t_move.y));
+		t_move = normalise * t_move;
+		m_location += t_move;
+		m_sprite.setPosition(m_location);
 	}
-	if (m_location.y > SCREEN_HEIGHT - m_sprite.getGlobalBounds().height / 2.f)
-	{
-		m_location.y = SCREEN_HEIGHT - m_sprite.getGlobalBounds().height / 2.f;
-	}
-	if (m_location.y < m_sprite.getGlobalBounds().height / 2.f)
-	{
-		m_location.y = m_sprite.getGlobalBounds().height / 2.f;
-	}
-	m_sprite.setPosition(m_location);
 }
+
 
 /// <summary>
 /// Gets the sprite for the Player

@@ -34,7 +34,7 @@ public:
 	void setupSprite();
 //	void spriteDirection(Direction t_direction);
 	sf::Vector2f move(Direction t_direction);
-	void checkBorder();
+	void normaliseMove(sf::Vector2f t_move);
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
 	void setPosition(sf::Vector2f t_newPos) { m_location = t_newPos; }

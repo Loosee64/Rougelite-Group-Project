@@ -88,6 +88,9 @@ private:
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
 	void checkCollisions();
+	void playerMovement();
+	void borderCheck();
+	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max);
 
 	sf::Sprite m_doors[4];
 	sf::RenderWindow m_window; // main SFML window
@@ -123,6 +126,7 @@ private:
 
 	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates
+	bool m_maxBoomReached{ false }; //bool for if the boom effect has reached maximum radius yet
 	bool m_exitGame; // control exiting game
 
 	// rooms array and controllers

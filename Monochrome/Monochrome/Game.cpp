@@ -146,6 +146,7 @@ void Game::update(sf::Time t_deltaTime)
 
 	moveRoom();
 	detective.update();
+	playerMovement();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
 	//updateCamera(detective.getPosition()); RoB commented out
 	if (bullet.getFrames() == 1)
@@ -154,7 +155,7 @@ void Game::update(sf::Time t_deltaTime)
 	}
 	checkCollisions();
 	if (m_boomFinish == 1) {
-		m_boomFinish = bullet.shotgun2Boom(m_boomPos);
+		m_boomFinish = boomEffect(m_boomPos, bullet.getBoom(), 1, 100);
 	}
 	blinker.update();
 	crawler.update();
@@ -416,6 +417,83 @@ void Game::checkCollisions()
 		upStation.setInactive();
 	}
 	
+}
+
+void Game::playerMovement()
+{
+	sf::Vector2f moveAmount{ 0.f, 0.f };
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+	{
+		moveAmount += detective.move(Direction::North);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+	{
+		moveAmount += detective.move(Direction::South);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+	{
+		moveAmount += detective.move(Direction::West);
+	}
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+	{
+		moveAmount += detective.move(Direction::East);
+	}
+	detective.normaliseMove(moveAmount);
+	borderCheck();
+}
+
+void Game::borderCheck()
+{
+	sf::Vector2f location = detective.getPosition();
+	sf::FloatRect spriteBounds = detective.getHitBox();
+
+	if (location.x > SCREEN_WIDTH - spriteBounds.width / 2.f)
+	{
+		location.x = SCREEN_WIDTH - spriteBounds.width / 2.f;
+	}
+	if (location.x < spriteBounds.width / 2.f)
+	{
+		location.x = spriteBounds.width / 2.f;
+	}
+	if (location.y > SCREEN_HEIGHT - spriteBounds.height / 2.f)
+	{
+		location.y = SCREEN_HEIGHT - spriteBounds.height / 2.f;
+	}
+	if (location.y < spriteBounds.height / 2.f)
+	{
+		location.y = spriteBounds.height / 2.f;
+	}
+	detective.setPosition(location);
+}
+
+int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max)
+{
+	int radius = t_body.getRadius();
+	t_body.setOrigin(radius / 2, radius / 2);
+
+	t_body.setPosition(t_target);
+	if (radius < t_max && !m_maxBoomReached)
+	{
+		t_body.setRadius(radius+= 5);
+	}
+	if (radius >= t_max)
+	{
+		m_maxBoomReached = true;
+	}
+	if (radius > t_min && m_maxBoomReached)
+	{
+		t_body.setRadius(radius-=2);
+	}
+	bullet.setBoom(t_body);
+	if (radius < t_min)
+	{
+		m_maxBoomReached = false;
+		return 0;
+	}
+	else
+	{
+		return 1;
+	}
 }
 
 /// <summary>

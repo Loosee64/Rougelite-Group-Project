@@ -35,11 +35,10 @@ class Bullet
 	float lerpy2; //Lerp to move flame following bullet in Pipe2 mode in curved direction
 
 	bool m_revolver2Bump{ true };//bool for if the revolver2 has bumped through an enemy yet
-	bool m_maxBoomReached{ false }; //bool for if the boom has reached maximum radius yet
 	bool m_active{ false }; //bool for if the bullet has been fired
 
 	Weapon currentWeapon = weapons[0];  //Current weapon equiped
-	Weapon weapons[3] = {Weapon::Revolver}; //Array of weapons unlocked
+	Weapon weapons[3] = {Weapon::Shotgun2}; //Array of weapons unlocked
 
 public:
 	Bullet();
@@ -54,7 +53,7 @@ public:
 	sf::Vector2f getPosition() { return m_sprite.getPosition(); }
 	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
 	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
-	int shotgun2Boom(sf::Vector2f t_target);
+	
 	void boundaryCheck();
 	void reset();
 	bool activeCheck() { return m_active; }
@@ -63,5 +62,6 @@ public:
 	Weapon getWeapon() {return currentWeapon;}
 	void setInactive() { m_active = false; }
 	void setWeaponsArray(int t_cell);
+	void setBoom(sf::CircleShape& t_body);
 };
 

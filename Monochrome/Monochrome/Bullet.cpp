@@ -173,39 +173,7 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 	boundaryCheck();
 }
 
-// <summary>
-/// Managed the boom caused by Shotgun2
-/// </summary>
-/// <param name="t_target">Location of where the mouse clicked</param>
-int Bullet::shotgun2Boom(sf::Vector2f t_target)
-{
 
-	int radius = m_boom.getRadius();
-	m_boom.setOrigin(radius / 2, radius / 2);
-
-	m_boom.setPosition(t_target);
-	if (radius < 100 && !m_maxBoomReached)
-	{
-		m_boom.setRadius(radius+= 5);
-	}
-	if (radius >= 100)
-	{
-		m_maxBoomReached = true;
-	}
-	if (radius > 0 && m_maxBoomReached)
-	{
-		m_boom.setRadius(radius-=2);
-	}
-	if (radius < 1)
-	{
-		m_maxBoomReached = false;
-		return 0;
-	}
-	else
-	{
-		return 1;
-	}
-}
 
 // <summary>
 /// Resets the bullet if it exits the screen
@@ -307,6 +275,11 @@ void Bullet::setWeaponsArray(int t_cell)
 			}
 		}
 	}
+}
+
+void Bullet::setBoom(sf::CircleShape &t_body)
+{
+	m_boom = t_body;
 }
 
 
