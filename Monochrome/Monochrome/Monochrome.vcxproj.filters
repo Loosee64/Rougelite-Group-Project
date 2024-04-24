@@ -169,6 +169,9 @@
     <ClInclude Include="RoomGen.h">
       <Filter>Header Files\Player and Weapons Headers</Filter>
     </ClInclude>
+    <ClInclude Include="StateGlobals.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">

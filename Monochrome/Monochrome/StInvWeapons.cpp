@@ -1,3 +1,4 @@
+#ifdef STATES_CPP
 #include "StInvWeapons.h"
 
 // FORWARD DEPENDENCY
@@ -10,10 +11,7 @@ StInvWeapons::StInvWeapons(Game& t_game) : m_game{ t_game }
 	sf::Vector2f midScreen = screenSize * 0.5f;
 	m_rectShapeBG.setOrigin(midScreen);
 	m_rectShapeBG.setPosition(midScreen);
-	if (!m_texInvWeapons.loadFromFile("ASSETS\\IMAGES\\TEMP_STATE_IMAGES\\StateInvWeapons768x576.png"))
-	{
-		std::cout << "StateInvWeapons768x576 load failed" << std::endl;
-	}
+	
 	m_rectShapeBG.setTexture(&m_texInvWeapons);
 }
 
@@ -46,3 +44,4 @@ void StInvWeapons::OnRender(sf::RenderWindow& t_window)
 	t_window.setView(t_window.getDefaultView()); // Reset view to default for screen furniture
 	t_window.draw(m_rectShapeBG);
 }
+#endif

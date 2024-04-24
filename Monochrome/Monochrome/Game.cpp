@@ -11,7 +11,7 @@
 #include <cstdlib>  // include support for randomizing
 #include <ctime>   // supports ctime function
 
-GameState Game::s_gameStateCur = GameState::SplashScreen;
+// GameState Game::s_gameStateCur = GameState::SplashScreen;
 
 /// <summary>
 /// default constructor
@@ -30,7 +30,7 @@ Game::Game() :
 	setupSprite(); // load texture
 	setupRoomArray();
 
-	setGameState(GameState::SplashScreen);
+	// setGameState(GameState::SplashScreen);
 }
 
 /// <summary>
@@ -39,13 +39,7 @@ Game::Game() :
 /// </summary>
 Game::~Game(){}
 
-
-
-void Game::run()
-{
-	
-}
-
+#ifdef STATES_HPP
 /// <summary>
 /// Sets private state var, may trigger transitions later.
 /// </summary>
@@ -54,7 +48,6 @@ void Game::setGameState(GameState t_gameStateNew)
 {
 	s_gameStateCur = t_gameStateNew;
 }
-
 /// <summary>
 /// Gets current state var, might be used for state entry/exit code
 /// </summary>
@@ -63,83 +56,6 @@ GameState Game::getGameState()
 {
 	return s_gameStateCur;
 }
-
-sf::View Game::getCamera()
-{
-	return m_camera;
-}
-
-/// <summary>
-/// handle user and system events/ input
-/// get key presses/ mouse moves etc. from OS
-/// and user :: Don't do game update here
-/// </summary>
-void Game::processEvents()
-{
-	sf::Event newEvent;
-	while (m_window.pollEvent(newEvent))
-	{
-		if ( sf::Event::Closed == newEvent.type) // window message
-		{
-			m_exitGame = true;
-		}
-		if (sf::Event::KeyPressed == newEvent.type) //user pressed a key
-		{
-			processKeys(newEvent);
-			processEventsStates(newEvent);
-		}
-	}
-}
-
-/// <summary>
-/// deal with key presses from the user
-/// </summary>
-/// <param name="t_event">key press event</param>
-void Game::processKeys(sf::Event t_event)
-{
-	if (sf::Keyboard::Escape == t_event.key.code)
-	{
-		m_exitGame = true;
-	}
-}
-
-/// <summary>
-/// Update the game world
-/// </summary>
-/// <param name="t_deltaTime">time interval per frame</param>
-void Game::update(sf::Time t_deltaTime)
-{
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
-	{
-		upStation.reset();
-	}
-
-
-	if (m_exitGame)
-	{
-		m_window.close();
-	}
-
-	updateStates(t_deltaTime);
-
-	moveRoom();
-	detective.update();
-	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
-	//updateCamera(detective.getPosition()); RoB commented out
-	if (bullet.getFrames() == 1)
-	{
-		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
-	}
-	checkCollisions();
-	if (m_boomFinish == 1) {
-		m_boomFinish = bullet.shotgun2Boom(m_boomPos);
-	}
-	blinker.update();
-	crawler.update();
-
-	blinker.checkBounds(bullet.getHitBox());
-}
-
 /// <summary>
 /// Switch for state classes, 1/3. Powers interactions per state.
 /// </summary>
@@ -182,19 +98,6 @@ void Game::updateStates(sf::Time t_deltaTime)
 		break;
 	}
 }
- 
-/// <summary>
-/// draw the frame and then switch buffers
-/// </summary>
-void Game::render()
-{
-	//m_window.clear(sf::Color::White);
-	//m_window.draw(m_welcomeMessage);
-	//m_window.draw(m_logoSprite);
-	
-
-}
-
 /// <summary>
 /// Switch for state classes, 2/3. Handles rendering objects per state.
 /// </summary>
@@ -237,6 +140,201 @@ void Game::renderStates(sf::RenderWindow& t_window)
 		break;
 	}
 }
+/// <summary>
+/// Switch for state classes, 2/3. Handles input per state.
+/// </summary>
+/// <param name="t_event">Current event copied to state</param>
+void Game::processEventsStates(sf::Event t_event)
+{
+	switch (s_gameStateCur)
+	{
+	case GameState::SplashScreen:
+		m_stSplashScreen.OnProcessEvents(t_event);
+		break;
+	case GameState::MainMenu:
+		m_stMainMenu.OnProcessEvents(t_event);
+		break;
+	case GameState::Gameplay:
+		m_stGameplay.OnProcessEvents(t_event);
+		break;
+	case GameState::GameplayPause:
+		m_stGameplayPause.OnProcessEvents(t_event);
+		break;
+	case GameState::InvWeapons:
+		m_stInvWeapons.OnProcessEvents(t_event);
+		break;
+	case GameState::InvMedals:
+		m_stInvMedals.OnProcessEvents(t_event);
+		break;
+	case GameState::InvMap:
+		m_stInvMap.OnProcessEvents(t_event);
+		break;
+	case GameState::MedalDisplay:
+		m_stMedalDisplay.OnProcessEvents(t_event);
+		break;
+	case GameState::WinScreen:
+		m_stWinScreen.OnProcessEvents(t_event);
+		break;
+	case GameState::LoseScreen:
+		m_stLoseScreen.OnProcessEvents(t_event);
+		break;
+	default:
+		break;
+	}
+}
+/// <summary>
+/// Temporary handling of input to switch between states using F keys
+/// </summary>
+/// <param name="t_event">Current event copied to if statements</param>
+void Game::processEventsTempKeys(sf::Event t_event)
+{
+	if (sf::Keyboard::F1 == t_event.key.code)
+	{
+		setGameState(GameState::SplashScreen);
+	}
+	if (sf::Keyboard::F2 == t_event.key.code)
+	{
+		setGameState(GameState::MainMenu);
+	}
+	if (sf::Keyboard::F3 == t_event.key.code)
+	{
+		setGameState(GameState::Gameplay);
+	}
+	if (sf::Keyboard::F4 == t_event.key.code)
+	{
+		setGameState(GameState::GameplayPause);
+	}
+	if (sf::Keyboard::F5 == t_event.key.code)
+	{
+		setGameState(GameState::InvWeapons);
+	}
+	if (sf::Keyboard::F6 == t_event.key.code)
+	{
+		setGameState(GameState::InvMedals);
+	}
+	if (sf::Keyboard::F7 == t_event.key.code)
+	{
+		setGameState(GameState::InvMap);
+	}
+	if (sf::Keyboard::F8 == t_event.key.code)
+	{
+		setGameState(GameState::MedalDisplay);
+	}
+	if (sf::Keyboard::F9 == t_event.key.code)
+	{
+		setGameState(GameState::WinScreen);
+	}
+	if (sf::Keyboard::F10 == t_event.key.code)
+	{
+		setGameState(GameState::LoseScreen);
+	}
+}
+
+#endif
+
+
+
+sf::View Game::getCamera()
+{
+	return m_camera;
+}
+
+/// <summary>
+/// handle user and system events/ input
+/// get key presses/ mouse moves etc. from OS
+/// and user :: Don't do game update here
+/// </summary>
+void Game::processEvents()
+{
+	sf::Event newEvent;
+	while (m_window.pollEvent(newEvent))
+	{
+		if ( sf::Event::Closed == newEvent.type) // window message
+		{
+			m_exitGame = true;
+		}
+		if (sf::Event::KeyPressed == newEvent.type) //user pressed a key
+		{
+			processKeys(newEvent);
+			// processEventsStates(newEvent);
+		}
+	}
+}
+
+/// <summary>
+/// deal with key presses from the user
+/// </summary>
+/// <param name="t_event">key press event</param>
+void Game::processKeys(sf::Event t_event)
+{
+	if (sf::Keyboard::Escape == t_event.key.code)
+	{
+		m_exitGame = true;
+	}
+}
+
+/// <summary>
+/// Update the game world
+/// </summary>
+/// <param name="t_deltaTime">time interval per frame</param>
+void Game::update(sf::Time t_deltaTime)
+{
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
+	{
+		upStation.reset();
+	}
+
+
+	if (m_exitGame)
+	{
+		m_window.close();
+	}
+
+	// updateStates(t_deltaTime);
+
+	moveRoom();
+	detective.update();
+	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
+	//updateCamera(detective.getPosition()); RoB commented out
+	if (bullet.getFrames() == 1)
+	{
+		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
+	}
+	checkCollisions();
+	if (m_boomFinish == 1) {
+		m_boomFinish = bullet.shotgun2Boom(m_boomPos);
+	}
+	blinker.update();
+	crawler.update();
+
+	blinker.checkBounds(bullet.getHitBox());
+}
+
+
+ 
+/// <summary>
+/// draw the frame and then switch buffers
+/// </summary>
+void Game::render()
+{
+	//m_window.clear(sf::Color::White);
+	//m_window.draw(m_welcomeMessage);
+	//m_window.draw(m_logoSprite);
+	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	updateCamera(detective.getPosition());
+	m_window.draw(bullet.getBoom());
+	m_window.draw(upStation.getBody());
+	m_window.draw(detective.getSprite());
+	m_window.draw(bullet.getSprite());
+	m_window.draw(blinker.getBody());
+	m_window.draw(bullet.getFlames());
+	m_window.draw(m_doors[0]);
+	m_window.draw(m_doors[1]);
+	m_window.draw(m_doors[2]);
+	m_window.draw(m_doors[3]);
+}
+
+
 
 /// <summary>
 /// load the font and setup the text message for screen
@@ -381,96 +479,7 @@ void Game::checkCollisions()
 	
 }
 
-/// <summary>
-/// Switch for state classes, 2/3. Handles input per state.
-/// </summary>
-/// <param name="t_event">Current event copied to state</param>
-void Game::processEventsStates(sf::Event t_event)
-{
-	switch (s_gameStateCur)
-	{
-	case GameState::SplashScreen:
-		m_stSplashScreen.OnProcessEvents(t_event);
-		break;
-	case GameState::MainMenu:
-		m_stMainMenu.OnProcessEvents(t_event);
-		break;
-	case GameState::Gameplay:
-		m_stGameplay.OnProcessEvents(t_event);
-		break;
-	case GameState::GameplayPause:
-		m_stGameplayPause.OnProcessEvents(t_event);
-		break;
-	case GameState::InvWeapons:
-		m_stInvWeapons.OnProcessEvents(t_event);
-		break;
-	case GameState::InvMedals:
-		m_stInvMedals.OnProcessEvents(t_event);
-		break;
-	case GameState::InvMap:
-		m_stInvMap.OnProcessEvents(t_event);
-		break;
-	case GameState::MedalDisplay:
-		m_stMedalDisplay.OnProcessEvents(t_event);
-		break;
-	case GameState::WinScreen:
-		m_stWinScreen.OnProcessEvents(t_event);
-		break;
-	case GameState::LoseScreen:
-		m_stLoseScreen.OnProcessEvents(t_event);
-		break;
-	default:
-		break;
-	}
-}
 
-/// <summary>
-/// Temporary handling of input to switch between states using F keys
-/// </summary>
-/// <param name="t_event">Current event copied to if statements</param>
-void Game::processEventsTempKeys(sf::Event t_event)
-{
-	if (sf::Keyboard::F1 == t_event.key.code)
-	{
-		setGameState(GameState::SplashScreen);
-	}
-	if (sf::Keyboard::F2 == t_event.key.code)
-	{
-		setGameState(GameState::MainMenu);
-	}
-	if (sf::Keyboard::F3 == t_event.key.code)
-	{
-		setGameState(GameState::Gameplay);
-	}
-	if (sf::Keyboard::F4 == t_event.key.code)
-	{
-		setGameState(GameState::GameplayPause);
-	}
-	if (sf::Keyboard::F5 == t_event.key.code)
-	{
-		setGameState(GameState::InvWeapons);
-	}
-	if (sf::Keyboard::F6 == t_event.key.code)
-	{
-		setGameState(GameState::InvMedals);
-	}
-	if (sf::Keyboard::F7 == t_event.key.code)
-	{
-		setGameState(GameState::InvMap);
-	}
-	if (sf::Keyboard::F8 == t_event.key.code)
-	{
-		setGameState(GameState::MedalDisplay);
-	}
-	if (sf::Keyboard::F9 == t_event.key.code)
-	{
-		setGameState(GameState::WinScreen);
-	}
-	if (sf::Keyboard::F10 == t_event.key.code)
-	{
-		setGameState(GameState::LoseScreen);
-	}
-}
 
 void Game::updateCamera(sf::Vector2f t_playerPos)
 {

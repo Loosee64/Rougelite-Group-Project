@@ -25,17 +25,6 @@
 #include "UpgradeStation.h"
 
 // Includes for state classes, with preface 'St
-#include "StSplashScreen.h"
-#include "StMainMenu.h"
-#include "StGameplay.h"
-#include "StGameplayPause.h"
-#include "StInvMap.h"
-#include "StInvMedals.h"
-#include "StInvWeapons.h"
-#include "StLoseScreen.h"
-#include "StWinScreen.h"
-#include "StMedalDisplay.h"
-
 
 class Game
 {
@@ -45,11 +34,12 @@ public:
 	/// <summary>
 	/// main method for game
 	/// </summary>
-	void run();
-	static void setGameState(GameState t_gameStateNew);
-	static GameState getGameState();
+	// void run();
+	// static void setGameState(GameState t_gameStateNew);
+	// static GameState getGameState();
 	void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
+	void render();
 	
 	sf::RenderWindow m_window; // main SFML window
 	void processEvents();
@@ -62,20 +52,17 @@ private:
 	Crawler crawler;
 	UpgradeStation upStation; 
 
-	static GameState s_gameStateCur; // Used to branch overall game behavior.
+	// static GameState s_gameStateCur; // Used to branch overall game behavior.
 
-	
 	void processKeys(sf::Event t_event);
-	
 	void updateStates(sf::Time t_deltaTime);
-	void render();
 	void renderStates(sf::RenderWindow& t_window);
 	
 	void setupFontAndText();
 	void setupSprite();
 	void setupRoomArray();
 	void move(); // RoB: Do we need to get rid of this now we have moveRoom?
-	void processEventsStates(sf::Event t_event);
+	// void processEventsStates(sf::Event t_event);
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
 	void checkCollisions();
@@ -92,16 +79,16 @@ private:
 	sf::Vector2f m_boomPos;
 	sf::Vector2f m_playerSafePos; //Used for the upgrade station, position before Player collided
 
-	StSplashScreen m_stSplashScreen{ *this }; // Screen for opening of game
-	StMainMenu m_stMainMenu{ *this }; // Screen for main menu
-	StGameplay m_stGameplay{ *this }; // Gameplay state, displays hud
-	StGameplayPause m_stGameplayPause{ *this }; // Pause during gameplay, shows Pause indicator
-	StInvMap m_stInvMap{ *this }; // Pause gameplay, show current map.
-	StInvMedals m_stInvMedals{ *this }; // Pause gameplay, show current medals.
-	StInvWeapons m_stInvWeapons{ *this }; // Pause gameplay, show acquired weaps and state
-	StLoseScreen m_stLoseScreen{ *this }; // Gameplay ends, end data shown, link to MainMenu
-	StMedalDisplay m_stMedalDisplay{ *this }; // Open in Detective Office, continue gameplay
-	StWinScreen m_stWinScreen{ *this }; // Gameplay ends, end data shown - restart cycle?
+	//StSplashScreen m_stSplashScreen{ *this }; // Screen for opening of game
+	//StMainMenu m_stMainMenu{ *this }; // Screen for main menu
+	//StGameplay m_stGameplay{ *this }; // Gameplay state, displays hud
+	//StGameplayPause m_stGameplayPause{ *this }; // Pause during gameplay, shows Pause indicator
+	//StInvMap m_stInvMap{ *this }; // Pause gameplay, show current map.
+	//StInvMedals m_stInvMedals{ *this }; // Pause gameplay, show current medals.
+	//StInvWeapons m_stInvWeapons{ *this }; // Pause gameplay, show acquired weaps and state
+	//StLoseScreen m_stLoseScreen{ *this }; // Gameplay ends, end data shown, link to MainMenu
+	//StMedalDisplay m_stMedalDisplay{ *this }; // Open in Detective Office, continue gameplay
+	//StWinScreen m_stWinScreen{ *this }; // Gameplay ends, end data shown - restart cycle?
 
 	sf::Texture m_texMainMenu;
 	sf::Texture m_texGameplayPause;

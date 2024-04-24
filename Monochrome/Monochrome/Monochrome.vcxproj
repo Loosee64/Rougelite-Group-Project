@@ -52,6 +52,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="RoomGen.h" />
     <ClInclude Include="Globals.h" />
+    <ClInclude Include="StateGlobals.h" />
     <ClInclude Include="StGameplay.h" />
     <ClInclude Include="StGameplayPause.h" />
     <ClInclude Include="StInvMap.h" />
