@@ -24,7 +24,7 @@ Game::Game() :
 	m_exitGame{false} //when true game will exit
 {
 	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
-	m_cameraCentre = m_window.getView().getCenter();
+	m_defaultCentre = m_window.getView().getCenter();
 
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
@@ -131,6 +131,12 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
+	{
+		upStation.reset();
+	}
+
+
 	if (m_exitGame)
 	{
 		m_window.close();
@@ -141,7 +147,7 @@ void Game::update(sf::Time t_deltaTime)
 	moveRoom();
 	detective.update();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
-	updateCamera(detective.getPosition());
+	//updateCamera(detective.getPosition()); RoB commented out
 	if (bullet.getFrames() == 1)
 	{
 		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
@@ -209,7 +215,9 @@ void Game::render()
 	//m_window.draw(m_logoSprite);
 	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	updateCamera(detective.getPosition());
 	m_window.draw(bullet.getBoom());
+	m_window.draw(upStation.getBody());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
@@ -365,6 +373,15 @@ void Game::moveRoom()
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
 	}
+
+	if (m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom() == sf::Color::Blue)
+	{
+		upStation.spawn();
+	}
+	else
+	{
+		upStation.despawn();
+	}
 }
 
 void Game::checkCollisions()
@@ -373,7 +390,7 @@ void Game::checkCollisions()
 		detective.damage();
 	}
 	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
-		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() < Weapon::Pipe)
+		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
 		{
 			bullet.setInactive();
 		}
@@ -384,10 +401,21 @@ void Game::checkCollisions()
 			m_boomPos = bullet.getPosition();
 		}
 	}
-	if (bullet.getBoomBox().intersects(blinker.getHitBox()))
+	if (!detective.getSprite().getGlobalBounds().intersects(upStation.getBody().getGlobalBounds()))
 	{
-		std::cout << "ding\n";
+		m_playerSafePos = detective.getPosition();
 	}
+	else
+	{
+		detective.setPosition(m_playerSafePos);
+		bullet.setWeaponsArray(upStation.getType());
+		if (upStation.getType() == 3)
+		{
+			detective.upgradeHealth();
+		}
+		upStation.setInactive();
+	}
+	
 }
 
 /// <summary>
@@ -483,10 +511,28 @@ void Game::processEventsTempKeys(sf::Event t_event)
 
 void Game::updateCamera(sf::Vector2f t_playerPos)
 {
-	m_camera.setCenter(detective.getPosition());
+	sf::Vector2f camCenter = t_playerPos;
+	sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
+	if (t_playerPos.x < float(SCREEN_WIDTH / 2))
+	{
+		camCenter.x = float(SCREEN_WIDTH) / 2.f;
+	}
+	else if (t_playerPos.x > currentRoomSize.x / 2.f)
+	{
+		camCenter.x = currentRoomSize.x / 2.f;
+	}
+	if (t_playerPos.y < float(SCREEN_HEIGHT / 2))
+	{
+		camCenter.y = float(SCREEN_HEIGHT) / 2.f;
+	}
+	else if (t_playerPos.y > currentRoomSize.y / 2.f)
+	{
+		camCenter.y = currentRoomSize.y / 2.f;
+	}
 
-	m_offset = m_camera.getCenter() - m_cameraCentre;
+	m_camera.setCenter(camCenter); // set view center
+	m_offset = camCenter - m_defaultCentre; // set offset for bullet
 	//std::cout << m_camera.getCenter().x << std::endl;
+	
 	m_window.setView(m_camera);
 }
-

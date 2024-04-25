@@ -53,3 +53,8 @@ sf::Color RoomGen::getRoom()
 {
     return roomType;
 }
+
+sf::Vector2f RoomGen::getSize()
+{
+    return sf::Vector2f(roomSize);
+}

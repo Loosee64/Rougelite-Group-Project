@@ -7,7 +7,7 @@ StGameplay::StGameplay(Game& t_game) : m_game{ t_game }
 {
 	sf::Vector2f screenSize = sf::Vector2f(SCREEN_WIDTH, SCREEN_HEIGHT);
 	m_rectShapeBG.setSize(screenSize);
-	//m_rectShapeBG.setScale(sf::Vector2f(1.15f, 1.15f));
+	// m_rectShapeBG.setScale(sf::Vector2f(1.15f, 1.15f));
 	sf::Vector2f midScreen = screenSize * 0.5f;
 	m_rectShapeBG.setOrigin(midScreen);
 	m_rectShapeBG.setPosition(midScreen);
@@ -45,6 +45,7 @@ void StGameplay::OnProcessEvents(sf::Event t_event)
 /// <param name="t_window">Target window referenced in</param>
 void StGameplay::OnRender(sf::RenderWindow& t_window)
 {
+	
 	t_window.setView(t_window.getDefaultView()); // Reset view to default for screen furniture
 	t_window.draw(m_rectShapeBG); 
 	// Draw hud elements here.

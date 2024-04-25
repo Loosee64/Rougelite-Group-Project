@@ -8,6 +8,7 @@
 #define ENEMY_HPP
 
 #include <SFML/Graphics.hpp>
+#include "Globals.h"
 
 class Enemy
 {
@@ -15,6 +16,7 @@ public:
 	// public member functions
 	sf::Sprite getBody();
 	sf::FloatRect getHitBox();
+	sf::Vector2f getPosition();
 	void checkBounds(sf::FloatRect t_bullet);
 
 protected:

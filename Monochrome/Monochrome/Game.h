@@ -83,7 +83,7 @@ private:
 	void setupFontAndText();
 	void setupSprite();
 	void setupRoomArray();
-	void move(); // RoB: Do we need to get rid of this now we have moveRoom?
+	// void move(); // RoB: Do we need to get rid of this now we have moveRoom? CP: No. This was removed, probably added back in a merge by mistake.
 	void processEventsStates(sf::Event t_event);
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
@@ -96,9 +96,10 @@ private:
 	sf::Texture m_logoTexture; // texture used for sfml logo
 	sf::Sprite m_logoSprite; // sprite used for sfml logo
 	sf::View m_camera;
-	sf::Vector2f m_cameraCentre;
+	sf::Vector2f m_defaultCentre;
 	sf::Vector2f m_offset;
 	sf::Vector2f m_boomPos;
+	sf::Vector2f m_playerSafePos; //Used for the upgrade station, position before Player collided
 
 	StSplashScreen m_stSplashScreen{ *this }; // Screen for opening of game
 	StMainMenu m_stMainMenu{ *this }; // Screen for main menu
