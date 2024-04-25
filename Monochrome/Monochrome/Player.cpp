@@ -26,10 +26,7 @@ void Player::update()
 {
 	
 
-	if (!m_alive)
-	{
-		std::cout << "dead";
-	}
+
 	if (m_frames >= 180 && health < 6 && health > 0)
 	{
 		m_frames = 0;
@@ -94,9 +91,10 @@ void Player::damage()
 {
 	health--;
 	//m_location = { 750.f, 400.f };
-	if (health <= 0)
+	if (health == 0)
 	{
 		m_alive = false;
+		death();
 	}
 }
 
@@ -239,3 +237,8 @@ sf::Sprite Player::getSprite()
 	return m_sprite;
 }
 
+void Player::death()
+{
+	m_sprite.setColor(sf::Color::Red);
+	m_sprite.rotate(90.f);
+}

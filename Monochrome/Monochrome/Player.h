@@ -47,4 +47,5 @@ public:
 	int getHealth();
 	sf::FloatRect getHitBox();
 	void upgradeHealth();
+	void death();
 };
