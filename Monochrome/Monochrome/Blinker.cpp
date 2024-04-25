@@ -16,6 +16,7 @@ Blinker::Blinker()
 void Blinker::update()
 {
 	animate();
+	move();
 }
 
 void Blinker::animate()
@@ -34,4 +35,30 @@ void Blinker::animate()
 	{
 		m_sprite.setScale(2.f, 1.5f);
 	}
+}
+
+void Blinker::move()
+{
+	if (m_passive) {
+		movePassive();
+	}
+}
+
+void Blinker::movePassive()
+{
+	if (m_idleUp) {
+		if (m_idling == 0) {
+			jump = { 1.f, -5.f };
+		}
+		else if (jump.y < 0.f) {
+			jump.y += 1.f;
+		}
+		moveBy(jump);
+	}
+}
+
+void Blinker::moveBy(sf::Vector2f t_moveV)
+{
+	m_location += t_moveV;
+	m_sprite.setPosition(m_location);
 }

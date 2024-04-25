@@ -11,8 +11,10 @@ class Eyeris : public Enemy
 	Eyeris();
 	void update();
 	void move();
+	void animate();
 	void beam();
 	sf::Vector2f facing;
+	int count = 0;
 
 public:
 	void fire();

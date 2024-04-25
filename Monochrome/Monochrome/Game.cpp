@@ -24,7 +24,7 @@ Game::Game() :
 	m_exitGame{false} //when true game will exit
 {
 	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
-	m_cameraCentre = m_window.getView().getCenter();
+	m_defaultCentre = m_window.getView().getCenter();
 
 	setupFontAndText(); // load font 
 	setupSprite(); // load texture
@@ -589,10 +589,28 @@ void Game::processEventsTempKeys(sf::Event t_event)
 
 void Game::updateCamera(sf::Vector2f t_playerPos)
 {
-	m_camera.setCenter(detective.getPosition());
+	sf::Vector2f camCenter = t_playerPos;
+	sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
+	if (t_playerPos.x < float(SCREEN_WIDTH / 2))
+	{
+		camCenter.x = float(SCREEN_WIDTH) / 2.f;
+	}
+	else if (t_playerPos.x > currentRoomSize.x / 2.f)
+	{
+		camCenter.x = currentRoomSize.x / 2.f;
+	}
+	if (t_playerPos.y < float(SCREEN_HEIGHT / 2))
+	{
+		camCenter.y = float(SCREEN_HEIGHT) / 2.f;
+	}
+	else if (t_playerPos.y > currentRoomSize.y / 2.f)
+	{
+		camCenter.y = currentRoomSize.y / 2.f;
+	}
 
-	m_offset = m_camera.getCenter() - m_cameraCentre;
+	m_camera.setCenter(camCenter); // set view center
+	m_offset = camCenter - m_defaultCentre; // set offset for bullet
 	//std::cout << m_camera.getCenter().x << std::endl;
+	
 	m_window.setView(m_camera);
 }
-
