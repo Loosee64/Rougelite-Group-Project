@@ -86,10 +86,10 @@ void Game::processKeys(sf::Event t_event)
 /// <param name="t_deltaTime">time interval per frame</param>
 void Game::update(sf::Time t_deltaTime)
 {
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
-	{
-		upStation.reset();
-	}
+	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
+	//{
+	//	upStation.reset();
+	//}
 
 
 	if (m_exitGame)
@@ -101,6 +101,7 @@ void Game::update(sf::Time t_deltaTime)
 
 	moveRoom();
 	detective.update();
+	playerMovement();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
 	//updateCamera(detective.getPosition()); RoB commented out
 	//if (bullet.getFrames() == 1)
@@ -130,7 +131,7 @@ void Game::render()
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	updateCamera(detective.getPosition());
 	m_window.draw(bullet.getBoom());
-	m_window.draw(upStation.getBody());
+	// m_window.draw(upStation.getBody());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
@@ -242,14 +243,14 @@ void Game::moveRoom()
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
 	}
 
-	if (m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom() == sf::Color::Blue)
-	{
-		upStation.spawn();
-	}
-	else
-	{
-		upStation.despawn();
-	}
+	//if (m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom() == sf::Color::Blue)
+	//{
+	//	upStation.spawn();
+	//}
+	//else
+	//{
+	//	upStation.despawn();
+	//}
 }
 
 void Game::checkCollisions()
@@ -269,21 +270,25 @@ void Game::checkCollisions()
 			m_boomPos = bullet.getPosition();
 		}
 	}
-	if (!detective.getSprite().getGlobalBounds().intersects(upStation.getBody().getGlobalBounds()))
+	m_playerSafePos = detective.getPosition();
+	const int roomIndex = roomPos.y * MAX_COL + roomPos.x;
+	const int objInRoom = m_roomsArray[roomIndex].getNumObj();
+	if (objInRoom == 0)
 	{
-		m_playerSafePos = detective.getPosition();
+		return;
 	}
-	else
-	{
-		detective.setPosition(m_playerSafePos);
-		bullet.setWeaponsArray(upStation.getType());
-		if (upStation.getType() == 3)
+	for (int i = 0; i < objInRoom; i++) {
+		if (detective.getHitBox().intersects(m_roomsArray[roomIndex].getRoomObj(i)))
 		{
-			detective.upgradeHealth();
+			detective.setPosition(m_playerSafePos);
+			//bullet.setWeaponsArray(upStation.getType());
+			//if (upStation.getType() == 3)
+			//{
+			//	detective.upgradeHealth();
+			//}
+			//upStation.setInactive();
 		}
-		upStation.setInactive();
 	}
-	
 }
 
 
@@ -307,41 +312,41 @@ void Game::playerMovement()
 		moveAmount += detective.move(Direction::East);
 	}
 	moveAmount = normaliseMove(moveAmount);
+	sf::Vector2f desiredPos = (moveAmount + detective.getPosition());
+	sf::Vector2f playerSize = { detective.getHitBox().width / 2.f, detective.getHitBox().height / 2.f };
+	moveAmount = borderCheck(desiredPos, playerSize) - detective.getPosition();
 	detective.moveBy(moveAmount);
-
-	borderCheck();
 }
 
 sf::Vector2f Game::normaliseMove(sf::Vector2f t_vector)
 {
 	float normalise = 0.f;
-	normalise = abs(sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y)));
-	t_vector = t_vector / normalise;
+	if (t_vector != sf::Vector2f {0.f, 0.f}) {
+		normalise = 1.f / sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y));
+	}
+	t_vector = t_vector * normalise;
 	return t_vector;
 }
 
-void Game::borderCheck()
+sf::Vector2f Game::borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 {
-	sf::Vector2f location = detective.getPosition();
-	sf::FloatRect spriteBounds = detective.getHitBox();
-
-	if (location.x > SCREEN_WIDTH - spriteBounds.width / 2.f)
+	if (t_pos.x > SCREEN_WIDTH - t_distFromO.x)
 	{
-		location.x = SCREEN_WIDTH - spriteBounds.width / 2.f;
+		t_pos.x = SCREEN_WIDTH - t_distFromO.x;
 	}
-	if (location.x < spriteBounds.width / 2.f)
+	if (t_pos.x < t_distFromO.x)
 	{
-		location.x = spriteBounds.width / 2.f;
+		t_pos.x = t_distFromO.x;
 	}
-	if (location.y > SCREEN_HEIGHT - spriteBounds.height / 2.f)
-	{
-		location.y = SCREEN_HEIGHT - spriteBounds.height / 2.f;
-	}
-	if (location.y < spriteBounds.height / 2.f)
-	{
-		location.y = spriteBounds.height / 2.f;
-	}
-	detective.setPosition(location);
+	//if (location.y > SCREEN_HEIGHT - spriteBounds.height / 2.f)
+	//{
+	//	location.y = SCREEN_HEIGHT - spriteBounds.height / 2.f;
+	//}
+	//if (location.y < spriteBounds.height / 2.f)
+	//{
+	//	location.y = spriteBounds.height / 2.f;
+	//}
+	return t_pos;
 }
 
 int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max)
@@ -377,7 +382,7 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, i
 void Game::updateCamera(sf::Vector2f t_playerPos)
 {
 	sf::Vector2f camCenter = t_playerPos;
-	sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
+	const sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
 	if (t_playerPos.x < float(SCREEN_WIDTH / 2))
 	{
 		camCenter.x = float(SCREEN_WIDTH) / 2.f;

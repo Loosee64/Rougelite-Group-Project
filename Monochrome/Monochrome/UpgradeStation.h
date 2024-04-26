@@ -1,3 +1,4 @@
+#ifdef UPSTATE_HPP
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
 /// @date April 2024
@@ -26,3 +27,4 @@ public:
 	void despawn();
 };
 
+#endif

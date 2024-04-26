@@ -50,7 +50,7 @@ private:
 	Bullet bullet;
 	Blinker blinker;
 	Crawler crawler;
-	UpgradeStation upStation; 
+	// UpgradeStation upStation; 
 
 	// static GameState s_gameStateCur; // Used to branch overall game behavior.
 
@@ -70,7 +70,7 @@ private:
 	void checkCollisions();
 	void playerMovement();
 	sf::Vector2f normaliseMove(sf::Vector2f t_vector);
-	void borderCheck();
+	sf::Vector2f borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
 	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max);
 
 	sf::Sprite m_doors[4];

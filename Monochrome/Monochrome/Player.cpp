@@ -225,16 +225,16 @@ sf::Vector2f Player::move(Direction t_direction)
 	switch (t_direction)
 	{
 	case Direction::West:
-		movement.x--;
+		movement.x = -speed;
 		break;
 	case Direction::East:
-		movement.x++;
+		movement.x = speed;
 		break;
 	case Direction::North:
-		movement.y--;
+		movement.y = -speed;
 		break;
 	case Direction::South:
-		movement.y++;
+		movement.y = speed;
 		break;
 	default:
 		break;

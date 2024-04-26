@@ -58,3 +58,16 @@ sf::Vector2f RoomGen::getSize()
 {
     return sf::Vector2f(roomSize);
 }
+
+sf::FloatRect RoomGen::getRoomObj(int t_index)
+{
+    if (t_index < 0 || t_index > numObjects) {
+        return sf::FloatRect(0.f, 0.f, 0.f, 0.f);
+    }
+    return roomObjects[t_index];
+}
+
+int RoomGen::getNumObj()
+{
+    return numObjects;
+}

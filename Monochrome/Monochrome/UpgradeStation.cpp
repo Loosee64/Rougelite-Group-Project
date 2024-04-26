@@ -1,3 +1,4 @@
+#ifdef UPSTATE_HPP
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
 /// @date April 2024
@@ -66,8 +67,4 @@ void UpgradeStation::despawn()
 	m_active = false;
 }
 
-
-
-
-
-
+#endif
