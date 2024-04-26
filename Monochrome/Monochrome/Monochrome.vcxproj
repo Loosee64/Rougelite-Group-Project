@@ -29,16 +29,6 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="RoomGen.cpp" />
-    <ClCompile Include="StGameplay.cpp" />
-    <ClCompile Include="StGameplayPause.cpp" />
-    <ClCompile Include="StInvMap.cpp" />
-    <ClCompile Include="StInvMedals.cpp" />
-    <ClCompile Include="StInvWeapons.cpp" />
-    <ClCompile Include="StLoseScreen.cpp" />
-    <ClCompile Include="StMainMenu.cpp" />
-    <ClCompile Include="StMedalDisplay.cpp" />
-    <ClCompile Include="StSplashScreen.cpp" />
-    <ClCompile Include="StWinScreen.cpp" />
     <ClCompile Include="UpgradeStation.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -52,16 +42,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="RoomGen.h" />
     <ClInclude Include="Globals.h" />
-    <ClInclude Include="StGameplay.h" />
-    <ClInclude Include="StGameplayPause.h" />
-    <ClInclude Include="StInvMap.h" />
-    <ClInclude Include="StInvMedals.h" />
-    <ClInclude Include="StInvWeapons.h" />
-    <ClInclude Include="StLoseScreen.h" />
-    <ClInclude Include="StMainMenu.h" />
-    <ClInclude Include="StMedalDisplay.h" />
-    <ClInclude Include="StSplashScreen.h" />
-    <ClInclude Include="StWinScreen.h" />
+    <ClInclude Include="StateGlobals.h" />
     <ClInclude Include="UpgradeStation.h" />
   </ItemGroup>
   <ItemGroup>

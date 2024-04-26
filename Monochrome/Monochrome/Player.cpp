@@ -16,7 +16,7 @@ Player::Player()
 	setupSprite();
 	std::cout << m_sprite.getOrigin().x;
 	std::cout << "\n" << m_sprite.getOrigin().y;
-	Game::setGameState(GameState::Gameplay);
+	// Game::setGameState(GameState::Gameplay);
 }
 
 /// <summary>

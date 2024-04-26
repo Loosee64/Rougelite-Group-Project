@@ -11,7 +11,7 @@
 #include <cstdlib>  // include support for randomizing
 #include <ctime>   // supports ctime function
 
-GameState Game::s_gameStateCur = GameState::SplashScreen;
+// GameState Game::s_gameStateCur = GameState::SplashScreen;
 
 /// <summary>
 /// default constructor
@@ -30,7 +30,7 @@ Game::Game() :
 	setupSprite(); // load texture
 	setupRoomArray();
 
-	setGameState(GameState::SplashScreen);
+	// setGameState(GameState::SplashScreen);
 }
 
 /// <summary>
@@ -40,51 +40,6 @@ Game::Game() :
 Game::~Game(){}
 
 
-/// <summary>
-/// main game loop
-/// update 60 times per second,
-/// process update as often as possible and at least 60 times per second
-/// draw as often as possible but only updates are on time
-/// if updates run slow then don't render frames
-/// </summary>
-void Game::run()
-{	
-	
-	sf::Clock clock;
-	sf::Time timeSinceLastUpdate = sf::Time::Zero;
-	const float fps{ 60.0f };
-	sf::Time timePerFrame = sf::seconds(1.0f / fps); // 60 fps
-	while (m_window.isOpen())
-	{
-		processEvents(); // as many as possible
-		timeSinceLastUpdate += clock.restart();
-		while (timeSinceLastUpdate > timePerFrame)
-		{
-			timeSinceLastUpdate -= timePerFrame;
-			processEvents(); // at least 60 fps
-			update(timePerFrame); //60 fps
-		}
-		render(); // as many as possible
-	}
-}
-
-/// <summary>
-/// Sets private state var, may trigger transitions later.
-/// </summary>
-/// <param name="t_gameStateNew">Newly triggered game state</param>
-void Game::setGameState(GameState t_gameStateNew)
-{
-	s_gameStateCur = t_gameStateNew;
-}
-
-/// <summary>
-/// Gets current state var, might be used for state entry/exit code
-/// </summary>
-/// <returns>Current state as enum</returns>
-GameState Game::getGameState()
-{
-	return s_gameStateCur;
-}
 
 sf::View Game::getCamera()
 {
@@ -108,7 +63,7 @@ void Game::processEvents()
 		if (sf::Event::KeyPressed == newEvent.type) //user pressed a key
 		{
 			processKeys(newEvent);
-			processEventsStates(newEvent);
+			// processEventsStates(newEvent);
 		}
 	}
 }
@@ -142,17 +97,16 @@ void Game::update(sf::Time t_deltaTime)
 		m_window.close();
 	}
 
-	updateStates(t_deltaTime);
+	// updateStates(t_deltaTime);
 
 	moveRoom();
 	detective.update();
-	playerMovement();
 	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
 	//updateCamera(detective.getPosition()); RoB commented out
-	if (bullet.getFrames() == 1)
-	{
-		//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
-	}
+	//if (bullet.getFrames() == 1)
+	//{
+	//	//detective.shootingDamage(bullet.getWeapon()); //(disabled to make testing easier)
+	//}
 	checkCollisions();
 	if (m_boomFinish == 1) {
 		m_boomFinish = boomEffect(m_boomPos, bullet.getBoom(), 1, 100);
@@ -163,48 +117,7 @@ void Game::update(sf::Time t_deltaTime)
 	blinker.checkBounds(bullet.getHitBox());
 }
 
-/// <summary>
-/// Switch for state classes, 1/3. Powers interactions per state.
-/// </summary>
-/// <param name="t_deltaTime">Deltatime copied to state</param>
-void Game::updateStates(sf::Time t_deltaTime)
-{
-	switch (s_gameStateCur)
-	{
-	case GameState::SplashScreen:
-		m_stSplashScreen.OnUpdate(t_deltaTime);
-		break;
-	case GameState::MainMenu:
-		m_stMainMenu.OnUpdate(t_deltaTime);
-		break;
-	case GameState::Gameplay:
-		m_stGameplay.OnUpdate(t_deltaTime);
-		break;
-	case GameState::GameplayPause:
-		m_stGameplayPause.OnUpdate(t_deltaTime);
-		break;
-	case GameState::InvWeapons:
-		m_stInvWeapons.OnUpdate(t_deltaTime);
-		break;
-	case GameState::InvMedals:
-		m_stInvMedals.OnUpdate(t_deltaTime);
-		break;
-	case GameState::InvMap:
-		m_stInvMap.OnUpdate(t_deltaTime);
-		break;
-	case GameState::MedalDisplay:
-		m_stMedalDisplay.OnUpdate(t_deltaTime);
-		break;
-	case GameState::WinScreen:
-		m_stWinScreen.OnUpdate(t_deltaTime);
-		break;
-	case GameState::LoseScreen:
-		m_stLoseScreen.OnUpdate(t_deltaTime);
-		break;
-	default:
-		break;
-	}
-}
+
  
 /// <summary>
 /// draw the frame and then switch buffers
@@ -214,7 +127,6 @@ void Game::render()
 	//m_window.clear(sf::Color::White);
 	//m_window.draw(m_welcomeMessage);
 	//m_window.draw(m_logoSprite);
-	
 	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	updateCamera(detective.getPosition());
 	m_window.draw(bullet.getBoom());
@@ -227,54 +139,9 @@ void Game::render()
 	m_window.draw(m_doors[1]);
 	m_window.draw(m_doors[2]);
 	m_window.draw(m_doors[3]);
-
-	renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
-	
-	m_window.display();
 }
 
-/// <summary>
-/// Switch for state classes, 2/3. Handles rendering objects per state.
-/// </summary>
-/// <param name="t_window">Target window referenced to state</param>
-void Game::renderStates(sf::RenderWindow& t_window)
-{
-	switch (s_gameStateCur)
-	{
-	case GameState::SplashScreen:
-		m_stSplashScreen.OnRender(m_window);
-		break;
-	case GameState::MainMenu:
-		m_stMainMenu.OnRender(m_window);
-		break;
-	case GameState::Gameplay:
-		m_stGameplay.OnRender(m_window);
-		break;
-	case GameState::GameplayPause:
-		m_stGameplayPause.OnRender(m_window);
-		break;
-	case GameState::InvWeapons:
-		m_stInvWeapons.OnRender(m_window);
-		break;
-	case GameState::InvMedals:
-		m_stInvMedals.OnRender(m_window);
-		break;
-	case GameState::InvMap:
-		m_stInvMap.OnRender(m_window);
-		break;
-	case GameState::MedalDisplay:
-		m_stMedalDisplay.OnRender(m_window);
-		break;
-	case GameState::WinScreen:
-		m_stWinScreen.OnRender(m_window);
-		break;
-	case GameState::LoseScreen:
-		m_stLoseScreen.OnRender(m_window);
-		break;
-	default:
-		break;
-	}
-}
+
 
 /// <summary>
 /// load the font and setup the text message for screen
@@ -419,6 +286,7 @@ void Game::checkCollisions()
 	
 }
 
+
 void Game::playerMovement()
 {
 	sf::Vector2f moveAmount{ 0.f, 0.f };
@@ -506,6 +374,136 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, i
 	}
 }
 
+void Game::updateCamera(sf::Vector2f t_playerPos)
+{
+	sf::Vector2f camCenter = t_playerPos;
+	sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
+	if (t_playerPos.x < float(SCREEN_WIDTH / 2))
+	{
+		camCenter.x = float(SCREEN_WIDTH) / 2.f;
+	}
+	else if (t_playerPos.x > currentRoomSize.x / 2.f)
+	{
+		camCenter.x = currentRoomSize.x / 2.f;
+	}
+	if (t_playerPos.y < float(SCREEN_HEIGHT / 2))
+	{
+		camCenter.y = float(SCREEN_HEIGHT) / 2.f;
+	}
+	else if (t_playerPos.y > currentRoomSize.y / 2.f)
+	{
+		camCenter.y = currentRoomSize.y / 2.f;
+	}
+
+	m_camera.setCenter(camCenter); // set view center
+	m_offset = camCenter - m_defaultCentre; // set offset for bullet
+	//std::cout << m_camera.getCenter().x << std::endl;
+	
+	m_window.setView(m_camera);
+}
+
+#ifdef STATES_HPP
+/// <summary>
+/// Sets private state var, may trigger transitions later.
+/// </summary>
+/// <param name="t_gameStateNew">Newly triggered game state</param>
+void Game::setGameState(GameState t_gameStateNew)
+{
+	s_gameStateCur = t_gameStateNew;
+}
+/// <summary>
+/// Gets current state var, might be used for state entry/exit code
+/// </summary>
+/// <returns>Current state as enum</returns>
+GameState Game::getGameState()
+{
+	return s_gameStateCur;
+}
+
+/// <summary>
+/// Switch for state classes, 1/3. Powers interactions per state.
+/// </summary>
+/// <param name="t_deltaTime">Deltatime copied to state</param>
+void Game::updateStates(sf::Time t_deltaTime)
+{
+	switch (s_gameStateCur)
+	{
+	case GameState::SplashScreen:
+		m_stSplashScreen.OnUpdate(t_deltaTime);
+		break;
+	case GameState::MainMenu:
+		m_stMainMenu.OnUpdate(t_deltaTime);
+		break;
+	case GameState::Gameplay:
+		m_stGameplay.OnUpdate(t_deltaTime);
+		break;
+	case GameState::GameplayPause:
+		m_stGameplayPause.OnUpdate(t_deltaTime);
+		break;
+	case GameState::InvWeapons:
+		m_stInvWeapons.OnUpdate(t_deltaTime);
+		break;
+	case GameState::InvMedals:
+		m_stInvMedals.OnUpdate(t_deltaTime);
+		break;
+	case GameState::InvMap:
+		m_stInvMap.OnUpdate(t_deltaTime);
+		break;
+	case GameState::MedalDisplay:
+		m_stMedalDisplay.OnUpdate(t_deltaTime);
+		break;
+	case GameState::WinScreen:
+		m_stWinScreen.OnUpdate(t_deltaTime);
+		break;
+	case GameState::LoseScreen:
+		m_stLoseScreen.OnUpdate(t_deltaTime);
+		break;
+	default:
+		break;
+	}
+}
+/// <summary>
+/// Switch for state classes, 2/3. Handles rendering objects per state.
+/// </summary>
+/// <param name="t_window">Target window referenced to state</param>
+void Game::renderStates(sf::RenderWindow& t_window)
+{
+	switch (s_gameStateCur)
+	{
+	case GameState::SplashScreen:
+		m_stSplashScreen.OnRender(m_window);
+		break;
+	case GameState::MainMenu:
+		m_stMainMenu.OnRender(m_window);
+		break;
+	case GameState::Gameplay:
+		m_stGameplay.OnRender(m_window);
+		break;
+	case GameState::GameplayPause:
+		m_stGameplayPause.OnRender(m_window);
+		break;
+	case GameState::InvWeapons:
+		m_stInvWeapons.OnRender(m_window);
+		break;
+	case GameState::InvMedals:
+		m_stInvMedals.OnRender(m_window);
+		break;
+	case GameState::InvMap:
+		m_stInvMap.OnRender(m_window);
+		break;
+	case GameState::MedalDisplay:
+		m_stMedalDisplay.OnRender(m_window);
+		break;
+	case GameState::WinScreen:
+		m_stWinScreen.OnRender(m_window);
+		break;
+	case GameState::LoseScreen:
+		m_stLoseScreen.OnRender(m_window);
+		break;
+	default:
+		break;
+	}
+}
 /// <summary>
 /// Switch for state classes, 2/3. Handles input per state.
 /// </summary>
@@ -548,7 +546,6 @@ void Game::processEventsStates(sf::Event t_event)
 		break;
 	}
 }
-
 /// <summary>
 /// Temporary handling of input to switch between states using F keys
 /// </summary>
@@ -597,30 +594,4 @@ void Game::processEventsTempKeys(sf::Event t_event)
 	}
 }
 
-void Game::updateCamera(sf::Vector2f t_playerPos)
-{
-	sf::Vector2f camCenter = t_playerPos;
-	sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
-	if (t_playerPos.x < float(SCREEN_WIDTH / 2))
-	{
-		camCenter.x = float(SCREEN_WIDTH) / 2.f;
-	}
-	else if (t_playerPos.x > currentRoomSize.x / 2.f)
-	{
-		camCenter.x = currentRoomSize.x / 2.f;
-	}
-	if (t_playerPos.y < float(SCREEN_HEIGHT / 2))
-	{
-		camCenter.y = float(SCREEN_HEIGHT) / 2.f;
-	}
-	else if (t_playerPos.y > currentRoomSize.y / 2.f)
-	{
-		camCenter.y = currentRoomSize.y / 2.f;
-	}
-
-	m_camera.setCenter(camCenter); // set view center
-	m_offset = camCenter - m_defaultCentre; // set offset for bullet
-	//std::cout << m_camera.getCenter().x << std::endl;
-	
-	m_window.setView(m_camera);
-}
+#endif
