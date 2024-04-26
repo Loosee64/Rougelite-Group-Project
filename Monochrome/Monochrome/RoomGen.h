@@ -26,11 +26,16 @@ public:
 	int getNumObj();
 	int getNumEnemy(int t_enemyType);
 	bool isEmpty();
-	void setDoorPositions(int t_doorPrime);
+	bool checkWide() { return isWide; }
+	bool checkTall() { return isTall; }
+	void setDoorTrue(int t_doorPrime);
 	int getDoorPositions();
+	void setConjoined(int t_sourceRoom);
+	int getSourceRoom();
 	// public member variables
 
 private:
+	
 	//private member functions
 	void setupTextures();
 	void setRoomTexture();
@@ -45,16 +50,20 @@ private:
 	sf::Vector2i roomSize = { SCREEN_WIDTH, SCREEN_HEIGHT };
 	sf::FloatRect roomObjects[5];
 	bool doors[8] = {false, false, false, false, false, false, false, false}; // true if door
+	bool isWide = false;
+	bool isTall = false;
 	int doorsPrimeExpression = 1;
 	int numDoors = 4;
 	int numObjects = 0;
 	bool roomCleared = false;
-	RoomType roomType;
+	RoomType roomType = RoomType::Null;
 
 	int numBlinker = 0;
 	int numCrawler = 0;
 	int numEyeris = 0;
 	bool bossFight = false;
+
+	int sourceRoom = -1;
 };
 
 #endif

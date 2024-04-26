@@ -131,7 +131,6 @@ void render()
 		game.getGameWindow().draw(fade);
 		return;
 	}
-	game.getGameWindow().clear();
 	if (currentState == GameState::SplashScreen) {
 		rectShapeBG.setTexture(&texSplashScreen);
 	}

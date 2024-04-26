@@ -40,6 +40,7 @@ public:
 	void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
 	void render();
+	
 
 	void setupGame(sf::RectangleShape t_loading);
 	
@@ -71,17 +72,20 @@ private:
 	// void move(); // RoB: Do we need to get rid of this now we have moveRoom? CP: No. This was removed, probably added back in a merge by mistake.
 	// void processEventsStates(sf::Event t_event);
 
+	void renderDoors();
 	void updateCamera(sf::Vector2f t_playerPos);
 	void moveRoom();
+	void moveDoors();
 	void checkCollisions();
 	void playerMovement();
-	void renderWalls();
+	// void renderWalls();
 	sf::Vector2f normaliseMove(sf::Vector2f t_vector, float t_speed);
 	bool borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
 	bool checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
 	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min, float t_max);
 
 	sf::Sprite m_doors[8];
+	sf::Texture m_doorsTexture;
 	sf::Font m_ArialBlackfont;	// font used by message
 	sf::Text m_welcomeMessage;	// text used for message on screen
 	sf::Texture m_logoTexture;	// texture used for sfml logo

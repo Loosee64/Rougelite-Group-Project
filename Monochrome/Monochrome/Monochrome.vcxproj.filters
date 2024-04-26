@@ -123,9 +123,6 @@
     <Image Include="ASSETS\IMAGES\Giant.png">
       <Filter>Resource Files\IMAGES</Filter>
     </Image>
-    <Image Include="ASSETS\IMAGES\rooms\closed wall.png">
-      <Filter>Resource Files\ROOMS</Filter>
-    </Image>
     <Image Include="ASSETS\IMAGES\rooms\dark_room.png">
       <Filter>Resource Files\ROOMS</Filter>
     </Image>
@@ -148,6 +145,9 @@
       <Filter>Resource Files\ROOMS</Filter>
     </Image>
     <Image Include="ASSETS\IMAGES\rooms\long_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\closed_wall.png">
       <Filter>Resource Files\ROOMS</Filter>
     </Image>
   </ItemGroup>

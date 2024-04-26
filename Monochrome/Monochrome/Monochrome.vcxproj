@@ -51,7 +51,7 @@
     <Image Include="ASSETS\IMAGES\Eye1.png" />
     <Image Include="ASSETS\IMAGES\Giant.png" />
     <Image Include="ASSETS\IMAGES\rooms\boss_room.png" />
-    <Image Include="ASSETS\IMAGES\rooms\closed wall.png" />
+    <Image Include="ASSETS\IMAGES\rooms\closed_wall.png" />
     <Image Include="ASSETS\IMAGES\rooms\dark_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\detective_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\item_room.png" />

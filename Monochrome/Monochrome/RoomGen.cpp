@@ -24,8 +24,7 @@ void RoomGen::setupRoom()
 /// <param name="t_empty"> true if room can be empty, false other</param>
 void RoomGen::generateNew(bool t_empty)
 {
-    roomSize = {SCREEN_WIDTH, SCREEN_HEIGHT};
-    roomType = RoomType::Null;
+    deleteRoom();
     int num = rand() % 2;
     if (t_empty && num == 2) return; // 1/3 chance of being empty 
 
@@ -58,6 +57,8 @@ void RoomGen::generateNew(bool t_empty)
         case 0: // 3/52 ~6%
             roomType = RoomType::Enemy; // challenge room, extra enemies
             roomSize *= 2; // big room
+            isWide = true;
+            isTall = true;
             break;
         case 1: // 3/52 ~6%
             roomType = RoomType::Safe; // heal room, no enemies
@@ -67,6 +68,7 @@ void RoomGen::generateNew(bool t_empty)
         case 3:
             roomType = RoomType::Long; // hallway, standard room but double length
             roomSize.x *= 2; // long room
+            isWide = true;
             break;
         }
         break;
@@ -84,21 +86,22 @@ void RoomGen::generateNew(bool t_empty)
 /// <param name="t_required"> a room that needs to spawn (eg detective room, second hallway room) </param>
 void RoomGen::generateNew(RoomType t_type) {
     // reset room variables
-    numBlinker = 0;
-    numCrawler = 0;
-    numEyeris = 0;
-    bossFight = false;
-    roomCleared = false;
+    deleteRoom();
 
     roomType = t_type;
     if (roomType == RoomType::Long) { 
         roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT }; 
+        isWide = true;
     }
     else if (roomType == RoomType::Boss) {
         roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT };
+        isWide = true;
+        isTall = true;
         bossFight = true;
     }
     else if (roomType == RoomType::Enemy) {
+        isWide = true;
+        isTall = true;
         roomSize = { SCREEN_HEIGHT * 2, SCREEN_HEIGHT };
     }
     randomiseEnemies();
@@ -107,6 +110,14 @@ void RoomGen::generateNew(RoomType t_type) {
 
 void RoomGen::deleteRoom()
 {
+    roomSize = {SCREEN_WIDTH, SCREEN_HEIGHT};
+    numBlinker = 0;
+    numCrawler = 0;
+    numEyeris = 0;
+    isWide = false;
+    isTall = false;
+    bossFight = false;
+    roomCleared = false;
     roomType = RoomType::Null;
 }
 
@@ -180,7 +191,7 @@ bool RoomGen::isEmpty()
     return false;
 }
 
-void RoomGen::setDoorPositions(int doorIndex)
+void RoomGen::setDoorTrue(int doorIndex)
 {
     doors[doorIndex] = true;
     if (doorIndex == 0) {
@@ -217,6 +228,26 @@ void RoomGen::setDoorPositions(int doorIndex)
 int RoomGen::getDoorPositions()
 {
     return doorsPrimeExpression;
+}
+
+/// <summary>
+/// set this room to be attached to another room
+/// </summary>
+/// <param name="t_sourceRoom">top-leftmost room segment</param>
+void RoomGen::setConjoined(int t_sourceRoom)
+{
+    deleteRoom();
+    sourceRoom = t_sourceRoom;
+}
+
+/// <summary>
+/// if room is attached to another room, returns index of that room
+/// <para>-1. the room is not conjoined</para>
+/// </summary>
+/// <returns> indexed position of top-leftmost room segment </returns>
+int RoomGen::getSourceRoom()
+{
+    return sourceRoom;
 }
 
 void RoomGen::setupTextures()

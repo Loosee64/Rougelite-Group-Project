@@ -71,13 +71,37 @@ void Game::processEvents()
 
 void Game::setupDoors()
 {
+	m_doorsTexture.loadFromFile("ASSETS\\IMAGES\\rooms\\closed_wall.png");
 
+	for (int i = 0; i < 8; i++) {
+		m_doors[i].setTexture(m_doorsTexture);
+		m_doors[i].setScale(2.f, 2.f);
+	}
+	m_doors[2].setRotation(180.f);
+	m_doors[3].setRotation(180.f);
+	m_doors[4].setRotation(270.f);
+	m_doors[5].setRotation(270.f);
+	m_doors[6].setRotation(90.f);
+	m_doors[7].setRotation(90.f);
+	
+	sf::Vector2f doorBounds = {m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width};
+	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT + doorBounds.y };
+	firstDoorPos /= 2.f;
+	m_doors[0].setPosition(firstDoorPos.x, 0.f);
+	m_doors[1].setPosition(firstDoorPos.x + SCREEN_WIDTH, 0.f);
+	m_doors[2].setOrigin(0.f, m_doors[2].getLocalBounds().width);
+	m_doors[3].setOrigin(0.f, m_doors[3].getLocalBounds().width);
+	m_doors[4].setPosition(0.f, firstDoorPos.y);
+	m_doors[5].setPosition(0.f, firstDoorPos.y + SCREEN_HEIGHT);
+	m_doors[6].setOrigin(m_doors[6].getLocalBounds().width, 0.f);
+	m_doors[7].setOrigin(m_doors[7].getLocalBounds().width, 0.f);
+	moveDoors();
 }
 
-void Game::renderWalls()
-{
-
-}
+//void Game::renderWalls()
+//{
+//
+//}
 
 /// <summary>
 /// deal with key presses from the user
@@ -137,11 +161,12 @@ void Game::update(sf::Time t_deltaTime)
 void Game::render()
 {
 	m_window.clear(sf::Color::White);
-	renderWalls();
+	// renderWalls();
 	//m_window.draw(m_welcomeMessage);
 	//m_window.draw(m_logoSprite);
 	// m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
 	m_window.draw(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSprite());
+	renderDoors();
 	updateCamera(detective.getPosition());
 	m_window.draw(bullet.getBoom());
 	// m_window.draw(upStation.getBody());
@@ -149,10 +174,6 @@ void Game::render()
 	m_window.draw(bullet.getSprite());
 	m_window.draw(blinker.getBody());
 	m_window.draw(bullet.getFlames());
-	m_window.draw(m_doors[0]);
-	m_window.draw(m_doors[1]);
-	m_window.draw(m_doors[2]);
-	m_window.draw(m_doors[3]);
 }
 
 void Game::setupGame(sf::RectangleShape t_loading)
@@ -216,16 +237,16 @@ void Game::setupSprite()
 	m_logoSprite.setTexture(m_logoTexture);
 	m_logoSprite.setPosition(300.0f, 180.0f);
 
-	sf::Texture nullTexture;
-	for (int i = 0; i < 6; i++) {
-		m_doors[i].setTexture(nullTexture);
-		m_doors[i].setTextureRect(sf::IntRect(0, 0, 32, 32));
-		m_doors[i].setOrigin(16.f, 16.f);
-	}
-	m_doors[0].setPosition(SCREEN_WIDTH / 2.f, 20.f);
-	m_doors[1].setPosition(SCREEN_WIDTH / 2.f, SCREEN_HEIGHT - 20.f);
-	m_doors[2].setPosition(20.f, SCREEN_HEIGHT / 2.f);
-	m_doors[3].setPosition(SCREEN_WIDTH - 20.f, SCREEN_HEIGHT / 2.f);
+	//sf::Texture nullTexture;
+	//for (int i = 0; i < 6; i++) {
+	//	m_doors[i].setTexture(nullTexture);
+	//	m_doors[i].setTextureRect(sf::IntRect(0, 0, 32, 32));
+	//	m_doors[i].setOrigin(16.f, 16.f);
+	//}
+	//m_doors[0].setPosition(SCREEN_WIDTH / 2.f, 20.f);
+	//m_doors[1].setPosition(SCREEN_WIDTH / 2.f, SCREEN_HEIGHT - 20.f);
+	//m_doors[2].setPosition(20.f, SCREEN_HEIGHT / 2.f);
+	//m_doors[3].setPosition(SCREEN_WIDTH - 20.f, SCREEN_HEIGHT / 2.f);
 }
 
 /// <summary>
@@ -233,14 +254,123 @@ void Game::setupSprite()
 /// </summary>
 void Game::setupRoomArray()
 {
-	roomPos = { 5, 3 }; // initialise room position
-	m_roomsArray[roomPos.y * MAX_COL + roomPos.x].generateNew(false); // overwrite room with non-empty room
+	int roomY = rand() % (MAX_ROW - 2) + 1;
+	int roomX = rand() % (MAX_COL - 2) + 1;
+	int roomIndex = roomY * MAX_COL + roomX; // randomly place the detective starting room
 	for (int i = 0; i < MAX_ROW * MAX_COL; i++) {
 		m_roomsArray[i].setupRoom();
 		// check if room is empty (placeholder for minimap)
 		//if (m_roomsArray[i].getRoom() != RoomType::Null) {
 		//	std::cout << " (" << std::to_string(i % MAX_COL) << ", " << std::to_string(i / MAX_COL) << ")"; // display vector position of empty room
 		//}
+		if (abs(i - roomIndex) == 1 || abs(i - roomIndex) == MAX_COL) {
+			m_roomsArray[i].generateNew(false);
+		}
+		if (i % MAX_COL != 0) {
+			if (m_roomsArray[i - 1].checkWide()) {
+				m_roomsArray[i].setConjoined(i - 1);
+				continue;
+			}
+		}
+		if (i / MAX_COL != 0) {
+			if (m_roomsArray[i - MAX_COL].checkTall()) {
+				m_roomsArray[i].setConjoined(i - MAX_COL);
+				continue;
+			}
+		}
+		if (i % MAX_COL != 0 && i / MAX_COL != 0) {
+			if (m_roomsArray[i - MAX_COL - 1].checkWide() && m_roomsArray[i - MAX_COL - 1].checkTall()) {
+				continue;
+			}
+		}
+		if ((m_roomsArray[i].checkWide() && i + 1 == roomIndex) || 
+			(m_roomsArray[i].checkTall() && (i + MAX_COL == roomIndex || i + MAX_COL + 1 == roomIndex))) {
+			m_roomsArray[i].generateNew(RoomType::Hall);
+		}
+	}
+	m_roomsArray[roomIndex].generateNew(RoomType::Detective); // overwrite room with detective room
+	roomPos = { roomIndex % MAX_COL, roomIndex / MAX_COL };
+
+	bool top = false, bottom = false, left = false, right = false; // true if room is against respective wall
+	for (int i = 0; i < MAX_ROW * MAX_COL; i++) {
+		if (m_roomsArray[i].isEmpty()) {
+			continue;
+		}
+		top = false;
+		bottom = false;
+		left = false;
+		right = false;
+		if (i / MAX_COL == 0) top = true;
+		if (i / MAX_COL == MAX_ROW - 1) bottom = true;
+		if (i % MAX_COL == 0) left = true;
+		if (i % MAX_COL == MAX_COL - 1) right = true;
+
+
+		if (m_roomsArray[i].checkWide()) {
+			if (i / MAX_COL == MAX_ROW - 2) bottom = true;
+			if (!top) {
+				if (!m_roomsArray[i - MAX_COL].isEmpty()) {
+					m_roomsArray[i].setDoorTrue(0);
+				}
+				if (!m_roomsArray[i - MAX_COL + 1].isEmpty()) {
+					m_roomsArray[i].setDoorTrue(1);
+				}
+			}
+			if (!bottom) {
+				if (!m_roomsArray[i + MAX_COL].isEmpty()) {
+					m_roomsArray[i].setDoorTrue(2);
+				}
+				if (!m_roomsArray[i + MAX_COL + 1].isEmpty()) {
+					m_roomsArray[i].setDoorTrue(3);
+				}
+			}
+		}
+		else {
+			if (!top) {
+				if (!m_roomsArray[i - MAX_COL].isEmpty()) {
+					m_roomsArray[i].setDoorTrue(0);
+				}
+			}
+			if (!bottom) {
+				if (!m_roomsArray[i + MAX_COL].isEmpty()) {
+					m_roomsArray[i].setDoorTrue(2);
+				}
+			}
+			if (m_roomsArray[i].checkTall()) {
+				if (i % MAX_COL == MAX_COL - 2) right = true;
+				if (!left) {
+					if (!m_roomsArray[i - 1].isEmpty()) {
+						m_roomsArray[i].setDoorTrue(4);
+					}
+					if (!m_roomsArray[i + MAX_COL - 1].isEmpty()) {
+						m_roomsArray[i].setDoorTrue(5);
+					}
+				}
+				if (!right) {
+					if (!m_roomsArray[i + 2].isEmpty()) {
+						m_roomsArray[i].setDoorTrue(6);
+					}
+					if (!m_roomsArray[i + MAX_COL + 2].isEmpty()) {
+						m_roomsArray[i].setDoorTrue(7);
+					}
+				}
+			}
+			else {
+				if (!left) {
+					if (!m_roomsArray[i - 1].isEmpty()) {
+						m_roomsArray[i].setDoorTrue(4);
+					}
+				}
+				if (!right) {
+					if (!m_roomsArray[i + 1].isEmpty()) {
+						m_roomsArray[i].setDoorTrue(6);
+					}
+				}
+			}
+		}
+		if (m_roomsArray[i].getDoorPositions() == 1) {
+			m_roomsArray[i].deleteRoom();
+		}
 	}
 }
 
@@ -250,7 +380,7 @@ void Game::setupRoomArray()
 void Game::moveRoom()
 {
 	canMoveRoom--; // decrement each frame
-	bool roomEmpty = false; // true if 
+	bool roomEmpty = false; // true if room player is attempting to move to isn't empty
 	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
 
 	if (m_doors[0].getGlobalBounds().intersects(detective.getHitBox())) {
@@ -258,19 +388,19 @@ void Game::moveRoom()
 			attemptRoom.y--; // room above current
 		}
 	}
-	else if (m_doors[1].getGlobalBounds().intersects(detective.getHitBox())) {
+	else if (m_doors[3].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.y < MAX_ROW - 1) {
 			attemptRoom.y++; // room below current
 		}
 	}
-	else if (m_doors[3].getGlobalBounds().intersects(detective.getHitBox())) {
-		if (roomPos.x < MAX_COL - 1) {
-			attemptRoom.x++; // room to right of current
-		}
-	}
-	else if (m_doors[2].getGlobalBounds().intersects(detective.getHitBox())) {
+	else if (m_doors[5].getGlobalBounds().intersects(detective.getHitBox())) {
 		if (roomPos.x > 0) {
 			attemptRoom.x--; // room to left of current
+		}
+	}
+	else if (m_doors[7].getGlobalBounds().intersects(detective.getHitBox())) {
+		if (roomPos.x < MAX_COL - 1) {
+			attemptRoom.x++; // room to right of current
 		}
 	}
 	roomEmpty = m_roomsArray[attemptRoom.y * MAX_COL + attemptRoom.x].getRoom() == RoomType::Null; // check if room isn't empty
@@ -291,6 +421,19 @@ void Game::moveRoom()
 	//{
 	//	upStation.despawn();
 	//}
+}
+
+void Game::moveDoors()
+{
+	const sf::Vector2f curRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
+	const sf::Vector2f doorBounds = { m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width };
+	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT + doorBounds.y };
+	firstDoorPos /= 2.f;
+
+	m_doors[2].setPosition(firstDoorPos.x, curRoomSize.y);
+	m_doors[3].setPosition(firstDoorPos.x + SCREEN_WIDTH, curRoomSize.y);
+	m_doors[6].setPosition(curRoomSize.x, firstDoorPos.y);
+	m_doors[7].setPosition(curRoomSize.x, firstDoorPos.y + SCREEN_HEIGHT);
 }
 
 void Game::checkCollisions()
@@ -501,6 +644,19 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min,
 	{
 		return 1;
 	}
+}
+
+void Game::renderDoors()
+{
+	const int doorPlace = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getDoorPositions();
+	if (doorPlace % 2 != 0) { m_window.draw(m_doors[0]); }
+	if (doorPlace % 3 != 0) { m_window.draw(m_doors[1]); }
+	if (doorPlace % 5 != 0) { m_window.draw(m_doors[2]); }
+	if (doorPlace % 7 != 0) { m_window.draw(m_doors[3]); }
+	if (doorPlace % 11 != 0) { m_window.draw(m_doors[4]); }
+	if (doorPlace % 13 != 0) { m_window.draw(m_doors[5]); }
+	if (doorPlace % 17 != 0) { m_window.draw(m_doors[6]); }
+	if (doorPlace % 19 != 0) { m_window.draw(m_doors[7]); }
 }
 
 void Game::updateCamera(sf::Vector2f t_playerPos)
