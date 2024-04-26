@@ -34,7 +34,7 @@ public:
 	void setupSprite();
 //	void spriteDirection(Direction t_direction);
 	sf::Vector2f move(Direction t_direction);
-	void normaliseMove(sf::Vector2f t_move);
+	void moveBy(sf::Vector2f t_move);
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
 	void setPosition(sf::Vector2f t_newPos) { m_location = t_newPos; }
@@ -42,10 +42,14 @@ public:
 	bool checkAlive();
 	void reset();
 	void setAlive();
+
 	void regenHealth();
+	void playerHealth();
+
 	void shootingDamage(Weapon t_weapon);
 	int getHealth();
 	sf::FloatRect getHitBox();
 	void upgradeHealth();
+	void setPlayerHealth(int valueAddedToHealth);
 	void death();
 };

@@ -438,8 +438,18 @@ void Game::playerMovement()
 	{
 		moveAmount += detective.move(Direction::East);
 	}
-	detective.normaliseMove(moveAmount);
+	moveAmount = normaliseMove(moveAmount);
+	detective.moveBy(moveAmount);
+
 	borderCheck();
+}
+
+sf::Vector2f Game::normaliseMove(sf::Vector2f t_vector)
+{
+	float normalise = 0.f;
+	normalise = abs(sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y)));
+	t_vector = t_vector / normalise;
+	return t_vector;
 }
 
 void Game::borderCheck()

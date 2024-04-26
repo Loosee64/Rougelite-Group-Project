@@ -89,6 +89,7 @@ private:
 	void moveRoom();
 	void checkCollisions();
 	void playerMovement();
+	sf::Vector2f normaliseMove(sf::Vector2f t_vector);
 	void borderCheck();
 	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max);
 

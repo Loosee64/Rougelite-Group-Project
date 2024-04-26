@@ -24,16 +24,12 @@ Player::Player()
 /// </summary>
 void Player::update()
 {
-	
-
-
 	if (m_frames >= 180 && health < 6 && health > 0)
 	{
 		m_frames = 0;
 		regenHealth();
 		
 	}
-	m_frames++;
 	//std::cout << health << "\n";
 }
 
@@ -137,6 +133,23 @@ void Player::regenHealth()
 }
 
 /// <summary>
+/// Alerts (via cout) if player dead, otherwise increases current health on 180 frame loop
+/// </summary>
+void Player::playerHealth()
+{
+	if (!m_alive)
+	{
+		std::cout << "dead";
+	}
+	if (m_frames >= 180 && health < 6 && health > 0)
+	{
+		m_frames = 0;
+		regenHealth();
+	}
+	m_frames++;
+}
+
+/// <summary>
 /// Damages the Player when they fire
 /// </summary>
 /// <param name="t_weapon"></param>
@@ -182,6 +195,25 @@ void Player::upgradeHealth()
 	}
 }
 
+void Player::setPlayerHealth(int valueAddedToHealth)
+{
+	health += valueAddedToHealth;
+	if (health > max_health)
+	{
+		health = max_health;
+	}
+	if (health < 0)
+	{
+		health = 0;
+	}
+}
+
+void Player::death()
+{
+	m_sprite.setColor(sf::Color::Red);
+	m_sprite.rotate(90.f);
+}
+
 /// <summary>
 /// Moves the Player
 /// </summary>
@@ -211,17 +243,15 @@ sf::Vector2f Player::move(Direction t_direction)
 	//spriteDirection(t_direction);
 }
 
-void Player::normaliseMove(sf::Vector2f t_move)
+void Player::moveBy(sf::Vector2f t_move)
 {
-	float normalise = 0.f;
-	if (t_move == sf::Vector2f{ 0.f, 0.f })
+	if (t_move == sf::Vector2f{0.f, 0.f})
 	{
 		m_frames++;
 	}
 	else
 	{
-		normalise = float(speed) / sqrtf((t_move.x * t_move.x) + (t_move.y * t_move.y));
-		t_move = normalise * t_move;
+		t_move = t_move * (float)speed;
 		m_location += t_move;
 		m_sprite.setPosition(m_location);
 	}
@@ -235,10 +265,4 @@ void Player::normaliseMove(sf::Vector2f t_move)
 sf::Sprite Player::getSprite()
 {
 	return m_sprite;
-}
-
-void Player::death()
-{
-	m_sprite.setColor(sf::Color::Red);
-	m_sprite.rotate(90.f);
 }

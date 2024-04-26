@@ -1,0 +1,13 @@
+> Passing by refs (RoB)
+--player health	
+Added setPlayerHealth() in Player.h public
+
+--death player + enemy
+Copied Enemy death code to Player.cpp
+
+--regen counter
+If statements taken from body of Player and moved to public function Player::playerHealth()
+
+--weapon
+--weapon level
+--rest sorted out on Saturday
