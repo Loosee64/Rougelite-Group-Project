@@ -321,10 +321,10 @@ void Game::playerMovement()
 sf::Vector2f Game::normaliseMove(sf::Vector2f t_vector)
 {
 	float normalise = 0.f;
-	if (t_vector != sf::Vector2f {0.f, 0.f}) {
-		normalise = 1.f / sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y));
+	normalise = 1.f / sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y));
+	if (normalise < 1.f) {
+		t_vector = t_vector * normalise;
 	}
-	t_vector = t_vector * normalise;
 	return t_vector;
 }
 
