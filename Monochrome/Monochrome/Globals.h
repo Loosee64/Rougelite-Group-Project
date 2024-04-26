@@ -15,6 +15,18 @@ enum class Direction
 	West,
 };
 
+enum class RoomType {
+	Null,
+	Detective,
+	Boss,
+	Item,
+	Safe,
+	Hall,
+	Long,
+	Enemy,
+	Upgrade,
+};
+
 const int unsigned SCREEN_WIDTH = 768; // 800; <- old settings (RoB)
 const int unsigned SCREEN_HEIGHT = 576; // 600; <- old settings (RoB)
 

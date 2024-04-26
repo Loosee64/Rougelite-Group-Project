@@ -24,14 +24,8 @@
     <Filter Include="Header Files\Enemy Header Files">
       <UniqueIdentifier>{515e7c0c-24c0-4e25-94ea-44f087829a1b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\Game State Header Files">
-      <UniqueIdentifier>{57a9bdf0-2f4a-44ff-8b86-51c351dc6fa8}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\Enemy Files">
       <UniqueIdentifier>{b8d33ffd-461a-4642-90c5-68b849698dcc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Game State Files">
-      <UniqueIdentifier>{d13a09b0-2cbd-4ff0-8610-b24047698f82}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Player and Weapons Files">
       <UniqueIdentifier>{1af1578b-9474-4e67-b745-368769a5a313}</UniqueIdentifier>
@@ -62,43 +56,10 @@
     <ClCompile Include="Giant.cpp">
       <Filter>Source Files\Enemy Files</Filter>
     </ClCompile>
-    <ClCompile Include="StGameplay.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StGameplayPause.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StInvMap.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StInvMedals.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StInvWeapons.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StLoseScreen.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StMainMenu.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StMedalDisplay.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StSplashScreen.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StWinScreen.cpp">
-      <Filter>Source Files\Game State Files</Filter>
-    </ClCompile>
     <ClCompile Include="Bullet.cpp">
       <Filter>Source Files\Player and Weapons Files</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
-      <Filter>Source Files\Player and Weapons Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeStation.cpp">
       <Filter>Source Files\Player and Weapons Files</Filter>
     </ClCompile>
     <ClCompile Include="RoomGen.cpp">
@@ -127,43 +88,10 @@
     <ClInclude Include="Giant.h">
       <Filter>Header Files\Enemy Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StGameplay.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StGameplayPause.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StInvMap.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StInvMedals.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StInvWeapons.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StLoseScreen.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StMainMenu.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StMedalDisplay.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StSplashScreen.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StWinScreen.h">
-      <Filter>Header Files\Game State Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Bullet.h">
       <Filter>Header Files\Player and Weapons Headers</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
-      <Filter>Header Files\Player and Weapons Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="UpgradeStation.h">
       <Filter>Header Files\Player and Weapons Headers</Filter>
     </ClInclude>
     <ClInclude Include="RoomGen.h">
@@ -214,6 +142,12 @@
       <Filter>Resource Files\ROOMS</Filter>
     </Image>
     <Image Include="ASSETS\IMAGES\rooms\upgrade_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\boss_room.png">
+      <Filter>Resource Files\ROOMS</Filter>
+    </Image>
+    <Image Include="ASSETS\IMAGES\rooms\long_room.png">
       <Filter>Resource Files\ROOMS</Filter>
     </Image>
   </ItemGroup>

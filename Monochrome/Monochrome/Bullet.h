@@ -35,6 +35,7 @@ class Bullet
 	float lerpy2; //Lerp to move flame following bullet in Pipe2 mode in curved direction
 
 	bool m_revolver2Bump{ true };//bool for if the revolver2 has bumped through an enemy yet
+	bool m_booming{ false }; //bool for if the weapon has a boom and has been fired
 	bool m_active{ false }; //bool for if the bullet has been fired
 
 	Weapon currentWeapon = weapons[0];  //Current weapon equiped
@@ -45,7 +46,7 @@ public:
 	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset);
 	void setupSprite();
 	sf::CircleShape getSprite() { return m_sprite; }
-	sf::CircleShape getBoom() { return m_boom; }
+	sf::CircleShape getBoom() { if (m_booming) return m_boom; else return sf::CircleShape(0, 0U); }
 	sf::CircleShape getFlames() { return m_flames; }
 	sf::FloatRect getHitBox() { return m_sprite.getGlobalBounds(); }
 	sf::FloatRect getBoomBox() { return m_boom.getGlobalBounds(); }
@@ -63,5 +64,6 @@ public:
 	void setInactive() { m_active = false; }
 	void setWeaponsArray(int t_cell);
 	void setBoom(sf::CircleShape& t_body);
+	void renderBoom(bool t_render = true);
 };
 

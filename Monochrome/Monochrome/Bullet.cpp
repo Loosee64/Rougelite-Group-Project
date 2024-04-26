@@ -8,7 +8,7 @@
 
 Bullet::Bullet()
 {
-	m_location = sf::Vector2f(200, 300); // sf::Vector2f{10000, 10000 };
+	// m_location = sf::Vector2f(200, 300); // sf::Vector2f{10000, 10000 };
 	setupSprite();
 }
 
@@ -115,7 +115,6 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 			lerpy = 0;
 			lerpy2 = 0;
 		}
-
 		m_active = true;
 	}
 	
@@ -195,6 +194,7 @@ void Bullet::boundaryCheck()
 /// </summary>
 void Bullet::reset()
 {
+	m_booming = false;
 	m_active = false;
 	m_sprite.setPosition(10000, 10000); // (10000, 10000);
 	m_flames.setPosition(10000, 10000);
@@ -282,8 +282,14 @@ void Bullet::setBoom(sf::CircleShape &t_body)
 	m_boom = t_body;
 }
 
-
-
+void Bullet::renderBoom(bool t_render)
+{
+	if (currentWeapon == Weapon::Shotgun2) {
+		m_booming = t_render;
+		return;
+	}
+	m_booming = false;
+}
 
 
 

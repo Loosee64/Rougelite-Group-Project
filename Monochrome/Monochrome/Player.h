@@ -37,6 +37,7 @@ public:
 	void moveBy(sf::Vector2f t_move);
 	sf::Sprite getSprite();
 	sf::Vector2f getPosition();
+	int getSpeed() { return speed; }
 	void setPosition(sf::Vector2f t_newPos) { m_location = t_newPos; }
 	void damage();
 	bool checkAlive();

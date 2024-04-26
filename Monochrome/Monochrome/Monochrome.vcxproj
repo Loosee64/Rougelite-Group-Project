@@ -29,7 +29,6 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="RoomGen.cpp" />
-    <ClCompile Include="UpgradeStation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Blinker.h" />
@@ -43,7 +42,6 @@
     <ClInclude Include="RoomGen.h" />
     <ClInclude Include="Globals.h" />
     <ClInclude Include="StateGlobals.h" />
-    <ClInclude Include="UpgradeStation.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ASSETS\IMAGES\Blinker.png" />
@@ -52,11 +50,13 @@
     <Image Include="ASSETS\IMAGES\Eye.png" />
     <Image Include="ASSETS\IMAGES\Eye1.png" />
     <Image Include="ASSETS\IMAGES\Giant.png" />
+    <Image Include="ASSETS\IMAGES\rooms\boss_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\closed wall.png" />
     <Image Include="ASSETS\IMAGES\rooms\dark_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\detective_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\item_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\light_room.png" />
+    <Image Include="ASSETS\IMAGES\rooms\long_room.png" />
     <Image Include="ASSETS\IMAGES\rooms\rooms.png" />
     <Image Include="ASSETS\IMAGES\rooms\upgrade_room.png" />
     <Image Include="ASSETS\IMAGES\SFML-LOGO.png">

@@ -23,13 +23,14 @@ Game::Game() :
 	m_window{ sf::VideoMode{ SCREEN_WIDTH, SCREEN_HEIGHT, 32U }, "SFML Game" },
 	m_exitGame{false} //when true game will exit
 {
-	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
-	m_defaultCentre = m_window.getView().getCenter();
+	//m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	//m_defaultCentre = m_window.getView().getCenter();
 
-	setupFontAndText(); // load font 
-	setupSprite(); // load texture
-	setupRoomArray();
-
+	//setupFontAndText(); // load font 
+	//setupSprite(); // load texture
+	//setupRoomArray();
+	//loading = false;
+	
 	// setGameState(GameState::SplashScreen);
 }
 
@@ -66,6 +67,16 @@ void Game::processEvents()
 			// processEventsStates(newEvent);
 		}
 	}
+}
+
+void Game::setupDoors()
+{
+
+}
+
+void Game::renderWalls()
+{
+
 }
 
 /// <summary>
@@ -125,10 +136,12 @@ void Game::update(sf::Time t_deltaTime)
 /// </summary>
 void Game::render()
 {
-	//m_window.clear(sf::Color::White);
+	m_window.clear(sf::Color::White);
+	renderWalls();
 	//m_window.draw(m_welcomeMessage);
 	//m_window.draw(m_logoSprite);
-	m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	// m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
+	m_window.draw(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSprite());
 	updateCamera(detective.getPosition());
 	m_window.draw(bullet.getBoom());
 	// m_window.draw(upStation.getBody());
@@ -140,6 +153,24 @@ void Game::render()
 	m_window.draw(m_doors[1]);
 	m_window.draw(m_doors[2]);
 	m_window.draw(m_doors[3]);
+}
+
+void Game::setupGame(sf::RectangleShape t_loading)
+{
+	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	m_defaultCentre = m_window.getView().getCenter();
+
+	m_window.draw(t_loading);
+	m_window.display();
+	setupFontAndText(); // load font 
+	setupSprite(); // load texture
+	setupRoomArray();
+	setupDoors();
+}
+
+sf::RenderWindow& Game::getGameWindow()
+{
+	return m_window;
 }
 
 
@@ -186,7 +217,7 @@ void Game::setupSprite()
 	m_logoSprite.setPosition(300.0f, 180.0f);
 
 	sf::Texture nullTexture;
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 6; i++) {
 		m_doors[i].setTexture(nullTexture);
 		m_doors[i].setTextureRect(sf::IntRect(0, 0, 32, 32));
 		m_doors[i].setOrigin(16.f, 16.f);
@@ -205,10 +236,11 @@ void Game::setupRoomArray()
 	roomPos = { 5, 3 }; // initialise room position
 	m_roomsArray[roomPos.y * MAX_COL + roomPos.x].generateNew(false); // overwrite room with non-empty room
 	for (int i = 0; i < MAX_ROW * MAX_COL; i++) {
+		m_roomsArray[i].setupRoom();
 		// check if room is empty (placeholder for minimap)
-		if (m_roomsArray[i].getRoom() != sf::Color::Black) {
-			std::cout << " (" << std::to_string(i % MAX_COL) << ", " << std::to_string(i / MAX_COL) << ")"; // display vector position of empty room
-		}
+		//if (m_roomsArray[i].getRoom() != RoomType::Null) {
+		//	std::cout << " (" << std::to_string(i % MAX_COL) << ", " << std::to_string(i / MAX_COL) << ")"; // display vector position of empty room
+		//}
 	}
 }
 
@@ -241,7 +273,7 @@ void Game::moveRoom()
 			attemptRoom.x--; // room to left of current
 		}
 	}
-	roomEmpty = m_roomsArray[attemptRoom.y * MAX_COL + attemptRoom.x].getRoom() == sf::Color::Black; // check if room isn't empty
+	roomEmpty = m_roomsArray[attemptRoom.y * MAX_COL + attemptRoom.x].getRoom() == RoomType::Null; // check if room isn't empty
 	// check if player can move into the room
 	if (canMoveRoom <= 0 && !roomEmpty) {
 		roomPos = attemptRoom; // set vector position to desired position
@@ -270,6 +302,7 @@ void Game::checkCollisions()
 		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
 		{
 			bullet.setInactive();
+			bullet.renderBoom(true);
 		}
 		std::cout << "Blinker hit\n";
 		if (bullet.getWeapon() == Weapon::Shotgun2)
@@ -319,48 +352,131 @@ void Game::playerMovement()
 	{
 		moveAmount += detective.move(Direction::East);
 	}
-	moveAmount = normaliseMove(moveAmount);
-	sf::Vector2f desiredPos = (moveAmount + detective.getPosition());
-	sf::Vector2f playerSize = { detective.getHitBox().width / 2.f, detective.getHitBox().height / 2.f };
-	moveAmount = borderCheck(desiredPos, playerSize) - detective.getPosition();
+	moveAmount = normaliseMove(moveAmount, float(detective.getSpeed()));
+	const sf::Vector2f desiredPos(moveAmount + detective.getPosition());
+	const sf::Vector2f playerSize = { detective.getHitBox().width / 2.f, detective.getHitBox().height / 2.f };
+	if (!borderCheck(sf::Vector2f{ desiredPos.x, detective.getPosition().y }, playerSize)) {
+		moveAmount.x = 0.f;
+	}
+	if (!borderCheck(sf::Vector2f{detective.getPosition().x, desiredPos.y}, playerSize)) {
+		moveAmount.y = 0.f;
+	}
 	detective.moveBy(moveAmount);
 }
 
-sf::Vector2f Game::normaliseMove(sf::Vector2f t_vector)
+sf::Vector2f Game::normaliseMove(sf::Vector2f t_vector, float t_speed)
 {
 	float normalise = 0.f;
-	normalise = 1.f / sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y));
-	if (normalise < 1.f) {
+	normalise = t_speed / sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y));
+	if (normalise < t_speed) {
 		t_vector = t_vector * normalise;
 	}
 	return t_vector;
 }
 
-sf::Vector2f Game::borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
+bool Game::borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 {
-	if (t_pos.x > SCREEN_WIDTH - t_distFromO.x)
+	if (checkDoors(t_pos, t_distFromO)) { return true; }
+	const sf::Vector2f distFromEdge{ t_distFromO.x + float(WALL_BUFFER), t_distFromO.y + float(WALL_BUFFER)};
+	const sf::Vector2f roomEdge{ m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize() };
+
+	if (t_pos.x > roomEdge.x - distFromEdge.x)
 	{
-		t_pos.x = SCREEN_WIDTH - t_distFromO.x;
+		return false;
 	}
-	if (t_pos.x < t_distFromO.x)
+	if (t_pos.x <= distFromEdge.x)
 	{
-		t_pos.x = t_distFromO.x;
+		return false;
 	}
-	//if (location.y > SCREEN_HEIGHT - spriteBounds.height / 2.f)
-	//{
-	//	location.y = SCREEN_HEIGHT - spriteBounds.height / 2.f;
-	//}
-	//if (location.y < spriteBounds.height / 2.f)
-	//{
-	//	location.y = spriteBounds.height / 2.f;
-	//}
-	return t_pos;
+	if (t_pos.y > roomEdge.y - distFromEdge.y)
+	{
+		return false;
+	}
+	if (t_pos.y <= distFromEdge.y)
+	{
+		return false;
+	}
+	return true;
 }
 
-int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max)
+bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 {
-	int radius = t_body.getRadius();
-	t_body.setOrigin(radius / 2, radius / 2);
+	const int doorPos = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getDoorPositions();
+	sf::Vector2f corner;
+	sf::Vector2f corner2;
+	sf::FloatRect doorBounds;
+
+	// top > left
+	if (doorPos % 2 == 0)
+	{
+		corner = t_pos - t_distFromO;
+		corner = { corner.x + 2 * t_distFromO.x, corner.y };
+		doorBounds = m_doors[0].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// top > right
+	if (doorPos % 3 == 0)
+	{
+		corner = t_pos - t_distFromO;
+		corner = { corner.x + 2 * t_distFromO.x, corner.y };
+		doorBounds = m_doors[1].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// bottom > left
+	if (doorPos % 5 == 0)
+	{
+		corner = t_pos + t_distFromO;
+		corner = { corner.x - 2 * t_distFromO.x, corner.y };
+		doorBounds = m_doors[2].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// bottom > right
+	if (doorPos % 7 == 0)
+	{
+		corner = t_pos + t_distFromO;
+		corner = { corner.x - 2 * t_distFromO.x, corner.y };
+		doorBounds = m_doors[3].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// left > top
+	if (doorPos % 11 == 0)
+	{
+		corner = t_pos - t_distFromO;
+		corner = { corner.x, corner.y + 2 * t_distFromO.x };
+		doorBounds = m_doors[4].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// left > bottom
+	if (doorPos % 13 == 0)
+	{
+		corner = t_pos - t_distFromO;
+		corner = { corner.x, corner.y + 2 * t_distFromO.x };
+		doorBounds = m_doors[5].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// right > top
+	if (doorPos % 17 == 0)
+	{
+		corner = t_pos + t_distFromO;
+		corner = { corner.x, corner.y - 2 * t_distFromO.x };
+		doorBounds = m_doors[6].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	// right > bottom
+	if (doorPos % 19 == 0)
+	{
+		corner = t_pos + t_distFromO;
+		corner = { corner.x, corner.y - 2 * t_distFromO.x };
+		doorBounds = m_doors[7].getGlobalBounds();
+		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+	}
+	return false;
+}
+
+int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min, float t_max)
+{
+	float radius = t_body.getRadius();
+	t_body.setOrigin(radius / 2.f, radius / 2.f);
 
 	t_body.setPosition(t_target);
 	if (radius < t_max && !m_maxBoomReached)
@@ -391,27 +507,30 @@ void Game::updateCamera(sf::Vector2f t_playerPos)
 {
 	sf::Vector2f camCenter = t_playerPos;
 	const sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
-	if (t_playerPos.x < float(SCREEN_WIDTH / 2))
+	const sf::Vector2f camMidPoint = m_camera.getSize() / 2.f;
+
+	std::cout << camCenter.y + camMidPoint.y << std::endl;
+	if (camCenter.x < SCREEN_WIDTH / 2.f)
 	{
-		camCenter.x = float(SCREEN_WIDTH) / 2.f;
+		camCenter.x = SCREEN_WIDTH / 2.f;
 	}
-	else if (t_playerPos.x > currentRoomSize.x / 2.f)
+	else if (camCenter.x > currentRoomSize.x - SCREEN_WIDTH / 2.f)
 	{
-		camCenter.x = currentRoomSize.x / 2.f;
+		camCenter.x = currentRoomSize.x - SCREEN_WIDTH / 2.f;
 	}
-	if (t_playerPos.y < float(SCREEN_HEIGHT / 2))
+	if (camCenter.y < SCREEN_HEIGHT / 2.f)
 	{
-		camCenter.y = float(SCREEN_HEIGHT) / 2.f;
+		camCenter.y = SCREEN_HEIGHT / 2.f;
 	}
-	else if (t_playerPos.y > currentRoomSize.y / 2.f)
+	else if (camCenter.y > currentRoomSize.y - SCREEN_HEIGHT / 2.f)
 	{
-		camCenter.y = currentRoomSize.y / 2.f;
+		camCenter.y = currentRoomSize.y - SCREEN_HEIGHT / 2.f;
 	}
 
 	m_camera.setCenter(camCenter); // set view center
 	m_offset = camCenter - m_defaultCentre; // set offset for bullet
 	//std::cout << m_camera.getCenter().x << std::endl;
-	
+
 	m_window.setView(m_camera);
 }
 

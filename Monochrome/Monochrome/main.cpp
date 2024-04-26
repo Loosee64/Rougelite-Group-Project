@@ -28,7 +28,6 @@
 #include <random>
 #include <time.h>
 
-
 Game game;
 
 void run();
@@ -43,8 +42,10 @@ void setupStates();
 int main()
 {
 	srand(time(nullptr));
+	setupStates();
+	render();
+	game.setupGame(rectShapeBG);
 	run();
-	
 	return 1; // success
 }
 
@@ -57,13 +58,12 @@ int main()
 /// </summary>
 void run()
 {
-	setupStates();
 	sf::Clock clock;
 	sf::Time timeSinceLastUpdate = sf::Time::Zero;
 	const float fps{ 60.0f };
 	sf::Time timePerFrame = sf::seconds(1.0f / fps); // 60 fps
 	
-	while (game.m_window.isOpen()) {
+	while (game.getGameWindow().isOpen()) {
 		game.processEvents(); // as many as possible
 		timeSinceLastUpdate += clock.restart();
 		while (timeSinceLastUpdate > timePerFrame)
@@ -121,17 +121,17 @@ void render()
 	if (currentState == GameState::Gameplay)
 	{
 		game.render();
-		game.m_window.display();
+		game.getGameWindow().display();
 		return;
 	}
 	if (currentState == GameState::GameplayPause) {
 		sf::RectangleShape fade;
 		fade.setFillColor(sf::Color(0U, 0U, 0U, 150U));
 		fade.setSize(sf::Vector2f{SCREEN_WIDTH, SCREEN_HEIGHT});
-		game.m_window.draw(fade);
+		game.getGameWindow().draw(fade);
 		return;
 	}
-	game.m_window.clear();
+	game.getGameWindow().clear();
 	if (currentState == GameState::SplashScreen) {
 		rectShapeBG.setTexture(&texSplashScreen);
 	}
@@ -156,9 +156,6 @@ void render()
 	else if (currentState == GameState::LoseScreen) {
 		rectShapeBG.setTexture(&texLoseScreen);
 	}
-	game.m_window.draw(rectShapeBG);
-	game.m_window.display();
-	// game.m_window.setView(game.m_window.getDefaultView()); // Reset view to default for screen furniture
 	// renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
 }
 

@@ -7,41 +7,125 @@
 /// default constructor
 /// </summary>
 RoomGen::RoomGen() {
+    
+}
+
+void RoomGen::setupRoom()
+{
+    setupTextures();
     generateNew(true);
+    roomSprite.setTextureRect(sf::IntRect{ 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT });
+    roomSprite.setScale(2.f, 2.f);
 }
 
 /// <summary>
-/// generate a new room
+/// generates a random room
 /// </summary>
-/// <param name="t_empty"> true if the room can be empty, rooms that can't be empty include the player starting room </param>
-void RoomGen::generateNew(bool t_canBeEmpty) {
-    int num = 0;
-    if (t_canBeEmpty) {
-        num = rand() % 8; // 3 / 8 chance of being empty
-    }
-    else {
-        num = rand() % 5; // can never be empty
-    }
+/// <param name="t_empty"> true if room can be empty, false other</param>
+void RoomGen::generateNew(bool t_empty)
+{
+    roomSize = {SCREEN_WIDTH, SCREEN_HEIGHT};
+    roomType = RoomType::Null;
+    int num = rand() % 2;
+    if (t_empty && num == 2) return; // 1/3 chance of being empty 
 
+    roomType = RoomType::Hall;
+    num = rand() % 6 + num; // high chance of standard room, low chance of rare
+    std::cout << 6.f / 13.f << " " << 2.f / 13.f << " " << 3.f / 13.f << ": " << 3.f / 52.f << 3.f / 26.f;
     switch (num) {
+        // common room ~46%
     case 0:
-        roomType = sf::Color::Blue; // item room
-        break;
+        // [[fallthrough]];
     case 1:
-        roomType = sf::Color::Red; // challenge room
+        // [[fallthrough]];
+    case 2: // 6/13
+        roomType = RoomType::Hall; // standard room
         break;
-    case 2:
-        roomType = sf::Color::Green; // shop room
+        // uncommon rooms ~31%
+    case 3: // 2/13
+        roomType = RoomType::Item; // item room
         break;
-    case 3:
-        roomType = sf::Color::Cyan; // safe room
+    case 4: // 2/13
+        roomType = RoomType::Upgrade; // weapons upgrade room
         break;
-    case 4:
-        roomType = sf::Color::Magenta; // enemy room
+        // rare rooms 3/13 chance ~ 23%
+    case 5:
+        // [[fallthrough]];
+    case 6:
+        num = rand() % 4;
+        switch (num)
+        {
+        case 0: // 3/52 ~6%
+            roomType = RoomType::Enemy; // challenge room, extra enemies
+            roomSize *= 2; // big room
+            break;
+        case 1: // 3/52 ~6%
+            roomType = RoomType::Safe; // heal room, no enemies
+            break;
+        case 2: // 3/26 ~11%
+            // [[fallthrough]];
+        case 3:
+            roomType = RoomType::Long; // hallway, standard room but double length
+            roomSize.x *= 2; // long room
+            break;
+        }
         break;
     default:
-        roomType = sf::Color::Black; // empty (null) room
+        roomType = RoomType::Hall; // standard room
         break;
+    }
+    randomiseEnemies();
+    setRoomTexture();
+}
+
+/// <summary>
+/// generate a specified room
+/// </summary>
+/// <param name="t_required"> a room that needs to spawn (eg detective room, second hallway room) </param>
+void RoomGen::generateNew(RoomType t_type) {
+    // reset room variables
+    numBlinker = 0;
+    numCrawler = 0;
+    numEyeris = 0;
+    bossFight = false;
+    roomCleared = false;
+
+    roomType = t_type;
+    if (roomType == RoomType::Long) { 
+        roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT }; 
+    }
+    else if (roomType == RoomType::Boss) {
+        roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT };
+        bossFight = true;
+    }
+    else if (roomType == RoomType::Enemy) {
+        roomSize = { SCREEN_HEIGHT * 2, SCREEN_HEIGHT };
+    }
+    randomiseEnemies();
+    setRoomTexture();
+}
+
+void RoomGen::deleteRoom()
+{
+    roomType = RoomType::Null;
+}
+
+void RoomGen::update()
+{
+    if (roomType == RoomType::Safe)
+    {
+        return;
+    }
+    if (roomType == RoomType::Enemy)
+    {
+        return;
+    }
+}
+
+void RoomGen::enter()
+{
+    if (!roomCleared) {
+        // spawnEnemies();
     }
 }
 
@@ -49,14 +133,21 @@ void RoomGen::generateNew(bool t_canBeEmpty) {
 /// return the room data to draw in Game.cpp
 /// </summary>
 /// <returns>sf::Color to clear the window with, will be sf::Sprite in final</returns>
-sf::Color RoomGen::getRoom()
+RoomType RoomGen::getRoom()
 {
     return roomType;
 }
 
+sf::Sprite& RoomGen::getSprite()
+{
+    return roomSprite;
+}
+
+
 sf::Vector2f RoomGen::getSize()
 {
-    return sf::Vector2f(roomSize);
+    const sf::Vector2f size{ float(roomSize.x), float(roomSize.y) };
+    return size;
 }
 
 sf::FloatRect RoomGen::getRoomObj(int t_index)
@@ -70,4 +161,201 @@ sf::FloatRect RoomGen::getRoomObj(int t_index)
 int RoomGen::getNumObj()
 {
     return numObjects;
+}
+
+int RoomGen::getNumEnemy(int t_enemyType)
+{
+    if (t_enemyType == 0) return numBlinker;
+    if (t_enemyType == 1) return numCrawler;
+    if (t_enemyType == 2) return numEyeris;
+    return 0;
+}
+
+bool RoomGen::isEmpty()
+{
+    if (roomType == RoomType::Null)
+    {
+        return true;
+    }
+    return false;
+}
+
+void RoomGen::setDoorPositions(int doorIndex)
+{
+    doors[doorIndex] = true;
+    if (doorIndex == 0) {
+        doorsPrimeExpression *= 2; // top wall, left door
+    }
+    if (doorIndex == 1) {
+        doorsPrimeExpression *= 3; // top wall, right door
+    }
+    if (doorIndex == 2) {
+        doorsPrimeExpression *= 5; // bottom wall, left door
+    }
+    if (doorIndex == 3)
+    {
+        doorsPrimeExpression *= 7; // bottom wall, right door
+    }
+    if (doorIndex == 4)
+    {
+        doorsPrimeExpression *= 11; // left wall, top door
+    }
+    if (doorIndex == 5)
+    {
+        doorsPrimeExpression *= 13; // left wall, bottom door
+    }
+    if (doorIndex == 6)
+    {
+        doorsPrimeExpression *= 17; // right wall, top door
+    }
+    if (doorIndex == 7)
+    {
+        doorsPrimeExpression += 19; // right wall, bottom door
+    }
+}
+
+int RoomGen::getDoorPositions()
+{
+    return doorsPrimeExpression;
+}
+
+void RoomGen::setupTextures()
+{
+    // textures[0] null room, no texture
+    textures[1].loadFromFile("ASSETS\\IMAGES\\rooms\\detective_room.png");
+    textures[2].loadFromFile("ASSETS\\IMAGES\\rooms\\boss_room.png");
+    textures[3].loadFromFile("ASSETS\\IMAGES\\rooms\\item_room.png");
+    textures[4].loadFromFile("ASSETS\\IMAGES\\rooms\\light_room.png");
+    textures[5].loadFromFile("ASSETS\\IMAGES\\rooms\\rooms.png");
+    textures[6].loadFromFile("ASSETS\\IMAGES\\rooms\\long_room.png");
+    textures[7].loadFromFile("ASSETS\\IMAGES\\rooms\\dark_room.png");
+    textures[8].loadFromFile("ASSETS\\IMAGES\\rooms\\upgrade_room.png");
+}
+
+void RoomGen::setRoomTexture()
+{
+    switch (roomType)
+    {
+    case RoomType::Null:
+        roomTexture = textures[0];
+        break;
+    case RoomType::Detective:
+        roomTexture = textures[1];
+        break;
+    case RoomType::Boss:
+        roomTexture = textures[2];
+        break;
+    case RoomType::Item:
+        roomTexture = textures[3];
+        break;
+    case RoomType::Safe:
+        roomTexture = textures[4];
+        break;
+    case RoomType::Hall:
+        roomTexture = textures[5];
+        break;
+    case RoomType::Long:
+        roomTexture = textures[6];
+        break;
+    case RoomType::Enemy:
+        roomTexture = textures[7];
+        break;
+    case RoomType::Upgrade:
+        roomTexture = textures[8];
+        break;
+    default:
+        roomTexture = textures[0];
+        break;
+    }
+    roomSprite.setTexture(roomTexture);
+}
+
+void RoomGen::randomiseEnemies()
+{
+    int num = 0;
+    if (roomType == RoomType::Hall || roomType == RoomType::Long)
+    {
+        num = rand() % 5;
+        switch (num)
+        {
+        case 0:
+            numBlinker = 2;
+            numCrawler = 3;
+            break;
+        case 1:
+            numBlinker = 1;
+            numCrawler = 2;
+            break;
+        case 2:
+            numBlinker = 2;
+            numEyeris = 1;
+            numCrawler = 1;
+            break;
+        case 3:
+            numCrawler = 3;
+            numEyeris = 1;
+            break;
+        case 4:
+            numBlinker = 2;
+            numEyeris = 2;
+            break;
+        default:
+            numBlinker = 4;
+            break;
+        }
+        return;
+    }
+    if (roomType == RoomType::Upgrade)
+    {
+        num = rand() % 3;
+        if (num == 0)
+        {
+            numBlinker = 3;
+            numCrawler = 1;
+        }
+        else if (num == 1)
+        {
+            numBlinker = 1;
+            numEyeris = 1;
+        }
+        // 1/3 chance of no enemies spawning
+        return;
+    }
+    if (roomType == RoomType::Enemy)
+    {
+        num = rand() % 3;
+        switch (num)
+        {
+        case 0:
+            numBlinker = 4;
+            numCrawler = 3;
+            numEyeris = 1;
+            break;
+        case 1:
+            numBlinker = 2;
+            numCrawler = 5;
+            break;
+        case 2:
+            numBlinker = 7;
+            numEyeris = 3;
+            break;
+        default:
+            numBlinker = 7;
+            numCrawler = 5;
+            numEyeris = 3;
+            break;
+        }
+    }
+}
+
+void RoomGen::spawnEnemies()
+{
+    for (int i = 0; i < numBlinker; i++) {
+
+    }
+}
+
+void RoomGen::updateEnemies()
+{
+
 }

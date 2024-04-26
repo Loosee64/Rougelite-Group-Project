@@ -8,25 +8,53 @@
 #include <iostream>
 #include "Globals.h"
 
+
 class RoomGen {
 public:
 	// public member functions
 	RoomGen();
+	void setupRoom();
 	void generateNew(bool t_empty);
-	sf::Color getRoom();
+	void generateNew(RoomType t_type);
+	void deleteRoom();
+	void update();
+	void enter();
+	RoomType getRoom();
+	sf::Sprite& getSprite();
 	sf::Vector2f getSize();
 	sf::FloatRect getRoomObj(int t_index);
 	int getNumObj();
+	int getNumEnemy(int t_enemyType);
+	bool isEmpty();
+	void setDoorPositions(int t_doorPrime);
+	int getDoorPositions();
 	// public member variables
 
 private:
 	//private member functions
+	void setupTextures();
+	void setRoomTexture();
+	void randomiseEnemies();
+	void spawnEnemies();
+	void updateEnemies();
 
 	//private member variables and SFML objects
-	sf::Color roomType; // temp, will be sf::Sprite
+	sf::Sprite roomSprite;
+	sf::Texture roomTexture;
+	sf::Texture textures[9]; // room textures, stored in the order of RoomType enum class
 	sf::Vector2i roomSize = { SCREEN_WIDTH, SCREEN_HEIGHT };
 	sf::FloatRect roomObjects[5];
+	bool doors[8] = {false, false, false, false, false, false, false, false}; // true if door
+	int doorsPrimeExpression = 1;
+	int numDoors = 4;
 	int numObjects = 0;
+	bool roomCleared = false;
+	RoomType roomType;
+
+	int numBlinker = 0;
+	int numCrawler = 0;
+	int numEyeris = 0;
+	bool bossFight = false;
 };
 
 #endif

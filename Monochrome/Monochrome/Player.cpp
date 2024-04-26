@@ -223,19 +223,20 @@ void Player::death()
 sf::Vector2f Player::move(Direction t_direction)
 {
 	sf::Vector2f movement = { 0.f, 0.f };
+	float moveSpeed = float(speed);
 	switch (t_direction)
 	{
 	case Direction::West:
-		movement.x = -speed;
+		movement.x = -moveSpeed;
 		break;
 	case Direction::East:
-		movement.x = speed;
+		movement.x = moveSpeed;
 		break;
 	case Direction::North:
-		movement.y = -speed;
+		movement.y = -moveSpeed;
 		break;
 	case Direction::South:
-		movement.y = speed;
+		movement.y = moveSpeed;
 		break;
 	default:
 		break;
@@ -246,13 +247,12 @@ sf::Vector2f Player::move(Direction t_direction)
 
 void Player::moveBy(sf::Vector2f t_move)
 {
-	if (t_move == sf::Vector2f{0.f, 0.f})
+	if (t_move == sf::Vector2f{ 0.f, 0.f })
 	{
 		m_frames++;
 	}
 	else
 	{
-		t_move = t_move * (float)speed;
 		m_location += t_move;
 		m_sprite.setPosition(m_location);
 	}

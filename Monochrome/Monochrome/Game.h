@@ -40,14 +40,16 @@ public:
 	void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
 	void render();
+
+	void setupGame(sf::RectangleShape t_loading);
 	
+	sf::RenderWindow& getGameWindow();
 	sf::RenderWindow m_window; // main SFML window
 	void processEvents();
 	void update(sf::Time t_deltaTime);
 
 	sf::Font m_fontAmaticSCRegular;	// Handwriting font for Monochrome
 	sf::Font m_fontMoinho_1;		// Handwriting font for Monochrome
-	
 
 private:
 	Player detective;
@@ -59,11 +61,11 @@ private:
 	// static GameState s_gameStateCur; // Used to branch overall game behavior.
 
 	void processKeys(sf::Event t_event);
-	void updateStates(sf::Time t_deltaTime);
-	void renderStates(sf::RenderWindow& t_window);
+	// void updateStates(sf::Time t_deltaTime);
 	
 	void setupFontAndText();
 	void setupSprite();
+	void setupDoors();
 	void setupRoomArray();
 
 	// void move(); // RoB: Do we need to get rid of this now we have moveRoom? CP: No. This was removed, probably added back in a merge by mistake.
@@ -73,11 +75,13 @@ private:
 	void moveRoom();
 	void checkCollisions();
 	void playerMovement();
-	sf::Vector2f normaliseMove(sf::Vector2f t_vector);
-	sf::Vector2f borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
-	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max);
+	void renderWalls();
+	sf::Vector2f normaliseMove(sf::Vector2f t_vector, float t_speed);
+	bool borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
+	bool checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
+	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min, float t_max);
 
-	sf::Sprite m_doors[4];
+	sf::Sprite m_doors[8];
 	sf::Font m_ArialBlackfont;	// font used by message
 	sf::Text m_welcomeMessage;	// text used for message on screen
 	sf::Texture m_logoTexture;	// texture used for sfml logo
