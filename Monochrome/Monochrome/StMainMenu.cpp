@@ -13,6 +13,8 @@ StMainMenu::StMainMenu(Game& t_game) : m_game{ t_game }
 	m_rectShapeBG.setPosition(midScreen);
 	
 	m_rectShapeBG.setTexture(&m_texMainMenu);
+
+	InitMenu();
 }
 
 StMainMenu::~StMainMenu(){}
@@ -24,6 +26,7 @@ StMainMenu::~StMainMenu(){}
 void StMainMenu::OnUpdate(sf::Time t_deltaTime)
 {
 	// std::cout << "I be running MAIN_MENU.";
+	
 }
 
 /// <summary>
@@ -44,4 +47,13 @@ void StMainMenu::OnRender(sf::RenderWindow& t_window)
 	t_window.setView(t_window.getDefaultView()); // Reset view to default for screen furniture
 	t_window.draw(m_rectShapeBG);
 }
+<<<<<<< HEAD
 #endif
+=======
+
+void StMainMenu::InitMenu()
+{
+
+}
+
+>>>>>>> 417bd8af7de95e610a2b953df1018d2a47807605

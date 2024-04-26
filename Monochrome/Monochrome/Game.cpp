@@ -153,6 +153,14 @@ void Game::setupFontAndText()
 	{
 		std::cout << "problem loading arial black font" << std::endl;
 	}
+	if (!m_fontAmaticSCRegular.loadFromFile("ASSETS\\FONTS\\amatic\\AmaticSC-Regular.ttf"))
+	{
+		std::cout << "AmaticSC-Regular.ttf load failed.";
+	}
+	if (!m_fontMoinho_1.loadFromFile("ASSETS\\FONTS\\\moinho\\moinho_1.otf"))
+	{
+		std::cout << "moinho_1.otf load failed.";
+	}
 	m_welcomeMessage.setFont(m_ArialBlackfont);
 	m_welcomeMessage.setString("SFML Game");
 	m_welcomeMessage.setStyle(sf::Text::Underlined | sf::Text::Italic | sf::Text::Bold);

@@ -45,6 +45,10 @@ public:
 	void processEvents();
 	void update(sf::Time t_deltaTime);
 
+	sf::Font m_fontAmaticSCRegular;	// Handwriting font for Monochrome
+	sf::Font m_fontMoinho_1;		// Handwriting font for Monochrome
+	
+
 private:
 	Player detective;
 	Bullet bullet;
@@ -74,11 +78,10 @@ private:
 	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, int t_min, int t_max);
 
 	sf::Sprite m_doors[4];
-	
-	sf::Font m_ArialBlackfont; // font used by message
-	sf::Text m_welcomeMessage; // text used for message on screen
-	sf::Texture m_logoTexture; // texture used for sfml logo
-	sf::Sprite m_logoSprite; // sprite used for sfml logo
+	sf::Font m_ArialBlackfont;	// font used by message
+	sf::Text m_welcomeMessage;	// text used for message on screen
+	sf::Texture m_logoTexture;	// texture used for sfml logo
+	sf::Sprite m_logoSprite;	// sprite used for sfml logo
 	sf::View m_camera;
 	sf::Vector2f m_defaultCentre;
 	sf::Vector2f m_offset;
