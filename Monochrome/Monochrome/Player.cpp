@@ -45,6 +45,7 @@ void Player::setupSprite()
 	}
 	m_sprite.setTexture(m_playerTexture);
 	m_sprite.setPosition(m_location);
+	m_sprite.setOrigin(24, 16);
 	m_sprite.setScale(2, 2);
 	m_sprite.setTextureRect(sf::IntRect{0, 0, 32, 48});
 	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height / 2.f);
