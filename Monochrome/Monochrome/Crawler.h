@@ -17,7 +17,10 @@ private:
 	// private member variables
 	bool attacking = false;
 	float speed = 1.f;
+	// Cialan variables
 
+	// Kacie variables
+	
 	// private member functions
 	void animate();
 	void animateSprite();

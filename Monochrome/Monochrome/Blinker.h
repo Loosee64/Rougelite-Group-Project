@@ -19,6 +19,9 @@ private:
 	int m_idling = 0;
 	bool m_idleUp = true;
 	sf::Vector2f jump;
+	// Cialan variables
+
+	// Kacie variables
 	
 	// private member functions
 	void animate();

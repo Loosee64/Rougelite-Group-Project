@@ -13,6 +13,13 @@ public:
 	void move();
 
 private:
+	//private member variables
+	
+	// Cialan variables
+
+	// Kacie variables
+
+	//private member functions
 	void animate();
 	void animateSprite();
 	void animateTransform();

@@ -8,20 +8,27 @@
 
 class Eyeris : public Enemy
 {
+public:
 	Eyeris();
 	void update();
 	void move();
+	void fire();
+	void turnTo(sf::Vector2f t_coords);
 	
-	void beam();
+private:
+	// private member variables
 	sf::Vector2f facing;
 	int count = 0;
 
-public:
-	void fire();
-	void turnTo(sf::Vector2f t_coords);
+	// Cialan variables
+
+	// Kacie variables
+
+	// private member functions
 	void animate();
 	void animateSprite();
 	void animateTransform();
+	void beam();
 
 };
 

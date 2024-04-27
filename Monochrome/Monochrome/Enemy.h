@@ -23,6 +23,10 @@ public:
 	void checkBounds(sf::FloatRect t_bullet);
 
 protected:
+	// Cialan variables
+
+	// Kacie variables
+	
 	// access for enemy types
 	sf::Sprite m_sprite;
 	sf::Texture m_texture;
@@ -34,11 +38,17 @@ protected:
 	void respawn();
 
 private:
+
 	// private member functions
 	void damage();
 	void death();
 
 	// private member variables
+
+	// Cialan variables
+
+	// Kacie variables
+	
 };
 
 #endif // ENEMY_HPP
