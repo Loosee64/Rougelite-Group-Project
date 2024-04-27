@@ -450,6 +450,9 @@ void Game::moveRoom()
 		roomEmpty = false;
 	}
 
+	if (attemptIndex == curRoomIndex) {
+		roomEmpty = true;
+	}
 	// check if player can move into the room
 	if (canMoveRoom <= 0 && !roomEmpty) {
 		roomPos = attemptRoom; // set vector position to desired position
