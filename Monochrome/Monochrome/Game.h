@@ -84,6 +84,7 @@ private:
 	bool borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
 	bool checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
 	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min, float t_max);
+	void screenWrap(sf::Vector2i t_nowRoom, sf::Vector2i t_lastRoom);
 
 	sf::Sprite m_doors[8]; // array of doors
 	sf::Texture m_doorsTexture; // texture used by door sprites

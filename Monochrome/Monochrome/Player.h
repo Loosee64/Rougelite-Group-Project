@@ -42,7 +42,6 @@ public:
 	void damage();
 	bool checkAlive();
 	void reset();
-	void setAlive();
 
 	void regenHealth();
 

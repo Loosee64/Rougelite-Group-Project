@@ -415,9 +415,11 @@ void Game::moveRoom()
 	canMoveRoom--; // decrement each frame
 	bool roomEmpty = false; // true if room player is attempting to move to isn't empty
 	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
+	sf::Vector2i lastRoom = roomPos; //last room the player was in
 	const int curRoomIndex = { roomPos.y * MAX_COL + roomPos.x }; // index of current room
 	const sf::Vector2f roomBounds{ m_roomsArray[curRoomIndex].getSize() }; // size of current room
 	const sf::FloatRect playerBounds = detective.getHitBox(); // global bounds of player sprite
+
 
 	// check if room is wide or tall
 	if (playerBounds.left > SCREEN_WIDTH) {
@@ -450,10 +452,15 @@ void Game::moveRoom()
 		roomEmpty = false;
 	}
 
+	if (attemptIndex == curRoomIndex)
+	{
+		roomEmpty = true;
+	}
 	// check if player can move into the room
 	if (canMoveRoom <= 0 && !roomEmpty) {
 		roomPos = attemptRoom; // set vector position to desired position
 		moveDoors();
+		screenWrap(roomPos, lastRoom);
 		canMoveRoom = 20; // 20 frames	
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
@@ -726,6 +733,28 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min,
 	{
 		return 1;
 	}
+}
+
+void Game::screenWrap(sf::Vector2i t_nowRoom, sf::Vector2i t_lastRoom)
+{
+	sf::Vector2f playerPos = detective.getPosition();
+	if (t_nowRoom.x < t_lastRoom.x)//room to the left
+	{
+		detective.setPosition({ SCREEN_WIDTH -50, SCREEN_HEIGHT / 2 });
+	}
+	if (t_nowRoom.x > t_lastRoom.x)//room to the right
+	{
+		detective.setPosition({ 50, SCREEN_HEIGHT / 2 });
+	}
+	if (t_nowRoom.y < t_lastRoom.y)//room above
+	{
+		detective.setPosition({ SCREEN_WIDTH / 2, SCREEN_HEIGHT - 50 });
+	}
+	if (t_nowRoom.y > t_lastRoom.y)//room below
+	{
+		detective.setPosition({ SCREEN_WIDTH / 2, 50 });
+	}
+	
 }
 
 /// <summary>
