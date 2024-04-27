@@ -6,6 +6,9 @@
 #include "Bullet.h"
 #include <iostream>
 
+/// <summary>
+/// Bullet Constructor
+/// </summary>
 Bullet::Bullet()
 {
 	// m_location = sf::Vector2f(200, 300); // sf::Vector2f{10000, 10000 };
@@ -13,7 +16,8 @@ Bullet::Bullet()
 }
 
 /// <summary>
-/// Update function for the Bullet class
+/// Update function for the Bullet class.
+/// Called in Game::update()
 /// </summary>
 /// <param name="t_window">Reference to the game m_window</param>
 /// <param name="t_playerPos">Current position of detective</param>
@@ -66,6 +70,7 @@ void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_player
 
 // <summary>
 /// Sets up assets
+/// Called in Bullet constructor
 /// </summary>
 void Bullet::setupSprite()
 {
@@ -83,7 +88,8 @@ void Bullet::setupSprite()
 
 
 // <summary>
-/// Calculates the velocity and trajectory of bullets fired
+/// Calculates the velocity and trajectory of bullets fired.
+/// Called in Game::update()
 /// </summary>
 /// <param name="t_target">Location of where the mouse clicked</param>
 /// <param name="t_playerPos">Location of the detective</param>
@@ -121,7 +127,8 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_
 }
 
 // <summary>
-/// Calculates the movement of the fired bullet 
+/// Calculates the movement of the fired bullet.
+/// Called in Game::update()
 /// </summary>
 /// <param name="t_target">Location of where the mouse clicked</param>
 /// <param name="t_playerPos">Location of the detective</param>
@@ -175,7 +182,8 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 
 
 // <summary>
-/// Resets the bullet if it exits the screen
+/// Resets the bullet if it exits the screen.
+/// Called in Bullet::fire()
 /// </summary>
 void Bullet::boundaryCheck()
 {
@@ -190,7 +198,8 @@ void Bullet::boundaryCheck()
 }
 
 // <summary>
-/// Resets the bullet to a default position
+/// Resets the bullet to a default position.
+/// Called in Bullet::fire() and Bullet::fire()
 /// </summary>
 void Bullet::reset()
 {
@@ -201,7 +210,8 @@ void Bullet::reset()
 }
 
 // <summary>
-/// Alters bullet behaviour with a switch statement if the weapon is switched
+/// Alters bullet behaviour with a switch statement if the weapon is switched.
+/// Called in Bullet::Update()
 /// </summary>
 /// <param name="t_newWeapon">What weapon is being switched to</param>
 void Bullet::newWeapon(Weapon t_newWeapon)
@@ -238,7 +248,8 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 }
 
 // <summary>
-/// Alters contents of weapons array to add or upgrade weapons
+/// Alters contents of weapons array to add or upgrade weapons. 
+/// Called in 
 /// </summary>
 /// <param name="t_cell">Which cell of the array is being altered</param>
 void Bullet::setWeaponsArray(int t_cell)
@@ -277,11 +288,21 @@ void Bullet::setWeaponsArray(int t_cell)
 	}
 }
 
+/// <summary>
+/// Applies a modified CircleShape to the boom sprite. 
+/// Called in Game::boomEffect()
+/// </summary>
+/// <param name="t_body">CircleShape that is modified over time</param>
 void Bullet::setBoom(sf::CircleShape &t_body)
 {
 	m_boom = t_body;
 }
 
+/// <summary>
+/// Manages if the boom effect should be rendered. 
+/// Called in Game::checkCollisions()
+/// </summary>
+/// <param name="t_render">Bool to activate the effect</param>
 void Bullet::renderBoom(bool t_render)
 {
 	if (currentWeapon == Weapon::Shotgun2) {

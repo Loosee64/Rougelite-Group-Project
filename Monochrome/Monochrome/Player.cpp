@@ -8,7 +8,9 @@
 #include "Game.h"
 #include <iostream>
 
-// Player function definitions here
+/// <summary>
+/// Player Constructor
+/// </summary>
 Player::Player()
 {
 	speed = 5;
@@ -20,7 +22,8 @@ Player::Player()
 }
 
 /// <summary>
-/// Update function for the Player
+/// Update function for the Player.
+/// Called in Game::update()
 /// </summary>
 void Player::update()
 {
@@ -35,7 +38,8 @@ void Player::update()
 
 
 /// <summary>
-/// Sets up assets for the Player
+/// Sets up assets for the Player.
+/// Called in Player constructor
 /// </summary>
 void Player::setupSprite()
 {
@@ -51,29 +55,9 @@ void Player::setupSprite()
 	m_sprite.setOrigin(m_sprite.getLocalBounds().width / 2.f, m_sprite.getLocalBounds().height / 2.f);
 }
 
-//void Player::spriteDirection(Direction t_direction)
-//{
-//	switch (t_direction)
-//	{
-//	case Direction::South:
-//		m_sprite.setTextureRect(sf::IntRect{0, 0, 64, 64});
-//		break;
-//	case Direction::West:
-//		m_sprite.setTextureRect(sf::IntRect{0, 64, 64, 64});
-//		break;
-//	case Direction::East:
-//		m_sprite.setTextureRect(sf::IntRect{0, 128, 64, 64});
-//		break;
-//	case Direction::North:
-//		m_sprite.setTextureRect(sf::IntRect{0, 192, 64, 64});
-//		break;
-//	default:
-//		break;
-//	}
-//}
-
 /// <summary>
-/// Returns current location of Player
+/// Returns current location of Player.
+/// Called Game::update(), Game::render(), Game::checkCollisions() and Game::playerMovement()
 /// </summary>
 /// <returns>Location of Player</returns>
 sf::Vector2f Player::getPosition()
@@ -82,7 +66,8 @@ sf::Vector2f Player::getPosition()
 }
 
 /// <summary>
-/// Deals damage to Player
+/// Deals damage to Player.
+/// Called in Game::checkCollisions()
 /// </summary>
 void Player::damage()
 {
@@ -96,7 +81,7 @@ void Player::damage()
 }
 
 /// <summary>
-/// Checks current status of Player life
+/// Checks current status of Player life.
 /// </summary>
 /// <returns>If Player is alive</returns>
 bool Player::checkAlive()
@@ -105,53 +90,33 @@ bool Player::checkAlive()
 }
 
 /// <summary>
-/// Resets Player
+/// Resets Player.
 /// </summary>
 void Player::reset()
 {
 	//m_location = sf::Vector2f{ 718.f,368.f };
-	health = 10;
+	health = 6;
+	max_health - 6;
+	m_alive = true;
 	m_sprite.setPosition(m_location);
 }
 
-/// <summary>
-/// Sets the Player to alive
-/// </summary>
-void Player::setAlive()
-{
-	m_alive = true;
-}
+
 
 /// <summary>
-/// Regenerates Player health
+/// Regenerates Player health.
 /// </summary>
 void Player::regenHealth()
 {
-	if (health < 6)
+	if (health < max_health && health > 0)
 	{
 		health += 1;
 	}
 }
 
-/// <summary>
-/// Alerts (via cout) if player dead, otherwise increases current health on 180 frame loop
-/// </summary>
-void Player::playerHealth()
-{
-	if (!m_alive)
-	{
-		std::cout << "dead";
-	}
-	if (m_frames >= 180 && health < 6 && health > 0)
-	{
-		m_frames = 0;
-		regenHealth();
-	}
-	m_frames++;
-}
 
 /// <summary>
-/// Damages the Player when they fire
+/// Damages the Player when they fire.
 /// </summary>
 /// <param name="t_weapon"></param>
 void Player::shootingDamage(Weapon t_weapon)
@@ -166,7 +131,8 @@ void Player::shootingDamage(Weapon t_weapon)
 }
 
 /// <summary>
-/// Gets the current health value
+/// Gets the current health value.
+/// Called in Game::update()
 /// </summary>
 /// <returns>Player health</returns>
 int Player::getHealth()
@@ -175,7 +141,8 @@ int Player::getHealth()
 }
 
 /// <summary>
-/// Gets the hitbox of the player
+/// Gets the hitbox of the player.
+/// Called in Game::playerMovement(), Game::checkCollisions() and Game::moveRooms()
 /// </summary>
 /// <returns>Global Bounds of Player</returns>
 sf::FloatRect Player::getHitBox()
@@ -185,7 +152,7 @@ sf::FloatRect Player::getHitBox()
 }
 
 /// <summary>
-/// Increases Health
+/// Increases Health.
 /// </summary>
 void Player::upgradeHealth()
 {
@@ -196,6 +163,11 @@ void Player::upgradeHealth()
 	}
 }
 
+/// <summary>
+/// Increases the Player's health, while keeping the health within a set range of health.
+/// Called in 
+/// </summary>
+/// <param name="valueAddedToHealth"></param>
 void Player::setPlayerHealth(int valueAddedToHealth)
 {
 	health += valueAddedToHealth;
@@ -209,6 +181,10 @@ void Player::setPlayerHealth(int valueAddedToHealth)
 	}
 }
 
+/// <summary>
+/// Sets the Player to a dead visual state.
+/// Called in Player::damage()
+/// </summary>
 void Player::death()
 {
 	m_sprite.setColor(sf::Color::Red);
@@ -216,7 +192,8 @@ void Player::death()
 }
 
 /// <summary>
-/// Moves the Player
+/// Moves the Player based on the direction they are moving.
+/// Called in Game::playerMovement()
 /// </summary>
 /// <param name="t_direction">Direction the Player is heading</param>
 /// <returns>Movement for the Player</returns>
@@ -245,6 +222,11 @@ sf::Vector2f Player::move(Direction t_direction)
 	//spriteDirection(t_direction);
 }
 
+/// <summary>
+/// Applies the amount the Player is moving to their location, if not moving then incriment a frames counter.
+/// Called in Game::playerMovement()
+/// </summary>
+/// <param name="t_move"></param>
 void Player::moveBy(sf::Vector2f t_move)
 {
 	if (t_move == sf::Vector2f{ 0.f, 0.f })
@@ -260,7 +242,8 @@ void Player::moveBy(sf::Vector2f t_move)
 
 
 /// <summary>
-/// Gets the sprite for the Player
+/// Gets the sprite for the Player.
+/// Called in Game::render()
 /// </summary>
 /// <returns>Player sprite</returns>
 sf::Sprite Player::getSprite()
