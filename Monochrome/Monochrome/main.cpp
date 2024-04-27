@@ -136,6 +136,7 @@ void render()
 	}
 	else if (currentState == GameState::MainMenu) {
 		rectShapeBG.setTexture(&texMainMenu);
+
 	}
 	else if (currentState == GameState::InvWeapons) {
 		rectShapeBG.setTexture(&texInvWeapons);

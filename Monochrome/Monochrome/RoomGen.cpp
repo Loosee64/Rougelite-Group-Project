@@ -310,7 +310,7 @@ int RoomGen::getSourceRoom()
 /// Loads textures for room into room array
 /// Called in RoomGen::setupTextures()
 /// </summary>
-void RoomGen::setupRoom()
+void RoomGen::setupTextures()
 {
     // textures[0] null room, no texture
     textures[1].loadFromFile("ASSETS\\IMAGES\\rooms\\detective_room.png");
