@@ -756,16 +756,17 @@ void Game::screenWrap(sf::Vector2i t_nowRoom, sf::Vector2i t_lastRoom)
 		wrapPos = { SCREEN_WIDTH / 2, 50 };
 	}
 
-	if (m_roomsArray[index].getSourceRoom() == index - 1)
-	{
-		wrapPos.x *= 1.5;
-	}
+	//if (m_roomsArray[index].getSourceRoom() == index - 1)
+	//{
+	//	wrapPos.x *= 1.5;
+	//}
 		// wrap screen at SCREEN_WIDTH x 1.5
 	
 
 	detective.setPosition(wrapPos);
 }
 
+/// <summary>
 /// <summary>
 /// checks door locations in current room and draws them to the screen if present
 /// </summary>
