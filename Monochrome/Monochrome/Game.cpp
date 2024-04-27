@@ -737,24 +737,34 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min,
 
 void Game::screenWrap(sf::Vector2i t_nowRoom, sf::Vector2i t_lastRoom)
 {
-	sf::Vector2f playerPos = detective.getPosition();
+	sf::Vector2f wrapPos; //Position the Player is set to when they wrap around the screen
+	int index = t_nowRoom.x * t_nowRoom.y;
 	if (t_nowRoom.x < t_lastRoom.x)//room to the left
 	{
-		detective.setPosition({ SCREEN_WIDTH -50, SCREEN_HEIGHT / 2 });
+		wrapPos = { SCREEN_WIDTH - 50, SCREEN_HEIGHT / 2 };
 	}
 	if (t_nowRoom.x > t_lastRoom.x)//room to the right
 	{
-		detective.setPosition({ 50, SCREEN_HEIGHT / 2 });
+		wrapPos = { 50, SCREEN_HEIGHT / 2 };
 	}
+	
 	if (t_nowRoom.y < t_lastRoom.y)//room above
 	{
-		detective.setPosition({ SCREEN_WIDTH / 2, SCREEN_HEIGHT - 50 });
+		wrapPos = { SCREEN_WIDTH / 2, SCREEN_HEIGHT - 50 };
 	}
 	if (t_nowRoom.y > t_lastRoom.y)//room below
 	{
-		detective.setPosition({ SCREEN_WIDTH / 2, 50 });
+		wrapPos = { SCREEN_WIDTH / 2, 50 };
 	}
+
+	if (m_roomsArray[index].getSourceRoom() == index - 1)
+	{
+		wrapPos.x *= 1.5;
+	}
+		// wrap screen at SCREEN_WIDTH x 1.5
 	
+
+	detective.setPosition(wrapPos);
 }
 
 /// <summary>
