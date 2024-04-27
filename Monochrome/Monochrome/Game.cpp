@@ -85,16 +85,16 @@ void Game::setupDoors()
 	m_doors[7].setRotation(90.f);
 	
 	sf::Vector2f doorBounds = {m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width};
-	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT + doorBounds.y };
+	sf::Vector2f firstDoorPos = { SCREEN_WIDTH - doorBounds.x, SCREEN_HEIGHT + doorBounds.y };
 	firstDoorPos /= 2.f;
 	m_doors[0].setPosition(firstDoorPos.x, 0.f);
 	m_doors[1].setPosition(firstDoorPos.x + SCREEN_WIDTH, 0.f);
-	m_doors[2].setOrigin(0.f, m_doors[2].getLocalBounds().width);
-	m_doors[3].setOrigin(0.f, m_doors[3].getLocalBounds().width);
+	// m_doors[2].setOrigin(0.f, m_doors[2].getLocalBounds().height);
+	// m_doors[3].setOrigin(0.f, m_doors[3].getLocalBounds().width);
 	m_doors[4].setPosition(0.f, firstDoorPos.y);
 	m_doors[5].setPosition(0.f, firstDoorPos.y + SCREEN_HEIGHT);
-	m_doors[6].setOrigin(m_doors[6].getLocalBounds().width, 0.f);
-	m_doors[7].setOrigin(m_doors[7].getLocalBounds().width, 0.f);
+	// m_doors[6].setOrigin(m_doors[6].getLocalBounds().width, 0.f);
+	// m_doors[7].setOrigin(m_doors[7].getLocalBounds().width, 0.f);
 	moveDoors();
 }
 
@@ -165,7 +165,11 @@ void Game::render()
 	//m_window.draw(m_welcomeMessage);
 	//m_window.draw(m_logoSprite);
 	// m_window.clear(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getRoom()); // temp clear the screen to the color of the room generated
-	m_window.draw(m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSprite());
+	int source = roomPos.y * MAX_COL + roomPos.x;
+	if (m_roomsArray[source].getSourceRoom() != -1) {
+		source = m_roomsArray[source].getSourceRoom();
+	}
+	m_window.draw(m_roomsArray[source].getSprite());
 	renderDoors();
 	updateCamera(detective.getPosition());
 	m_window.draw(bullet.getBoom());
@@ -193,8 +197,6 @@ sf::RenderWindow& Game::getGameWindow()
 {
 	return m_window;
 }
-
-
 
 /// <summary>
 /// load the font and setup the text message for screen
@@ -287,13 +289,23 @@ void Game::setupRoomArray()
 			(m_roomsArray[i].checkTall() && (i + MAX_COL == roomIndex || i + MAX_COL + 1 == roomIndex))) {
 			m_roomsArray[i].generateNew(RoomType::Hall);
 		}
+		if (m_roomsArray[i].checkWide()) {
+			if (i % MAX_COL == MAX_COL - 1) {
+				m_roomsArray[i].deleteRoom();
+			}
+		}
+		if (m_roomsArray[i].checkTall()) {
+			if (i / MAX_COL == MAX_ROW - 1) {
+				m_roomsArray[i].deleteRoom();
+			}
+		}
 	}
 	m_roomsArray[roomIndex].generateNew(RoomType::Detective); // overwrite room with detective room
 	roomPos = { roomIndex % MAX_COL, roomIndex / MAX_COL };
 
 	bool top = false, bottom = false, left = false, right = false; // true if room is against respective wall
 	for (int i = 0; i < MAX_ROW * MAX_COL; i++) {
-		if (m_roomsArray[i].isEmpty()) {
+		if (m_roomsArray[i].isEmpty() || m_roomsArray[i].getSourceRoom() != -1) {
 			continue;
 		}
 		top = false;
@@ -382,32 +394,41 @@ void Game::moveRoom()
 	canMoveRoom--; // decrement each frame
 	bool roomEmpty = false; // true if room player is attempting to move to isn't empty
 	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
+	const int curRoomIndex = { roomPos.y * MAX_COL + roomPos.x };
+	const sf::Vector2f roomBounds{ m_roomsArray[curRoomIndex].getSize() };
+	const sf::FloatRect playerBounds = detective.getHitBox();
 
-	if (m_doors[0].getGlobalBounds().intersects(detective.getHitBox())) {
-		if (roomPos.y > 0) {
-			attemptRoom.y--; // room above current
-		}
+	if (playerBounds.left > SCREEN_WIDTH) {
+		attemptRoom.x++;
 	}
-	else if (m_doors[3].getGlobalBounds().intersects(detective.getHitBox())) {
-		if (roomPos.y < MAX_ROW - 1) {
-			attemptRoom.y++; // room below current
-		}
+	if (playerBounds.top > SCREEN_HEIGHT) {
+		attemptRoom.y++;
 	}
-	else if (m_doors[5].getGlobalBounds().intersects(detective.getHitBox())) {
-		if (roomPos.x > 0) {
-			attemptRoom.x--; // room to left of current
-		}
+	if (playerBounds.top < 10) {
+		attemptRoom.y--; // room above current
 	}
-	else if (m_doors[7].getGlobalBounds().intersects(detective.getHitBox())) {
-		if (roomPos.x < MAX_COL - 1) {
-			attemptRoom.x++; // room to right of current
-		}
+	else if (playerBounds.top + playerBounds.height > roomBounds.y - 10) {
+		attemptRoom.y++; // room below current
 	}
-	roomEmpty = m_roomsArray[attemptRoom.y * MAX_COL + attemptRoom.x].getRoom() == RoomType::Null; // check if room isn't empty
+	else if (playerBounds.left < 10) {
+		attemptRoom.x--; // room to left of current
+	}
+	else if (playerBounds.left + playerBounds.width > roomBounds.x - 10) {
+		attemptRoom.x++; // room to right of current
+	}
+	int attemptIndex = attemptRoom.y * MAX_COL + attemptRoom.x;
+	roomEmpty = m_roomsArray[attemptIndex].getRoom() == RoomType::Null; // check if room isn't empty
+	if (m_roomsArray[attemptIndex].getSourceRoom() != -1) {
+		attemptIndex = m_roomsArray[attemptIndex].getSourceRoom();
+		attemptRoom = { attemptIndex % MAX_COL, attemptIndex / MAX_ROW };
+		roomEmpty = false;
+	}
+
 	// check if player can move into the room
 	if (canMoveRoom <= 0 && !roomEmpty) {
 		roomPos = attemptRoom; // set vector position to desired position
-		canMoveRoom = 20; // 20 frames
+		moveDoors();
+		canMoveRoom = 20; // 20 frames	
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
 		std::cout << roomPos.x << ", " << roomPos.y << std::endl; // check current vector position in room array
@@ -427,7 +448,7 @@ void Game::moveDoors()
 {
 	const sf::Vector2f curRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
 	const sf::Vector2f doorBounds = { m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width };
-	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT + doorBounds.y };
+	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT - doorBounds.y};
 	firstDoorPos /= 2.f;
 
 	m_doors[2].setPosition(firstDoorPos.x, curRoomSize.y);
@@ -545,73 +566,61 @@ bool Game::borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 {
 	const int doorPos = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getDoorPositions();
-	sf::Vector2f corner;
-	sf::Vector2f corner2;
 	sf::FloatRect doorBounds;
+	sf::Vector2f spriteEdge;
 
+	spriteEdge = { t_pos.x, t_pos.y - t_distFromO.y };
+	
 	// top > left
 	if (doorPos % 2 == 0)
 	{
-		corner = t_pos - t_distFromO;
-		corner = { corner.x + 2 * t_distFromO.x, corner.y };
 		doorBounds = m_doors[0].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
 	// top > right
 	if (doorPos % 3 == 0)
 	{
-		corner = t_pos - t_distFromO;
-		corner = { corner.x + 2 * t_distFromO.x, corner.y };
 		doorBounds = m_doors[1].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
+	spriteEdge = { t_pos.x, t_pos.y + t_distFromO.y };
 	// bottom > left
 	if (doorPos % 5 == 0)
 	{
-		corner = t_pos + t_distFromO;
-		corner = { corner.x - 2 * t_distFromO.x, corner.y };
 		doorBounds = m_doors[2].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
 	// bottom > right
 	if (doorPos % 7 == 0)
 	{
-		corner = t_pos + t_distFromO;
-		corner = { corner.x - 2 * t_distFromO.x, corner.y };
 		doorBounds = m_doors[3].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
+	spriteEdge = { t_pos.x - t_distFromO.x, t_pos.y };
 	// left > top
 	if (doorPos % 11 == 0)
 	{
-		corner = t_pos - t_distFromO;
-		corner = { corner.x, corner.y + 2 * t_distFromO.x };
 		doorBounds = m_doors[4].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
 	// left > bottom
 	if (doorPos % 13 == 0)
 	{
-		corner = t_pos - t_distFromO;
-		corner = { corner.x, corner.y + 2 * t_distFromO.x };
 		doorBounds = m_doors[5].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
+	spriteEdge = { t_pos.x + t_distFromO.x, t_pos.y };
 	// right > top
 	if (doorPos % 17 == 0)
 	{
-		corner = t_pos + t_distFromO;
-		corner = { corner.x, corner.y - 2 * t_distFromO.x };
 		doorBounds = m_doors[6].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
 	// right > bottom
 	if (doorPos % 19 == 0)
 	{
-		corner = t_pos + t_distFromO;
-		corner = { corner.x, corner.y - 2 * t_distFromO.x };
 		doorBounds = m_doors[7].getGlobalBounds();
-		if (doorBounds.contains(corner) && doorBounds.contains(corner2)) return true;
+		if (doorBounds.contains(spriteEdge)) return true;
 	}
 	return false;
 }

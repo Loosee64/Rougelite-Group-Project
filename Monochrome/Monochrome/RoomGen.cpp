@@ -94,7 +94,7 @@ void RoomGen::generateNew(RoomType t_type) {
         isWide = true;
     }
     else if (roomType == RoomType::Boss) {
-        roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT };
+        roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2};
         isWide = true;
         isTall = true;
         bossFight = true;
@@ -102,7 +102,7 @@ void RoomGen::generateNew(RoomType t_type) {
     else if (roomType == RoomType::Enemy) {
         isWide = true;
         isTall = true;
-        roomSize = { SCREEN_HEIGHT * 2, SCREEN_HEIGHT };
+        roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2 };
     }
     randomiseEnemies();
     setRoomTexture();
@@ -188,7 +188,10 @@ bool RoomGen::isEmpty()
     {
         return true;
     }
-    return false;
+    if (sourceRoom == -1) {
+        return false;
+    }
+    return true;
 }
 
 void RoomGen::setDoorTrue(int doorIndex)
