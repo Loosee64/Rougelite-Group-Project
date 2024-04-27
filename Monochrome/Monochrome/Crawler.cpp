@@ -37,3 +37,11 @@ void Crawler::animate()
 	animateSprite();
 	animateTransform();
 }
+
+void Crawler::animateSprite()
+{
+}
+
+void Crawler::animateTransform()
+{
+}

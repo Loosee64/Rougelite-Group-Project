@@ -36,6 +36,14 @@ void Eyeris::animate()
 	animateTransform();
 }
 
+void Eyeris::animateSprite()
+{
+}
+
+void Eyeris::animateTransform()
+{
+}
+
 void Eyeris::beam()
 {
 }

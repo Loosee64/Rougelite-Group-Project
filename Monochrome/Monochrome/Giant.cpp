@@ -10,3 +10,11 @@ void Giant::animate()
 	animateSprite();
 	animateTransform();
 }
+
+void Giant::animateSprite()
+{
+}
+
+void Giant::animateTransform()
+{
+}
