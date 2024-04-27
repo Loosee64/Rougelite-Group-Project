@@ -7,6 +7,9 @@
 /// </summary>
 #pragma once
 
+/// <summary>
+/// four cardinal directions
+/// </summary>
 enum class Direction
 {
 	North,
@@ -15,6 +18,9 @@ enum class Direction
 	West,
 };
 
+/// <summary>
+/// type of room, used by RoomGen on generation
+/// </summary>
 enum class RoomType {
 	Null,
 	Detective,
@@ -30,14 +36,17 @@ enum class RoomType {
 const int unsigned SCREEN_WIDTH = 768; // 800; <- old settings (RoB)
 const int unsigned SCREEN_HEIGHT = 576; // 600; <- old settings (RoB)
 
-const int unsigned WALL_BUFFER = 50;
-const int unsigned ENEMY_SPAWN_X = SCREEN_WIDTH - (WALL_BUFFER * 4);
-const int unsigned ENEMY_SPAWN_Y = SCREEN_HEIGHT - (WALL_BUFFER * 4);
+const int unsigned WALL_BUFFER = 50; // width of each wall
+const int unsigned ENEMY_SPAWN_X = SCREEN_WIDTH - (WALL_BUFFER * 4); // range enemies can spawn in (width)
+const int unsigned ENEMY_SPAWN_Y = SCREEN_HEIGHT - (WALL_BUFFER * 4); // range enemies can spawn in (height)
 
 
 const int MAX_COL = 10; // number of columns in room array (roomPos.x)
 const int MAX_ROW = 5; // number of rows in room array (roomPos.y)
 
+/// <summary>
+/// list of weapons available to players
+/// </summary>
 enum class Weapon
 {
 	None,

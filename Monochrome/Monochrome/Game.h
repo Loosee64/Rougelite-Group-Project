@@ -37,7 +37,7 @@ public:
 	// void run();
 	// static void setGameState(GameState t_gameStateNew);
 	// static GameState getGameState();
-	void processEventsTempKeys(sf::Event t_event);
+	// void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
 	void render();
 	
@@ -45,7 +45,7 @@ public:
 	void setupGame(sf::RectangleShape t_loading);
 	
 	sf::RenderWindow& getGameWindow();
-	sf::RenderWindow m_window; // main SFML window
+	
 	void processEvents();
 	void update(sf::Time t_deltaTime);
 
@@ -53,19 +53,20 @@ public:
 	sf::Font m_fontMoinho_1;		// Handwriting font for Monochrome
 
 private:
-	Player detective;
-	Bullet bullet;
-	Blinker blinker;
-	Crawler crawler;
+	Player detective; // player character object
+	Bullet bullet; // bullet used by player character
+	Blinker blinker; // temp enemy object
+	Crawler crawler; // temp enemy object
 	// UpgradeStation upStation; 
+	sf::RenderWindow m_window; // main SFML window
 
 	// static GameState s_gameStateCur; // Used to branch overall game behavior.
 
 	void processKeys(sf::Event t_event);
 	// void updateStates(sf::Time t_deltaTime);
 	
-	void setupFontAndText();
-	void setupSprite();
+	void setupFontAndText(); // old
+	void setupSprite(); // old
 	void setupDoors();
 	void setupRoomArray();
 
@@ -84,17 +85,17 @@ private:
 	bool checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO);
 	int boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min, float t_max);
 
-	sf::Sprite m_doors[8];
-	sf::Texture m_doorsTexture;
+	sf::Sprite m_doors[8]; // array of doors
+	sf::Texture m_doorsTexture; // texture used by door sprites
 	sf::Font m_ArialBlackfont;	// font used by message
 	sf::Text m_welcomeMessage;	// text used for message on screen
 	sf::Texture m_logoTexture;	// texture used for sfml logo
 	sf::Sprite m_logoSprite;	// sprite used for sfml logo
-	sf::View m_camera;
-	sf::Vector2f m_defaultCentre;
-	sf::Vector2f m_offset;
-	sf::Vector2f m_boomPos;
-	sf::Vector2f m_playerSafePos; //Used for the upgrade station, position before Player collided
+	sf::View m_camera; // view object for window
+	sf::Vector2f m_defaultCentre; // center of default view in window
+	sf::Vector2f m_offset; // offset of camera used by bullet for mouse position
+	sf::Vector2f m_boomPos; // position of boom effect
+	// sf::Vector2f playerSafePos; //Used for the upgrade station, position before Player collided OLD
 
 	//StSplashScreen m_stSplashScreen{ *this }; // Screen for opening of game
 	//StMainMenu m_stMainMenu{ *this }; // Screen for main menu
@@ -107,14 +108,14 @@ private:
 	//StMedalDisplay m_stMedalDisplay{ *this }; // Open in Detective Office, continue gameplay
 	//StWinScreen m_stWinScreen{ *this }; // Gameplay ends, end data shown - restart cycle?
 
-	sf::Texture m_texMainMenu;
-	sf::Texture m_texGameplayPause;
-	sf::Texture m_texInvWeapons;
-	sf::Texture m_texInvMedals;
-	sf::Texture m_texInvMap;
-	sf::Texture m_texMedalDisplay;
-	sf::Texture m_texWinScreen;
-	sf::Texture m_texLoseScreen;
+	//sf::Texture m_texMainMenu; // 
+	//sf::Texture m_texGameplayPause;
+	//sf::Texture m_texInvWeapons;
+	//sf::Texture m_texInvMedals;
+	//sf::Texture m_texInvMap;
+	//sf::Texture m_texMedalDisplay;
+	//sf::Texture m_texWinScreen;
+	//sf::Texture m_texLoseScreen;
 
 	int m_boomFinish;
 	bool m_boomTrigger{ false }; //bool for when the shotgun 2 boom activates
@@ -132,8 +133,8 @@ private:
 	RoomGen m_roomsArray[MAX_ROW * MAX_COL];
 	sf::Vector2i roomPos{ 0, 0 }; // vector position of current room in array 
 	int canMoveRoom = 0; // temp timer to move through rooms array more smoothly
-	sf::Vector2f mousePos;
-	int m_frames{ 60 };
+	sf::Vector2f mousePos; // position of mouse on window
+	// int m_frames{ 60 }; // frame timer for weapons
 };
 
 #endif // !GAME_HPP

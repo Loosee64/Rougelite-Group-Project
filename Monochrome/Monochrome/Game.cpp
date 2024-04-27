@@ -40,12 +40,16 @@ Game::Game() :
 /// </summary>
 Game::~Game(){}
 
-
-
+#ifdef CAMERA_HPP
+/// <summary>
+/// unused, returns the current view
+/// </summary>
+/// <returns> camera used for m_window</returns>
 sf::View Game::getCamera()
 {
 	return m_camera;
 }
+#endif
 
 /// <summary>
 /// handle user and system events/ input
@@ -69,6 +73,10 @@ void Game::processEvents()
 	}
 }
 
+/// <summary>
+/// sets up the texture and sets the starting location for all doors
+/// doors 0, 1 - top wall, doors 2, 3 - bottom wall, doors 4, 5 - left wall, doors 6, 7 - right wall
+/// </summary>
 void Game::setupDoors()
 {
 	m_doorsTexture.loadFromFile("ASSETS\\IMAGES\\rooms\\closed_wall.png");
@@ -84,8 +92,8 @@ void Game::setupDoors()
 	m_doors[6].setRotation(90.f);
 	m_doors[7].setRotation(90.f);
 	
-	sf::Vector2f doorBounds = {m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width};
-	sf::Vector2f firstDoorPos = { SCREEN_WIDTH - doorBounds.x, SCREEN_HEIGHT + doorBounds.y };
+	sf::Vector2f doorBounds = {m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width}; // max size for doors
+	sf::Vector2f firstDoorPos = { SCREEN_WIDTH - doorBounds.x, SCREEN_HEIGHT + doorBounds.y }; // position of first door on wall (even index)
 	firstDoorPos /= 2.f;
 	m_doors[0].setPosition(firstDoorPos.x, 0.f);
 	m_doors[1].setPosition(firstDoorPos.x + SCREEN_WIDTH, 0.f);
@@ -95,7 +103,7 @@ void Game::setupDoors()
 	m_doors[5].setPosition(0.f, firstDoorPos.y + SCREEN_HEIGHT);
 	// m_doors[6].setOrigin(m_doors[6].getLocalBounds().width, 0.f);
 	// m_doors[7].setOrigin(m_doors[7].getLocalBounds().width, 0.f);
-	moveDoors();
+	moveDoors(); // setup doors 2, 3, 6, and 7
 }
 
 //void Game::renderWalls()
@@ -109,16 +117,17 @@ void Game::setupDoors()
 /// <param name="t_event">key press event</param>
 void Game::processKeys(sf::Event t_event)
 {
-	if (sf::Keyboard::Escape == t_event.key.code)
-	{
-		m_exitGame = true;
-	}
+	//if (sf::Keyboard::Escape == t_event.key.code)
+	//{
+	//	m_exitGame = true;
+	//}
 }
 
 /// <summary>
 /// Update the game world
+/// called by main
 /// </summary>
-/// <param name="t_deltaTime">time interval per frame</param>
+/// <param name="t_deltaTime"> time interval per frame </param>
 void Game::update(sf::Time t_deltaTime)
 {
 	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) //Temp input for debugging
@@ -157,6 +166,7 @@ void Game::update(sf::Time t_deltaTime)
  
 /// <summary>
 /// draw the frame and then switch buffers
+/// called from main
 /// </summary>
 void Game::render()
 {
@@ -180,6 +190,11 @@ void Game::render()
 	m_window.draw(bullet.getFlames());
 }
 
+/// <summary>
+/// load all the game content
+/// called from main
+/// </summary>
+/// <param name="t_loading"> sprite for loading screen (splash screen) </param>
 void Game::setupGame(sf::RectangleShape t_loading)
 {
 	m_camera.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -193,6 +208,11 @@ void Game::setupGame(sf::RectangleShape t_loading)
 	setupDoors();
 }
 
+/// <summary>
+/// returns reference to game window
+/// used by main to draw state screens after loading is complete
+/// </summary>
+/// <returns> reference to m_window </returns>
 sf::RenderWindow& Game::getGameWindow()
 {
 	return m_window;
@@ -253,6 +273,7 @@ void Game::setupSprite()
 
 /// <summary>
 /// setup the room array
+/// process door locations in each room
 /// </summary>
 void Game::setupRoomArray()
 {
@@ -387,22 +408,23 @@ void Game::setupRoomArray()
 }
 
 /// <summary>
-/// moves between randomly generated rooms
+/// moves the player between rooms
 /// </summary>
 void Game::moveRoom()
 {
 	canMoveRoom--; // decrement each frame
 	bool roomEmpty = false; // true if room player is attempting to move to isn't empty
 	sf::Vector2i attemptRoom = roomPos; // room player is trying to move to
-	const int curRoomIndex = { roomPos.y * MAX_COL + roomPos.x };
-	const sf::Vector2f roomBounds{ m_roomsArray[curRoomIndex].getSize() };
-	const sf::FloatRect playerBounds = detective.getHitBox();
+	const int curRoomIndex = { roomPos.y * MAX_COL + roomPos.x }; // index of current room
+	const sf::Vector2f roomBounds{ m_roomsArray[curRoomIndex].getSize() }; // size of current room
+	const sf::FloatRect playerBounds = detective.getHitBox(); // global bounds of player sprite
 
+	// check if room is wide or tall
 	if (playerBounds.left > SCREEN_WIDTH) {
-		attemptRoom.x++;
+		attemptRoom.x++; // in right half of wide room
 	}
 	if (playerBounds.top > SCREEN_HEIGHT) {
-		attemptRoom.y++;
+		attemptRoom.y++; // in bottom half of wide room
 	}
 	if (playerBounds.top < 10) {
 		attemptRoom.y--; // room above current
@@ -416,8 +438,12 @@ void Game::moveRoom()
 	else if (playerBounds.left + playerBounds.width > roomBounds.x - 10) {
 		attemptRoom.x++; // room to right of current
 	}
-	int attemptIndex = attemptRoom.y * MAX_COL + attemptRoom.x;
+	else {
+		attemptRoom = roomPos; // reset to top left if not entered door
+	}
+	int attemptIndex = attemptRoom.y * MAX_COL + attemptRoom.x; // index of desired room
 	roomEmpty = m_roomsArray[attemptIndex].getRoom() == RoomType::Null; // check if room isn't empty
+	// check if room is attached to another room
 	if (m_roomsArray[attemptIndex].getSourceRoom() != -1) {
 		attemptIndex = m_roomsArray[attemptIndex].getSourceRoom();
 		attemptRoom = { attemptIndex % MAX_COL, attemptIndex / MAX_ROW };
@@ -444,11 +470,15 @@ void Game::moveRoom()
 	//}
 }
 
+/// <summary>
+/// checks the size of the current room, and places doors on right wall and bottom wall appropriately
+/// called from setupDoors and moveRoom
+/// </summary>
 void Game::moveDoors()
 {
-	const sf::Vector2f curRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
-	const sf::Vector2f doorBounds = { m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width };
-	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT - doorBounds.y};
+	const sf::Vector2f curRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize(); // size of current room
+	const sf::Vector2f doorBounds = { m_doors[0].getGlobalBounds().width, m_doors[0].getGlobalBounds().width }; // max height and width of doors
+	sf::Vector2f firstDoorPos = { SCREEN_WIDTH + doorBounds.x, SCREEN_HEIGHT - doorBounds.y}; // position of first door on wall (read left to right, top to bottom)
 	firstDoorPos /= 2.f;
 
 	m_doors[2].setPosition(firstDoorPos.x, curRoomSize.y);
@@ -457,6 +487,12 @@ void Game::moveDoors()
 	m_doors[7].setPosition(curRoomSize.x, firstDoorPos.y + SCREEN_HEIGHT);
 }
 
+/// <summary>
+/// checks if player is colliding with enemies
+/// checks if enemies are colliding with bullets
+/// calls functions related to boom
+/// pushes player out of static room objects
+/// </summary>
 void Game::checkCollisions()
 {
 	if (blinker.getHitBox().intersects(detective.getHitBox())) {
@@ -475,17 +511,18 @@ void Game::checkCollisions()
 			m_boomPos = bullet.getPosition();
 		}
 	}
-	m_playerSafePos = detective.getPosition();
-	const int roomIndex = roomPos.y * MAX_COL + roomPos.x;
-	const int objInRoom = m_roomsArray[roomIndex].getNumObj();
+	sf::Vector2f playerSafePos = detective.getPosition(); // position of player before colliding with objects
+	const int roomIndex = roomPos.y * MAX_COL + roomPos.x; // indexed position of current room
+	const int objInRoom = m_roomsArray[roomIndex].getNumObj(); // number of objects in current room
 	if (objInRoom == 0)
 	{
 		return;
 	}
+	// checks if player is colliding with any objects
 	for (int i = 0; i < objInRoom; i++) {
 		if (detective.getHitBox().intersects(m_roomsArray[roomIndex].getRoomObj(i)))
 		{
-			detective.setPosition(m_playerSafePos);
+			detective.setPosition(playerSafePos);
 			//bullet.setWeaponsArray(upStation.getType());
 			//if (upStation.getType() == 3)
 			//{
@@ -496,81 +533,108 @@ void Game::checkCollisions()
 	}
 }
 
-
+/// <summary>
+/// moves player on window
+/// </summary>
 void Game::playerMovement()
 {
-	sf::Vector2f moveAmount{ 0.f, 0.f };
+	sf::Vector2f moveAmount{ 0.f, 0.f }; // amount player is moving
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 	{
-		moveAmount += detective.move(Direction::North);
+		moveAmount += detective.move(Direction::North); // move up
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 	{
-		moveAmount += detective.move(Direction::South);
+		moveAmount += detective.move(Direction::South); // move down
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
 	{
-		moveAmount += detective.move(Direction::West);
+		moveAmount += detective.move(Direction::West); // move left
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 	{
-		moveAmount += detective.move(Direction::East);
+		moveAmount += detective.move(Direction::East); // move right
 	}
-	moveAmount = normaliseMove(moveAmount, float(detective.getSpeed()));
-	const sf::Vector2f desiredPos(moveAmount + detective.getPosition());
-	const sf::Vector2f playerSize = { detective.getHitBox().width / 2.f, detective.getHitBox().height / 2.f };
+	moveAmount = normaliseMove(moveAmount, float(detective.getSpeed())); // normalises movement
+	const sf::Vector2f desiredPos(moveAmount + detective.getPosition()); // position player would land after move
+	const sf::Vector2f playerSize = { detective.getHitBox().width / 2.f, detective.getHitBox().height / 2.f }; // distance from player origin
+	// if player would move into left or right wall
 	if (!borderCheck(sf::Vector2f{ desiredPos.x, detective.getPosition().y }, playerSize)) {
-		moveAmount.x = 0.f;
+		moveAmount.x = 0.f; // set horizontal move to zero
 	}
+	// if player would move into top or bottom wall
 	if (!borderCheck(sf::Vector2f{detective.getPosition().x, desiredPos.y}, playerSize)) {
-		moveAmount.y = 0.f;
+		moveAmount.y = 0.f; // set vertical move to zero
 	}
 	detective.moveBy(moveAmount);
 }
 
+/// <summary>
+/// normalises movement to speed
+/// </summary>
+/// <param name="t_vector"> vector of movement </param>
+/// <param name="t_speed"> speed entity is moving </param>
+/// <returns> normalised vector </returns>
 sf::Vector2f Game::normaliseMove(sf::Vector2f t_vector, float t_speed)
 {
-	float normalise = 0.f;
+	float normalise = 0.f; // inverse of hypenthenuse of angle
 	normalise = t_speed / sqrtf((t_vector.x * t_vector.x) + (t_vector.y * t_vector.y));
+	// stops div0 errors
 	if (normalise < t_speed) {
-		t_vector = t_vector * normalise;
+		t_vector = t_vector * normalise; // multiply vector by normal
 	}
 	return t_vector;
 }
 
+/// <summary>
+/// checks if entity would enter a door or collide with a wall
+/// </summary>
+/// <param name="t_pos"> position of potential collision </param>
+/// <param name="t_distFromO"> global distance of position from entity edge </param>
+/// <returns> true if no collision would occurred, false otherwise </returns>
 bool Game::borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 {
-	if (checkDoors(t_pos, t_distFromO)) { return true; }
-	const sf::Vector2f distFromEdge{ t_distFromO.x + float(WALL_BUFFER), t_distFromO.y + float(WALL_BUFFER)};
-	const sf::Vector2f roomEdge{ m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize() };
+	if (checkDoors(t_pos, t_distFromO)) { return true; } // check if entity would enter door
+	const sf::Vector2f distFromEdge{ t_distFromO.x + float(WALL_BUFFER), t_distFromO.y + float(WALL_BUFFER)}; // distance of entity origin from wall
+	const sf::Vector2f roomEdge{ m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize() }; // edge of current room
 
+	// if player would enter right wall
 	if (t_pos.x > roomEdge.x - distFromEdge.x)
 	{
 		return false;
 	}
+	// left wall
 	if (t_pos.x <= distFromEdge.x)
 	{
 		return false;
 	}
+	// bottom wall
 	if (t_pos.y > roomEdge.y - distFromEdge.y)
 	{
 		return false;
 	}
+	// top wall
 	if (t_pos.y <= distFromEdge.y)
 	{
 		return false;
 	}
-	return true;
+	return true; // return true if no collisions occurred
 }
 
+/// <summary>
+/// checks if entity would move into an empty door
+/// called for player boundary checking
+/// </summary>
+/// <param name="t_pos"> position of potential entry </param>
+/// <param name="t_distFromO"> global distance for entity origin </param>
+/// <returns> true if entity entered empty door </returns>
 bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 {
-	const int doorPos = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getDoorPositions();
-	sf::FloatRect doorBounds;
-	sf::Vector2f spriteEdge;
+	const int doorPos = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getDoorPositions(); // prime representation of doors in room
+	sf::FloatRect doorBounds; // boundary of door
+	sf::Vector2f spriteEdge; // edge of sprite
 
-	spriteEdge = { t_pos.x, t_pos.y - t_distFromO.y };
-	
+	spriteEdge = { t_pos.x, t_pos.y - t_distFromO.y }; // top of sprite
 	// top > left
 	if (doorPos % 2 == 0)
 	{
@@ -583,7 +647,7 @@ bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 		doorBounds = m_doors[1].getGlobalBounds();
 		if (doorBounds.contains(spriteEdge)) return true;
 	}
-	spriteEdge = { t_pos.x, t_pos.y + t_distFromO.y };
+	spriteEdge = { t_pos.x, t_pos.y + t_distFromO.y }; // bottom of sprite
 	// bottom > left
 	if (doorPos % 5 == 0)
 	{
@@ -596,7 +660,7 @@ bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 		doorBounds = m_doors[3].getGlobalBounds();
 		if (doorBounds.contains(spriteEdge)) return true;
 	}
-	spriteEdge = { t_pos.x - t_distFromO.x, t_pos.y };
+	spriteEdge = { t_pos.x - t_distFromO.x, t_pos.y }; // left of sprite
 	// left > top
 	if (doorPos % 11 == 0)
 	{
@@ -609,7 +673,7 @@ bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 		doorBounds = m_doors[5].getGlobalBounds();
 		if (doorBounds.contains(spriteEdge)) return true;
 	}
-	spriteEdge = { t_pos.x + t_distFromO.x, t_pos.y };
+	spriteEdge = { t_pos.x + t_distFromO.x, t_pos.y }; // right of sprite
 	// right > top
 	if (doorPos % 17 == 0)
 	{
@@ -622,18 +686,26 @@ bool Game::checkDoors(sf::Vector2f t_pos, sf::Vector2f t_distFromO)
 		doorBounds = m_doors[7].getGlobalBounds();
 		if (doorBounds.contains(spriteEdge)) return true;
 	}
-	return false;
+	return false; // if entity hasn't entered a door or door isn't empty
 }
 
+/// <summary>
+/// renders and updates the effect of explosion when hitting empty with upgraded shotgun
+/// </summary>
+/// <param name="t_target"> position of effect origin </param>
+/// <param name="t_body"> boom effect (yellow circle) </param>
+/// <param name="t_min"> minimum size of effect </param>
+/// <param name="t_max"> maximum size of effect </param>
+/// <returns> 0 if boom is at max size, 1 otherwise </returns>
 int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min, float t_max)
 {
-	float radius = t_body.getRadius();
-	t_body.setOrigin(radius / 2.f, radius / 2.f);
+	float radius = t_body.getRadius(); // radius of boom
+	t_body.setOrigin(radius / 2.f, radius / 2.f); // set origin
 
-	t_body.setPosition(t_target);
+	t_body.setPosition(t_target); 
 	if (radius < t_max && !m_maxBoomReached)
 	{
-		t_body.setRadius(radius+= 5);
+		radius += 5; // increase radius
 	}
 	if (radius >= t_max)
 	{
@@ -641,8 +713,9 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min,
 	}
 	if (radius > t_min && m_maxBoomReached)
 	{
-		t_body.setRadius(radius-=2);
+		radius -= 2; // reduce radius
 	}
+	t_body.setRadius(radius);
 	bullet.setBoom(t_body);
 	if (radius < t_min)
 	{
@@ -655,6 +728,9 @@ int Game::boomEffect(sf::Vector2f t_target, sf::CircleShape t_body, float t_min,
 	}
 }
 
+/// <summary>
+/// checks door locations in current room and draws them to the screen if present
+/// </summary>
 void Game::renderDoors()
 {
 	const int doorPlace = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getDoorPositions();
@@ -668,13 +744,17 @@ void Game::renderDoors()
 	if (doorPlace % 19 != 0) { m_window.draw(m_doors[7]); }
 }
 
+/// <summary>
+/// checks the boundaries of the view and sets its centre to the players
+/// </summary>
+/// <param name="t_playerPos"></param>
 void Game::updateCamera(sf::Vector2f t_playerPos)
 {
-	sf::Vector2f camCenter = t_playerPos;
-	const sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize();
-	const sf::Vector2f camMidPoint = m_camera.getSize() / 2.f;
+	sf::Vector2f camCenter = t_playerPos; // set the camera position
+	const sf::Vector2f currentRoomSize = m_roomsArray[roomPos.y * MAX_COL + roomPos.x].getSize(); // size of current room
+	// const sf::Vector2f camMidPoint = m_camera.getSize() / 2.f; // OLD, distance from camera to edge of camera 
+	// std::cout << camCenter.y + camMidPoint.y << std::endl; // temp
 
-	std::cout << camCenter.y + camMidPoint.y << std::endl;
 	if (camCenter.x < SCREEN_WIDTH / 2.f)
 	{
 		camCenter.x = SCREEN_WIDTH / 2.f;

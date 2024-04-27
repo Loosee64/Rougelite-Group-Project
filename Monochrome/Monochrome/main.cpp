@@ -85,7 +85,7 @@ void update(sf::Time t_deltaTime)
 		updateSplashScreen();
 		break;
 	case GameState::MainMenu:
-		updateMainMenu();
+		updateMainMenu(game.getGameWindow());
 		break;
 	case GameState::Gameplay:
 		updateGameplay();
@@ -155,6 +155,8 @@ void render()
 	else if (currentState == GameState::LoseScreen) {
 		rectShapeBG.setTexture(&texLoseScreen);
 	}
+	game.getGameWindow().draw(rectShapeBG);
+	game.getGameWindow().display();
 	// renderStates(m_window); // Drawing State visuals  - usually hud and non-gameplay stuff
 }
 
