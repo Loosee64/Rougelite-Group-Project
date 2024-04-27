@@ -10,6 +10,9 @@
 #include <SFML/Graphics.hpp>
 #include "Globals.h"
 
+/// <summary>
+/// Parent class for game Enemies
+/// </summary>
 class Enemy
 {
 public:

@@ -10,6 +10,11 @@ RoomGen::RoomGen() {
     
 }
 
+/// <summary>
+/// Initialise room, load textures from file into array. Wipe current room and 
+/// generate new room with 1/3 chance of being empty. Assign room sprite and
+/// scale.
+/// </summary>
 void RoomGen::setupRoom()
 {
     setupTextures();
@@ -24,7 +29,7 @@ void RoomGen::setupRoom()
 /// <param name="t_empty"> true if room can be empty, false other</param>
 void RoomGen::generateNew(bool t_empty)
 {
-    deleteRoom();
+    deleteRoom(); // Reset room variables
     int num = rand() % 2;
     if (t_empty && num == 2) return; // 1/3 chance of being empty 
 
@@ -76,8 +81,8 @@ void RoomGen::generateNew(bool t_empty)
         roomType = RoomType::Hall; // standard room
         break;
     }
-    randomiseEnemies();
-    setRoomTexture();
+    randomiseEnemies(); // Procedurally assign enemies to rooms.
+    setRoomTexture(); // Assign suitable texture to room.
 }
 
 /// <summary>
@@ -104,10 +109,13 @@ void RoomGen::generateNew(RoomType t_type) {
         isTall = true;
         roomSize = { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2 };
     }
-    randomiseEnemies();
-    setRoomTexture();
+    randomiseEnemies(); // Procedurally assign enemies to rooms.
+    setRoomTexture(); // Assign suitable texture to room.
 }
 
+/// <summary>
+/// Wipe all variables for current room
+/// </summary>
 void RoomGen::deleteRoom()
 {
     roomSize = {SCREEN_WIDTH, SCREEN_HEIGHT};
@@ -121,6 +129,9 @@ void RoomGen::deleteRoom()
     roomType = RoomType::Null;
 }
 
+/// <summary>
+/// 
+/// </summary>
 void RoomGen::update()
 {
     if (roomType == RoomType::Safe)
@@ -133,6 +144,9 @@ void RoomGen::update()
     }
 }
 
+/// <summary>
+/// 
+/// </summary>
 void RoomGen::enter()
 {
     if (!roomCleared) {
@@ -149,18 +163,33 @@ RoomType RoomGen::getRoom()
     return roomType;
 }
 
+/// <summary>
+/// Returns sprite for room for drawing
+/// Called from Game.cpp in render()
+/// </summary>
+/// <returns>sf::Sprite</returns>
 sf::Sprite& RoomGen::getSprite()
 {
     return roomSprite;
 }
 
-
+/// <summary>
+/// Gets size of room as Vector 2 float.
+/// Called from Game.cpp in moveRoom(), moveDoors(), borderCheck(), updateCamera()
+/// </summary>
+/// <returns>sf::Vector2f</returns>
 sf::Vector2f RoomGen::getSize()
 {
     const sf::Vector2f size{ float(roomSize.x), float(roomSize.y) };
     return size;
 }
 
+/// <summary>
+/// Get indexed object from room.
+/// Called from Game.cpp towards the end of checkCollisions
+/// </summary>
+/// <param name="t_index">Room index of sought item</param>
+/// <returns>Returns a null FloatRect if not found, returns relevant FloatRect if found</returns>
 sf::FloatRect RoomGen::getRoomObj(int t_index)
 {
     if (t_index < 0 || t_index > numObjects) {
@@ -169,11 +198,20 @@ sf::FloatRect RoomGen::getRoomObj(int t_index)
     return roomObjects[t_index];
 }
 
+/// <summary>
+/// Gets the amount of objects per room. Usually used by detective room and collision.
+/// </summary>
+/// <returns>Number of objects</returns>
 int RoomGen::getNumObj()
 {
     return numObjects;
 }
 
+/// <summary>
+/// Handles loop controller for rendering
+/// </summary>
+/// <param name="t_enemyType">Type of enemies in room</param>
+/// <returns>Number of enemies</returns>
 int RoomGen::getNumEnemy(int t_enemyType)
 {
     if (t_enemyType == 0) return numBlinker;
@@ -182,21 +220,31 @@ int RoomGen::getNumEnemy(int t_enemyType)
     return 0;
 }
 
+/// <summary>
+/// Determines if current room is empty type.
+/// If this is not an indexed room, don't worry about it.
+/// Called multiple times in Game.cpp: setupRoomArray(), 
+/// </summary>
+/// <returns>Whether room is empty or is detached</returns>
 bool RoomGen::isEmpty()
 {
     if (roomType == RoomType::Null)
     {
         return true;
     }
-    if (sourceRoom == -1) {
+    if (sourceRoom == -1) { // This means the room is not attached to another room.
         return false;
     }
     return true;
 }
 
+/// <summary>
+/// Uses consecutive primes to store 8 bools in one, determines if doors are true.
+/// Called in Game.cpp, setupRoomArray
+/// </summary>
+/// <param name="doorIndex"></param>
 void RoomGen::setDoorTrue(int doorIndex)
 {
-    doors[doorIndex] = true;
     if (doorIndex == 0) {
         doorsPrimeExpression *= 2; // top wall, left door
     }
@@ -228,6 +276,11 @@ void RoomGen::setDoorTrue(int doorIndex)
     }
 }
 
+/// <summary>
+/// Returns door prime information
+/// Called in Game.cpp, setupRoomArray(), checkDoors(), renderDoors()
+/// </summary>
+/// <returns>prime</returns>
 int RoomGen::getDoorPositions()
 {
     return doorsPrimeExpression;
@@ -239,7 +292,7 @@ int RoomGen::getDoorPositions()
 /// <param name="t_sourceRoom">top-leftmost room segment</param>
 void RoomGen::setConjoined(int t_sourceRoom)
 {
-    deleteRoom();
+    deleteRoom(); // Wipes current room variables
     sourceRoom = t_sourceRoom;
 }
 
@@ -253,7 +306,11 @@ int RoomGen::getSourceRoom()
     return sourceRoom;
 }
 
-void RoomGen::setupTextures()
+/// <summary>
+/// Loads textures for room into room array
+/// Called in RoomGen::setupTextures()
+/// </summary>
+void RoomGen::setupRoom()
 {
     // textures[0] null room, no texture
     textures[1].loadFromFile("ASSETS\\IMAGES\\rooms\\detective_room.png");
@@ -266,6 +323,10 @@ void RoomGen::setupTextures()
     textures[8].loadFromFile("ASSETS\\IMAGES\\rooms\\upgrade_room.png");
 }
 
+/// <summary>
+/// Assigns loaded texture to room dependant on room type
+/// Called in RoomGen - generateNew (both versions)
+/// </summary>
 void RoomGen::setRoomTexture()
 {
     switch (roomType)
@@ -304,6 +365,9 @@ void RoomGen::setRoomTexture()
     roomSprite.setTexture(roomTexture);
 }
 
+/// <summary>
+/// Depending on room type and random roll, assign different enemies to specific rooms.
+/// </summary>
 void RoomGen::randomiseEnemies()
 {
     int num = 0;
@@ -382,6 +446,9 @@ void RoomGen::randomiseEnemies()
     }
 }
 
+/// <summary>
+/// 
+/// </summary>
 void RoomGen::spawnEnemies()
 {
     for (int i = 0; i < numBlinker; i++) {
@@ -389,6 +456,9 @@ void RoomGen::spawnEnemies()
     }
 }
 
+/// <summary>
+/// 
+/// </summary>
 void RoomGen::updateEnemies()
 {
 

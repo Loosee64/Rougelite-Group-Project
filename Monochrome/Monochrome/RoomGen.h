@@ -49,12 +49,12 @@ private:
 	sf::Texture textures[9]; // room textures, stored in the order of RoomType enum class
 	sf::Vector2i roomSize = { SCREEN_WIDTH, SCREEN_HEIGHT };
 	sf::FloatRect roomObjects[5];
-	bool doors[8] = {false, false, false, false, false, false, false, false}; // true if door
+	
 	bool isWide = false;
 	bool isTall = false;
 	int doorsPrimeExpression = 1;
 	int numDoors = 4;
-	int numObjects = 0;
+	int numObjects = 0; // Number of objects in a room.
 	bool roomCleared = false;
 	RoomType roomType = RoomType::Null;
 

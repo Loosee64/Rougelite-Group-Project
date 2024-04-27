@@ -1,11 +1,18 @@
 #include "Eyeris.h"
 
+/// <summary>
+/// Inherits from enemy. Very slow turret enemy constructor.
+/// Load texture and call respawn from parent function.
+/// </summary>
 Eyeris::Eyeris()
 {
 	m_texture.loadFromFile("ASSETS/IMAGES/Eye.png");
 	respawn();
 }
 
+/// <summary>
+/// Standard Eyeris behavior.
+/// </summary>
 void Eyeris::update()
 {
 	move();
@@ -13,10 +20,16 @@ void Eyeris::update()
 	beam();
 }
 
+/// <summary>
+/// Characteristic slow Eyeris movement.
+/// </summary>
 void Eyeris::move()
 {
 }
 
+/// <summary>
+/// Play relevant Eyeris animations
+/// </summary>
 void Eyeris::animate()
 {
 }

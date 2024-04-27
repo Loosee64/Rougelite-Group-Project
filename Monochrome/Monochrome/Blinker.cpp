@@ -1,6 +1,9 @@
 #include "Blinker.h"
 
-
+/// <summary>
+/// Inherits from Enemy. Teleports around room, aggros on damage from player.
+/// Load & set texture, origin, scale. Set default position and health.
+/// </summary>
 Blinker::Blinker()
 {
 	m_texture.loadFromFile("ASSETS/IMAGES/Blinker.png");

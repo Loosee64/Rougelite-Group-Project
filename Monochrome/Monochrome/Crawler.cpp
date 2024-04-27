@@ -1,5 +1,9 @@
 #include "Crawler.h"
 
+/// <summary>
+/// Inherits from Enemy, crawls on ground towards player, melees when in range.
+/// Load & set texture, origin and scale, call respawn.
+/// </summary>
 Crawler::Crawler()
 {
 	m_texture.loadFromFile("ASSETS/IMAGES/Crawler.png");
@@ -9,16 +13,25 @@ Crawler::Crawler()
 	respawn();
 }
 
+/// <summary>
+/// Standard Crawler behavior
+/// </summary>
 void Crawler::update()
 {
 	move();
 	animate();
 }
 
+/// <summary>
+/// Crawler moves towards player
+/// </summary>
 void Crawler::move()
 {
 }
 
+/// <summary>
+/// Play relevant Crawler animations
+/// </summary>
 void Crawler::animate()
 {
 }
