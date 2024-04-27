@@ -452,8 +452,7 @@ void Game::moveRoom()
 		roomEmpty = false;
 	}
 
-	if (attemptIndex == curRoomIndex)
-	{
+	if (attemptIndex == curRoomIndex) {
 		roomEmpty = true;
 	}
 	// check if player can move into the room
