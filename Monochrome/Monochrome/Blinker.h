@@ -11,6 +11,7 @@ class Blinker : public Enemy
 public:
 	Blinker();
 	void update();
+	void move();
 
 private:
 	// private member variables
@@ -21,7 +22,9 @@ private:
 	
 	// private member functions
 	void animate();
-	void move();
+	void animateSprite();
+	void animateTransform();
+	
 	void movePassive();
 	void moveBy(sf::Vector2f t_moveV);
 };

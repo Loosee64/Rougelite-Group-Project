@@ -7,5 +7,14 @@
 #include "Enemy.h"
 class Giant : public Enemy
 {
+public:
+	Giant();
+	void update();
+	void move();
+
+private:
+	void animate();
+	void animateSprite();
+	void animateTransform();
 };
 

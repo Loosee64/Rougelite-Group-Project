@@ -11,7 +11,7 @@ class Eyeris : public Enemy
 	Eyeris();
 	void update();
 	void move();
-	void animate();
+	
 	void beam();
 	sf::Vector2f facing;
 	int count = 0;
@@ -19,6 +19,9 @@ class Eyeris : public Enemy
 public:
 	void fire();
 	void turnTo(sf::Vector2f t_coords);
+	void animate();
+	void animateSprite();
+	void animateTransform();
 
 };
 

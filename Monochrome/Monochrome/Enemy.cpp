@@ -21,6 +21,11 @@ sf::FloatRect Enemy::getHitBox()
     return bounds;
 }
 
+sf::Vector2f Enemy::getPosition()
+{
+    return m_location;
+}
+
 /// <summary>
 /// Checks if player bullet has hit the enemy body
 /// Called from blinker / child enemy objects.

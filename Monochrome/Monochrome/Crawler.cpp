@@ -34,4 +34,6 @@ void Crawler::move()
 /// </summary>
 void Crawler::animate()
 {
+	animateSprite();
+	animateTransform();
 }

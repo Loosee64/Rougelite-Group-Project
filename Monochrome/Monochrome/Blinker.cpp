@@ -24,6 +24,16 @@ void Blinker::update()
 
 void Blinker::animate()
 {
+	animateSprite();
+	animateTransform();
+}
+
+void Blinker::animateSprite()
+{
+}
+
+void Blinker::animateTransform()
+{
 	m_idling++;
 	if (m_idling > 30)
 	{

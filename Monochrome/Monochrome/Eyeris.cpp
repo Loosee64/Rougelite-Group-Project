@@ -32,6 +32,8 @@ void Eyeris::move()
 /// </summary>
 void Eyeris::animate()
 {
+	animateSprite();
+	animateTransform();
 }
 
 void Eyeris::beam()

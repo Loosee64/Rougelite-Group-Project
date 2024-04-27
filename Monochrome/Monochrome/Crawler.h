@@ -20,5 +20,7 @@ private:
 
 	// private member functions
 	void animate();
+	void animateSprite();
+	void animateTransform();
 };
 
