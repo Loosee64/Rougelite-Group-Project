@@ -45,7 +45,6 @@ public:
 	void setAlive();
 
 	void regenHealth();
-	void playerHealth();
 
 	void shootingDamage(Weapon t_weapon);
 	int getHealth();
