@@ -140,7 +140,7 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_startPos)
 		m_orb.setPosition(m_location);
 	}
 
-	boundaryCheck();
+	// boundaryCheck();
 }
 
 /// <summary>
@@ -165,18 +165,19 @@ void Bullet::swapWeapon(int t_index)
 /// <summary>
 /// Resets the bullet if it exits the screen.
 /// Called in Bullet::fire()
+/// OLD
 /// </summary>
-void Bullet::boundaryCheck()
-{
-	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
-	{
-		reset();
-	}
-	if (m_location.y > SCREEN_HEIGHT + 232 || m_location.y < 0)
-	{
-		reset();
-	}
-}
+//void Bullet::boundaryCheck()
+//{
+//	if (m_location.x > SCREEN_WIDTH + 267 || m_location.x < 0)
+//	{
+//		reset();
+//	}
+//	if (m_location.y > SCREEN_HEIGHT + 232 || m_location.y < 0)
+//	{
+//		reset();
+//	}
+//}
 
 /// <summary>
 /// Resets the bullet to a default position.

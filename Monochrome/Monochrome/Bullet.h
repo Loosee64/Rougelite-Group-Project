@@ -61,7 +61,7 @@ public:
 	bool readyToFire();
 	void swapWeapon(int t_index);
 	
-	void boundaryCheck();
+	// void boundaryCheck(); // OLD
 	void reset();
 	bool activeCheck() { return m_active; }
 	int getFrames() { return m_frames; }
