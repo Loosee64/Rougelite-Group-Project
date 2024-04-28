@@ -57,7 +57,7 @@ private:
 
 	int crawlerDeathFrames = 0;
 	float crawlerDeathFramesCounter = 0.0f;
-	float crawlerDeathFramesIncrement = 0.3;
+	float crawlerDeathFramesIncrement = 0.3f;
 
 	// private member functions
 	void animate();

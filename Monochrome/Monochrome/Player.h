@@ -62,7 +62,7 @@ class Player
 
 	int playerDeathFrames = 0;
 	float playerDeathFramesCounter = 0.0f;
-	float playerDeathFramesIncrement = 0.3;
+	float playerDeathFramesIncrement = 0.3f;
 
 public:
 	Player();

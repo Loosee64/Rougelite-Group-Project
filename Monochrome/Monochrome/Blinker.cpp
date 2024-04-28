@@ -11,32 +11,34 @@
 /// </summary>
 Blinker::Blinker()
 {
-	m_texture.loadFromFile("ASSETS/IMAGES/Blinker.png");
-	m_sprite.setTexture(m_texture);
-	m_sprite.setOrigin(0.f, m_sprite.getGlobalBounds().height);
+	setUpTexture();
+	m_sprite.setOrigin(0.f, m_sprite.getLocalBounds().height);
 	m_sprite.scale(2.f, 2.f);
-	m_sprite.setPosition(m_location);
 	health = 2;
 	max_health = 2;
 	m_teleport = false;
-	respawn();
+	o_bullet.newWeapon(Weapon::Orb);
 }
 
 void Blinker::update()
 {
-	setUpTexture();
 	animate();
 	move();
 }
 
 void Blinker::moveAggro()
 {
-
+	shoot();
 }
 
 void Blinker::shoot()
 {
-
+	o_bullet.update();
+	if (o_bullet.getFrames() > 20) {
+		o_bullet.prepareFire(playerPos, m_location);
+		o_bullet.setFramesZero();
+	}
+	o_bullet.fire(playerPos, m_location);
 }
 
 void Blinker::animate()
@@ -68,7 +70,6 @@ void Blinker::animateSprite()
 	blinkerTeleportFramesCounter += blinkerTeleportFramesIncrement;
 	frameTeleport = static_cast<int>(blinkerTeleportFramesCounter);
 
-
 	if (m_passive && m_direction == Direction::South)
 	{
 		m_textureRectSize = { 32,32 };
@@ -87,7 +88,7 @@ void Blinker::animateSprite()
 
 		if (frameIdle != blinkerIdleFrames)
 		{
-			frameIdle = blinkerIdleFrames;
+			blinkerIdleFrames = frameIdle;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_blinkerIdleFront);
 		}
@@ -101,7 +102,7 @@ void Blinker::animateSprite()
 			frameIdle = blinkerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_blinkerIdleSide);
-			m_sprite.scale(-1, 1);
+			m_sprite.scale(-1.f, 1.f);
 		}
 	}
 	else if (m_passive && m_direction == Direction::West)
@@ -282,6 +283,9 @@ void Blinker::move()
 {
 	if (m_passive) {
 		movePassive();
+	}
+	else {
+		moveAggro();
 	}
 }
 

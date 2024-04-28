@@ -5,6 +5,10 @@
 /// </summary>
 #include "Giant.h"
 
+Giant::Giant()
+{
+}
+
 void Giant::update()
 {
 	animate();

@@ -65,7 +65,7 @@ private:
 
 	int blinkerDeathFrames = 0;
 	float blinkerDeathFramesCounter = 0.0f;
-	float blinkerDeathFramesIncrement = 0.3;
+	float blinkerDeathFramesIncrement = 0.3f;
 	
 	// private member functions
 	void animate();

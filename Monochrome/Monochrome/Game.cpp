@@ -157,10 +157,7 @@ void Game::update(sf::Time t_deltaTime)
 	if (m_boomFinish == 1) {
 		m_boomFinish = boomEffect(m_boomPos, bullet.getBoom(), 1, 100);
 	}
-	blinker.update();
-	crawler.update();
-
-	blinker.checkBounds(bullet.getHitBox());
+	updateEnemies();
 
 	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(m_window)) + m_offset;
 	//std::cout << mousePos.x << std::endl;
@@ -187,11 +184,12 @@ void Game::render()
 	m_window.draw(m_roomsArray[source].getSprite());
 	renderDoors();
 	updateCamera(detective.getPosition());
+	renderEnemies();
 	m_window.draw(bullet.getBoom());
 	// m_window.draw(upStation.getBody());
 	m_window.draw(detective.getSprite());
 	m_window.draw(bullet.getSprite());
-	m_window.draw(blinker.getBody());
+	
 	m_window.draw(bullet.getFlames());
 }
 
@@ -465,6 +463,7 @@ void Game::moveRoom()
 		roomPos = attemptRoom; // set vector position to desired position
 		moveDoors();
 		screenWrap(roomPos, lastRoom);
+		spawnEnemies();
 		canMoveRoom = 20; // 20 frames	
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::E)) {
@@ -506,24 +505,65 @@ void Game::moveDoors()
 /// </summary>
 void Game::checkCollisions()
 {
-	if (blinker.getHitBox().intersects(detective.getHitBox())) {
-		detective.damage();
-	}
-	if (bullet.getHitBox().intersects(blinker.getHitBox())) {
-		if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
-		{
-			bullet.setInactive();
-			bullet.renderBoom(true);
+	const int roomIndex = roomPos.y * MAX_COL + roomPos.x;
+	const sf::FloatRect playerHitBox = detective.getHitBox();
+	const sf::FloatRect bulletHurtBox = bullet.getHitBox();
+	const int blinkersInRoom = m_roomsArray[roomIndex].getNumEnemy(0);
+	const int crawlersInRoom = m_roomsArray[roomIndex].getNumEnemy(1);
+	const int eyerisInRoom = m_roomsArray[roomIndex].getNumEnemy(2);
+	for (int i = 0; i < blinkersInRoom; i++) {
+		if (blinkers[i].getHitBox().intersects(playerHitBox)) {
+			detective.damage();
 		}
-		std::cout << "Blinker hit\n";
-		if (bullet.getWeapon() == Weapon::Shotgun2)
-		{
-			m_boomFinish = 1;
-			m_boomPos = bullet.getPosition();
+		if (blinkers[i].checkBounds(bulletHurtBox)) {
+			if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
+			{
+				bullet.setInactive();
+				bullet.renderBoom(true);
+			}
+			if (bullet.getWeapon() == Weapon::Shotgun2)
+			{
+				m_boomFinish = 1;
+				m_boomPos = bullet.getPosition();
+			}
 		}
 	}
+	for (int i = 0; i < crawlersInRoom; i++) {
+		if (crawlers[i].getHitBox().intersects(playerHitBox)) {
+			detective.damage();
+		}
+		if (crawlers[i].checkBounds(bulletHurtBox)) {
+			if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
+			{
+				bullet.setInactive();
+				bullet.renderBoom(true);
+			}
+			if (bullet.getWeapon() == Weapon::Shotgun2)
+			{
+				m_boomFinish = 1;
+				m_boomPos = bullet.getPosition();
+			}
+		}
+	}
+	for (int i = 0; i < eyerisInRoom; i++) {
+		if (eyes[i].getHitBox().intersects(playerHitBox)) {
+			detective.damage();
+		}
+		if (eyes[i].checkBounds(bulletHurtBox)) {
+			if (bullet.getWeapon() != Weapon::Revolver2 && bullet.getWeapon() != Weapon::Pipe && bullet.getWeapon() != Weapon::Pipe2)
+			{
+				bullet.setInactive();
+				bullet.renderBoom(true);
+			}
+			if (bullet.getWeapon() == Weapon::Shotgun2)
+			{
+				m_boomFinish = 1;
+				m_boomPos = bullet.getPosition();
+			}
+		}
+	}
+
 	sf::Vector2f playerSafePos = detective.getPosition(); // position of player before colliding with objects
-	const int roomIndex = roomPos.y * MAX_COL + roomPos.x; // indexed position of current room
 	const int objInRoom = m_roomsArray[roomIndex].getNumObj(); // number of objects in current room
 	if (objInRoom == 0)
 	{
@@ -862,6 +902,63 @@ void Game::updateCamera(sf::Vector2f t_playerPos)
 	//std::cout << m_camera.getCenter().x << std::endl;
 
 	m_window.setView(m_camera);
+}
+
+void Game::updateEnemies()
+{
+	const int roomIndex = roomPos.y * MAX_COL + roomPos.x;
+	const sf::Vector2f playerPos = detective.getPosition();
+	const int blinkersInRoom = m_roomsArray[roomIndex].getNumEnemy(0);
+	const int crawlersInRoom = m_roomsArray[roomIndex].getNumEnemy(1);
+	const int eyerisInRoom = m_roomsArray[roomIndex].getNumEnemy(2);
+	for (int i = 0; i < blinkersInRoom; i++){
+		blinkers[i].setPlayerPos(playerPos);
+		blinkers[i].update();
+	}
+	for (int i = 0; i < crawlersInRoom; i++) {
+		crawlers[i].setPlayerPos(playerPos);
+		crawlers[i].update();
+	}
+	for (int i = 0; i < eyerisInRoom; i++) {
+		eyes[i].setPlayerPos(playerPos);
+		eyes[i].update();
+	}
+}
+
+void Game::renderEnemies()
+{
+	const int roomIndex = roomPos.y * MAX_COL + roomPos.x;
+	const int blinkersInRoom = m_roomsArray[roomIndex].getNumEnemy(0);
+	const int crawlersInRoom = m_roomsArray[roomIndex].getNumEnemy(1);
+	const int eyerisInRoom = m_roomsArray[roomIndex].getNumEnemy(2);
+	for (int i = 0; i < blinkersInRoom; i++){
+		m_window.draw(blinkers[i].getBullet());
+		m_window.draw(blinkers[i].getBody());
+	}
+	for (int i = 0; i < crawlersInRoom; i++) {
+		m_window.draw(crawlers[i].getBody());
+	}
+	for (int i = 0; i < eyerisInRoom; i++) {
+		m_window.draw(eyes[i].getBullet());
+		m_window.draw(eyes[i].getBody());
+	}
+}
+
+void Game::spawnEnemies()
+{
+	const int roomIndex = roomPos.y * MAX_COL + roomPos.x;
+	const int blinkersInRoom = m_roomsArray[roomIndex].getNumEnemy(0);
+	const int crawlersInRoom = m_roomsArray[roomIndex].getNumEnemy(1);
+	const int eyerisInRoom = m_roomsArray[roomIndex].getNumEnemy(2);
+	for (int i = 0; i < blinkersInRoom; i++) {
+		blinkers[i].respawn();
+	}
+	for (int i = 0; i < crawlersInRoom; i++) {
+		crawlers[i].respawn();
+	}
+	for (int i = 0; i < eyerisInRoom; i++) {
+		eyes[i].respawn();
+	}
 }
 
 #ifdef STATES_HPP

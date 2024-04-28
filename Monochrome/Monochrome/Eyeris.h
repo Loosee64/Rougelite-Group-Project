@@ -6,6 +6,7 @@
 /// </summary>
 #pragma once
 #include "Enemy.h"
+#include "Bullet.h"
 
 class Eyeris : public Enemy
 {
@@ -13,8 +14,8 @@ public:
 	Eyeris();
 	void update();
 	void move();
-	void fire();
-	void turnTo(sf::Vector2f t_coords);
+	sf::Sprite getBullet() { return o_bullet.getOrb(); }
+	sf::FloatRect getHurtBox() { return o_bullet.getOrbBox(); }
 	
 private:
 	// private member variables
@@ -22,6 +23,8 @@ private:
 	int count = 0;
 
 	// Cialan variables
+
+	Bullet o_bullet;
 
 	// Kacie variables
 
@@ -37,6 +40,8 @@ private:
 	void animateSprite();
 	void animateTransform();
 	void beam();
+	void fire();
+	void turnTo(sf::Vector2f t_coords);
 
 };
 
