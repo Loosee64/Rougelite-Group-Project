@@ -1,6 +1,7 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
 /// @author Cialan Patterson (C00297034)
+/// @author Kacie Franklin (C00299407)
 /// @date April 2024
 /// </summary>
 #pragma once
@@ -38,6 +39,16 @@ class Bullet
 
 	Weapon currentWeapon = weapons[0];  //Current weapon equiped
 	Weapon weapons[3] = {Weapon::Shotgun2}; //Array of weapons unlocked
+
+	//Kacie's variables
+	void setUpWeaponTextures();
+	sf::Texture m_bulletTexture;
+	sf::Texture m_revolverTexture;
+	sf::Texture m_shotgunTexture;
+	sf::Texture m_pipeTexture;
+	sf::Texture m_revolverUpgradeTexture;
+	sf::Texture m_shotgunUpgradeTexture;
+	sf::Texture m_pipeUpgradeTexture;
 
 public:
 	Bullet();

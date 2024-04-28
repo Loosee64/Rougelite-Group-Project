@@ -1,6 +1,7 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
 /// @author Cialan Patterson (C00297034)
+/// @author Kacie Franklin (C00299407)
 /// @date April 2024
 /// </summary>
 
@@ -9,12 +10,234 @@
 #include <iostream>
 
 /// <summary>
+/// loads player textures for animations
+/// </summary>
+void Player::setUpTextures()
+{
+	if (!m_playerDeathBack.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveDeathBack.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerDeathBack.setRepeated(true);
+
+	if (!m_playerDeathFront.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveDeathFront.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerDeathFront.setRepeated(true);
+
+	if (!m_playerDeathSide.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveDeathSide.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerDeathSide.setRepeated(true);
+
+
+	if (!m_playerIdleBack.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveIdleBack.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerIdleBack.setRepeated(true);
+
+	if (!m_playerIdleFront.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveIdleFront.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerIdleFront.setRepeated(true);
+
+	if (!m_playerIdleSide.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveIdleSide.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerIdleSide.setRepeated(true);
+
+
+	if (!m_playerWalkBack.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveBackWalk.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerWalkBack.setRepeated(true);
+
+	if (!m_playerWalkFront.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveFrontWalk.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerWalkFront.setRepeated(true);
+
+	if (!m_playerWalkSide.loadFromFile("ASSETS\\IMAGES\\Animations Player\\DetectiveSideWalk.png"))
+	{
+		std::cout << "problem loading death back";
+	}
+	m_playerWalkSide.setRepeated(true);
+}
+
+/// <summary>
+/// animates player,
+/// Walk, death, idle
+/// </summary>
+void Player::animationSprite(Direction t_direction)
+{
+	int frameIdle = 0;
+	int frameDeath = 0;
+	int frameWalk = 0;
+
+	playerIdleFramesCounter += playerIdleFramesIncrement;
+	frameIdle = static_cast<int>(playerIdleFramesCounter);
+
+	playerDeathFramesCounter += playerDeathFramesIncrement;
+	frameDeath = static_cast<int>(playerDeathFramesCounter);
+
+	playerWalkFramesCounter += playerWalkFramesIncrement;
+	frameWalk = static_cast<int>(playerWalkFramesCounter);
+
+	if (t_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameWalk != playerWalkFrames)
+		{
+			frameWalk = playerWalkFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerWalkBack);
+		}
+	}
+	else if (t_direction == Direction::North)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameWalk != playerWalkFrames)
+		{
+			frameWalk = playerWalkFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerWalkFront);
+		}
+	}
+	else if (t_direction == Direction::East)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameWalk != playerWalkFrames)
+		{
+			frameWalk = playerWalkFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerWalkSide);
+			m_sprite.scale(-1, 1);
+		}
+	}
+	else if (t_direction == Direction::West)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameWalk != playerWalkFrames)
+		{
+			frameWalk = playerWalkFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerWalkSide);
+		}
+	}
+
+	if (health == 0 && t_direction == Direction::North)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameDeath != playerDeathFrames)
+		{
+			frameDeath = playerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerDeathBack);
+		}
+	}
+	else if (health == 0 && t_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameDeath != playerDeathFrames)
+		{
+			frameDeath = playerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerDeathFront);
+		}
+	}
+	else if (health == 0 && t_direction == Direction::East)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameDeath != playerDeathFrames)
+		{
+			frameDeath = playerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerDeathSide);
+			m_sprite.scale(-1, 1);
+		}
+	}
+	else if (health == 0 && t_direction == Direction::West)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameDeath != playerDeathFrames)
+		{
+			frameDeath = playerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerDeathSide);
+		}
+	}
+
+	if (m_idle && t_direction == Direction::North)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameIdle != playerIdleFrames)
+		{
+			frameIdle = playerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerIdleBack);
+		}
+	}
+	else if (m_idle && t_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameIdle != playerIdleFrames)
+		{
+			frameIdle = playerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerIdleFront);
+		}
+	}
+	else if (m_idle && t_direction == Direction::East)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameIdle != playerIdleFrames)
+		{
+			frameIdle = playerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerIdleSide);
+			m_sprite.scale(-1, 1);
+		}
+	}
+	else if (m_idle && t_direction == Direction::West)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (frameIdle != playerIdleFrames)
+		{
+			frameIdle = playerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerIdleSide);
+		}
+	}
+}
+
+/// <summary>
 /// Player Constructor
 /// </summary>
 Player::Player()
 {
 	speed = 5;
 	m_location = sf::Vector2f{ 200,200 };
+	setUpTextures();
+	animationSprite(m_direction);
 	setupSprite();
 	std::cout << m_sprite.getOrigin().x;
 	std::cout << "\n" << m_sprite.getOrigin().y;
@@ -45,7 +268,7 @@ void Player::setupSprite()
 {
 	if (!m_playerTexture.loadFromFile("ASSETS\\IMAGES\\Detective.png"))
 	{
-		std::cout << "player error\n";
+		//std::cout << "player error\n";
 	}
 	m_sprite.setTexture(m_playerTexture);
 	m_sprite.setPosition(m_location);
@@ -205,15 +428,19 @@ sf::Vector2f Player::move(Direction t_direction)
 	{
 	case Direction::West:
 		movement.x = -moveSpeed;
+		m_direction = Direction::West;
 		break;
 	case Direction::East:
 		movement.x = moveSpeed;
+		m_direction = Direction::East;
 		break;
 	case Direction::North:
 		movement.y = -moveSpeed;
+		m_direction = Direction::North;
 		break;
 	case Direction::South:
 		movement.y = moveSpeed;
+		m_direction = Direction::South;
 		break;
 	default:
 		break;

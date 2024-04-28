@@ -1,11 +1,45 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
 /// @author Cialan Patterson (C00297034)
+/// @author Kacie Franklin (C00299407)
 /// @date April 2024
 /// </summary>
 
 #include "Bullet.h"
 #include <iostream>
+
+void Bullet::setUpWeaponTextures()
+{
+	if (!m_revolverTexture.loadFromFile("ASSETS\\IMAGES\\Weapons\\Revolver.png"))
+	{
+		std::cout << "problem loading revolver";
+	}
+
+	if (!m_revolverUpgradeTexture.loadFromFile("ASSETS\\IMAGES\\Upgrades\\RevolverUpgrade.png"))
+	{
+		std::cout << "problem loading revolver update";
+	}
+
+	if (!m_shotgunTexture.loadFromFile("ASSETS\\IMAGES\\Weapons\\Shotgun.png"))
+	{
+		std::cout << "problem loading shotgun";
+	}
+
+	if (!m_shotgunUpgradeTexture.loadFromFile("ASSETS\\IMAGES\\Upgrades\\ShotgunUpgrade.png"))
+	{
+		std::cout << "problem loading shotgun upgrade";
+	}
+
+	if (!m_pipeTexture.loadFromFile("ASSETS\\IMAGES\\Weapons\\Pipe.png"))
+	{
+		std::cout << "problem loading pipe";
+	}
+
+	if (!m_pipeUpgradeTexture.loadFromFile("ASSETS\\IMAGES\\Upgrades\\PipeUpgrade.png"))
+	{
+		std::cout << "problem loading pipe upgrade";
+	}
+}
 
 /// <summary>
 /// Bullet Constructor
@@ -32,6 +66,11 @@ void Bullet::update()
 /// </summary>
 void Bullet::setupSprite()
 {
+	if (!m_bulletTexture.loadFromFile("ASSETS\\IMAGES\\Bullets\\Bullet.png"))
+	{
+		std::cout << "problem loading bullet.png";
+	}
+	//m_sprite.setTexture(m_bulletTexture);
 	m_sprite.setPosition(m_location);
 	m_sprite.setFillColor(sf::Color::Red);
 	m_sprite.setRadius(10);
@@ -47,6 +86,8 @@ void Bullet::setupSprite()
 	m_orb.setTexture(m_texture);
 	m_orb.setOrigin(m_orb.getLocalBounds().width / 2.f, m_orb.getLocalBounds().height / 2.f);
 	m_sprite.setPosition(m_location);
+
+
 }
 
 

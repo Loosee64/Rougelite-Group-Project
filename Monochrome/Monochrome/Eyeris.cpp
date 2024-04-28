@@ -2,6 +2,7 @@
 /// Eyeris class definition
 /// parent: Enemy
 /// @author Cialan Patterson (C00297034)
+/// @author Kacie Franklin (C00299407)
 /// </summary>
 #include "Eyeris.h"
 
@@ -20,6 +21,7 @@ Eyeris::Eyeris()
 /// </summary>
 void Eyeris::update()
 {
+	setUpTexture();
 	move();
 	animate();
 	beam();
@@ -43,6 +45,22 @@ void Eyeris::animate()
 
 void Eyeris::animateSprite()
 {
+	if (coolDown > 210)
+	{
+		m_firing = false;
+		m_textureRectSize = {96,32};
+	}
+	if (coolDown > 300)
+	{
+		m_firing = true;
+		m_textureRectSize = {144,32};
+	}
+	if (coolDown > 360)
+	{
+		m_firing = false;
+		m_textureRectSize = {48,32};
+		
+	}
 }
 
 void Eyeris::animateTransform()
@@ -71,4 +89,13 @@ void Eyeris::turnTo(sf::Vector2f t_coords)
 	float angleR = atanf(dir.y/dir.x); // in radians (rad)
 	float angleD = angleR * 180 / 3.14f; // conversion from rad to deg
 	angleD += 90.f;
+}
+
+void Eyeris::setUpTexture()
+{
+	if (!m_eyerisShoot.loadFromFile("ASSETS\\IMAGES\\Animations Eyeris\\Eyeris.png"))
+	{
+		std::cout << "problem loading eyeris textre";
+	}
+	m_eyerisShoot.setRepeated(true);
 }

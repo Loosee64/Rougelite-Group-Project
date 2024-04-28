@@ -25,6 +25,13 @@ private:
 
 	// Kacie variables
 
+	void setUpTexture();
+
+	int coolDown = 0;
+	bool m_firing = false;
+
+	sf::Texture m_eyerisShoot;
+
 	// private member functions
 	void animate();
 	void animateSprite();

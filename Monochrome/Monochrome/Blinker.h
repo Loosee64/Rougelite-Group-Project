@@ -50,9 +50,7 @@ private:
 	sf::Texture m_blinkerIdleBack;
 	sf::Texture m_blinkerIdleFront;
 	sf::Texture m_blinkerIdleSide;
-	//const int IDLE_FRAMES_SIDE;
-	//const int IDLE_FRAMES_BACK;
-	//const int IDLE_FRAMES_FRONT;
+	
 	int blinkerIdleFrames = 0;
 	float blinkerIdleFramesCounter = 0.0f;
 	float blinkerIdleFramesIncrement = 0.3f;

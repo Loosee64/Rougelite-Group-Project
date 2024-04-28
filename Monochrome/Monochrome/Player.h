@@ -24,9 +24,45 @@ class Player
 	int health = 6; //Current health for Player
 	int m_frames = 0; //Frame counter
 	bool m_alive{ true }; //Bool for if the Player is alive
-	
 
+	//Kacie's Variables
+	sf::Vector2i m_textureRectSize;//used for the width and height of the animation frames
 
+	void setUpTextures();
+	void animationSprite(Direction t_direction);
+	//void checkDirection();
+
+	Direction m_direction = Direction::South;
+	bool m_idle = true;//bool to see if player is idle
+
+	sf::Texture m_healthBulletChamberTexture;//texture for player health bullet chamber
+	sf::Sprite m_bulletChamberSprite;//sprite for health bullet chamber
+	sf::Sprite m_healthBulletSprite;//sprite for health bullet
+	sf::Texture m_healthBulletTexture;//texture for health bullet
+
+	sf::Texture m_playerDeathBack;//texture for the death of player back
+	sf::Texture m_playerDeathFront;//texture for the death of player front
+	sf::Texture m_playerDeathSide;//texture for the death of player side
+
+	sf::Texture m_playerWalkBack;//texture for the walk of player back
+	sf::Texture m_playerWalkFront;
+	sf::Texture m_playerWalkSide;
+
+	sf::Texture m_playerIdleBack;
+	sf::Texture m_playerIdleFront;
+	sf::Texture m_playerIdleSide;
+
+	int playerIdleFrames = 0;
+	float playerIdleFramesCounter = 0.0f;
+	float playerIdleFramesIncrement = 0.3f;
+
+	int playerWalkFrames = 0;
+	float playerWalkFramesCounter = 0.0f;
+	float playerWalkFramesIncrement = 0.3f;
+
+	int playerDeathFrames = 0;
+	float playerDeathFramesCounter = 0.0f;
+	float playerDeathFramesIncrement = 0.3;
 
 public:
 	Player();
