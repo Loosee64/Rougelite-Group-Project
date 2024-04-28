@@ -84,7 +84,7 @@ void Blinker::animateSprite()
 			frame = blinkerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_blinkerIdleSide);
-			m_sprite.scale(-1, -1);
+			m_sprite.scale(-1, 1);
 		}
 	}
 	else if (m_passive && m_direction == Direction::West)
@@ -102,19 +102,48 @@ void Blinker::animateSprite()
 
 	if (!m_passive && m_direction == Direction::South)
 	{
+		m_textureRectSize = { 32,38 };
 
+		if (frame != blinkerAttackFrames)
+		{
+			frame = blinkerAttackFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerAttackModeFront);
+		}
 	}
 	else if (!m_passive && m_direction == Direction::North)
 	{
+		m_textureRectSize = { 32,38 };
 
+		if (frame != blinkerAttackFrames)
+		{
+			frame = blinkerAttackFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerAttackModeBack);
+		}
 	}
 	else if (!m_passive && m_direction == Direction::East)
 	{
+		m_textureRectSize = { 32,38 };
 
+		if (frame != blinkerAttackFrames)
+		{
+			frame = blinkerAttackFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerAttackModeSide);
+			m_sprite.scale(-1, 1);
+		}
 	}
 	else if (!m_passive && m_direction == Direction::West)
 	{
+		m_textureRectSize = { 32,38 };
 
+		if (frame != blinkerAttackFrames)
+		{
+			frame = blinkerAttackFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerAttackModeSide);
+		}
 	}
 
 
