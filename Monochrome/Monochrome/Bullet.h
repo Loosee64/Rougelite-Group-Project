@@ -1,29 +1,27 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
-/// 
 #pragma once
-#include "Globals.h"
+
 #include "SFML/Graphics.hpp"
 #include "Globals.h"
-
-
 
 class Bullet
 {
 	sf::CircleShape m_sprite; //Sprite for bullet
 	sf::CircleShape m_boom; //circle for Shotgun2 explosive
 	sf::CircleShape m_flames;//circle for Pipe2 flames
+	sf::Sprite m_orb; // temp sprite used for blinker orb while waiting for bullet sprites implement
 	sf::Texture m_texture; //Texture for bullet sprite
 	sf::Vector2f m_location; //current location of the bullet
 	sf::Vector2f m_velocity; //velocity of the bullet
 	float length; //Length of the line the bullet travels
-	float speed = 20; //Speed the bullet travels at
+	float speed = 20.f; //Speed the bullet travels at
 	int m_damagePoints = 2; //How much damage an bullet deals
 	float angle; //angle the Pipe bullet travels
 
-	sf::Vector2f mousePos; //Position of the mouse
 	sf::Vector2f m_degrees0{0, 1}; //Location of angle 0
 	sf::Vector2f m_degreesTarget; //Angle of the target for Pipe trajectory
 	float m_curveStart; //start of the curved trajectory of Pipe
@@ -43,17 +41,25 @@ class Bullet
 
 public:
 	Bullet();
-	void update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset);
+	void update();
 	void setupSprite();
+	
+	sf::FloatRect getOrbBox() { return m_orb.getGlobalBounds(); } // temp
+	sf::Sprite getOrb() { return m_orb; } // temp
+
 	sf::CircleShape getSprite() { return m_sprite; }
 	sf::CircleShape getBoom() { if (m_booming) return m_boom; else return sf::CircleShape(0, 0U); }
 	sf::CircleShape getFlames() { return m_flames; }
 	sf::FloatRect getHitBox() { return m_sprite.getGlobalBounds(); }
 	sf::FloatRect getBoomBox() { return m_boom.getGlobalBounds(); }
-	void setPosition(sf::Vector2f t_newPos){ m_location = t_newPos; }
-	sf::Vector2f getPosition() { return m_sprite.getPosition(); }
-	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth);
-	void fire(sf::Vector2f t_target, sf::Vector2f t_playerPos);
+	void setPosition(sf::Vector2f t_newPos) { m_location = t_newPos; m_sprite.setPosition(m_location); m_orb.setPosition(m_location); }
+	sf::Vector2f getPosition() { return m_location; }
+	int getMinHealth() { return m_healthLimit; }
+	void prepareFire(sf::Vector2f t_target, sf::Vector2f t_entityPos);
+	void setFramesZero();
+	void fire(sf::Vector2f t_target, sf::Vector2f t_startPos);
+	bool readyToFire();
+	void swapWeapon(int t_index);
 	
 	void boundaryCheck();
 	void reset();

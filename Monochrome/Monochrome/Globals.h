@@ -56,6 +56,8 @@ enum class Weapon
 	Revolver2,
 	Shotgun2,
 	Pipe2,
+	Orb,
+	Beam
 };
 
 

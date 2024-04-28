@@ -1,3 +1,8 @@
+/// <summary>
+/// Enemy class definition
+/// parent of: Blinker, Crawler, Eyeris, Giant
+/// @author Cialan Patterson (C00297034)
+/// </summary>
 #include "Enemy.h"
 
 /// <summary>
@@ -36,6 +41,11 @@ void Enemy::checkBounds(sf::FloatRect t_bullet)
     if (getHitBox().intersects(t_bullet)) {
         damage();
     }
+}
+
+void Enemy::setPlayerPos(sf::Vector2f t_pos)
+{
+    playerPos = t_pos;
 }
 
 /// <summary>

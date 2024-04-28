@@ -5,6 +5,7 @@
 /// </summary>
 #pragma once
 #include "Enemy.h"
+#include "Bullet.h"
 
 class Blinker : public Enemy
 {
@@ -12,7 +13,8 @@ public:
 	Blinker();
 	void update();
 	void move();
-
+	sf::Sprite getBullet() { return o_bullet.getOrb(); }
+	sf::FloatRect getHurtBox() { return o_bullet.getOrbBox(); }
 private:
 	// private member variables
 	bool m_passive = true;
@@ -20,6 +22,10 @@ private:
 	bool m_idleUp = true;
 	sf::Vector2f jump;
 	// Cialan variables
+	Bullet o_bullet;
+
+	void moveAggro();
+	void shoot();
 
 	// Kacie variables
 	

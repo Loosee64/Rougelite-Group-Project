@@ -79,6 +79,7 @@ private:
 	void moveDoors();
 	void checkCollisions();
 	void playerMovement();
+	void updatePlayerBullet();
 	// void renderWalls();
 	sf::Vector2f normaliseMove(sf::Vector2f t_vector, float t_speed);
 	bool borderCheck(sf::Vector2f t_pos, sf::Vector2f t_distFromO);

@@ -1,3 +1,8 @@
+/// <summary>
+/// Giant class definition
+/// parent: Enemy
+/// @author Cialan Patterson (C00297034)
+/// </summary>
 #include "Giant.h"
 
 void Giant::update()

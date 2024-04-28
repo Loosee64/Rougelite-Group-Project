@@ -146,7 +146,8 @@ void Game::update(sf::Time t_deltaTime)
 	moveRoom();
 	detective.update();
 	playerMovement();
-	bullet.update(m_window, detective.getPosition(), detective.getHealth(), m_offset);
+	updatePlayerBullet();
+
 	//updateCamera(detective.getPosition()); RoB commented out
 	//if (bullet.getFrames() == 1)
 	//{
@@ -160,6 +161,10 @@ void Game::update(sf::Time t_deltaTime)
 	crawler.update();
 
 	blinker.checkBounds(bullet.getHitBox());
+
+	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(m_window)) + m_offset;
+	//std::cout << mousePos.x << std::endl;
+	
 }
 
 
@@ -573,6 +578,47 @@ void Game::playerMovement()
 		moveAmount.y = 0.f; // set vertical move to zero
 	}
 	detective.moveBy(moveAmount);
+}
+
+void Game::updatePlayerBullet()
+{
+	bullet.update();
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && bullet.readyToFire())
+	{
+		if (detective.getHealth() > bullet.getMinHealth())
+		{
+			bullet.prepareFire(mousePos, detective.getPosition());
+		}
+		bullet.setFramesZero();
+	}
+	if (bullet.activeCheck())
+	{
+		bullet.fire(mousePos, detective.getPosition());
+		if (!borderCheck(bullet.getPosition(), sf::Vector2f{ bullet.getHitBox().width / 2.f, bullet.getHitBox().height / 2.f }))
+		{
+			bullet.reset();
+		}
+	}
+	//if (detective.getHealth() == 1)
+	//{
+	//	std::cout << "Low health";
+	//}
+	else
+	{
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
+		{
+			bullet.swapWeapon(0);
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
+		{
+			bullet.swapWeapon(1);
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
+		{
+			bullet.swapWeapon(2);
+		}
+		bullet.setPosition(sf::Vector2f{ 10000.f, 10000.f });
+	}
 }
 
 /// <summary>

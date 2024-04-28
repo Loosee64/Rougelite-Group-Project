@@ -1,4 +1,5 @@
 ///<summary>
+/// declaration for room generator class
 /// @author Cialan Patterson (C00297034)
 ///</summary>
 #ifndef ROOM_GEN_HPP

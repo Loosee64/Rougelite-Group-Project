@@ -21,9 +21,11 @@ public:
 	sf::FloatRect getHitBox();
 	sf::Vector2f getPosition();
 	void checkBounds(sf::FloatRect t_bullet);
+	void setPlayerPos(sf::Vector2f t_pos);
 
 protected:
 	// Cialan variables
+	sf::Vector2f playerPos;
 
 	// Kacie variables
 	

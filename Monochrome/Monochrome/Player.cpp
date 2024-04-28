@@ -96,7 +96,7 @@ void Player::reset()
 {
 	//m_location = sf::Vector2f{ 718.f,368.f };
 	health = 6;
-	max_health - 6;
+	max_health = 6;
 	m_alive = true;
 	m_sprite.setPosition(m_location);
 }

@@ -1,4 +1,5 @@
 ///<summary>
+/// Definition for room generator class
 /// @author Cialan Patterson (C00297034)
 ///</summary>
 #include "RoomGen.h"

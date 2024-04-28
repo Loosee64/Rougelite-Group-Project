@@ -1,3 +1,8 @@
+/// <summary>
+/// Eyeris class definition
+/// parent: Enemy
+/// @author Cialan Patterson (C00297034)
+/// </summary>
 #include "Eyeris.h"
 
 /// <summary>

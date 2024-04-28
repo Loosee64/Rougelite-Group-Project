@@ -1,3 +1,8 @@
+/// <summary>
+/// Blinker class definition
+/// parent: Enemy
+/// @author Cialan Patterson (C00297034)
+/// </summary>
 #include "Blinker.h"
 
 /// <summary>
@@ -10,16 +15,26 @@ Blinker::Blinker()
 	m_sprite.setTexture(m_texture);
 	m_sprite.setOrigin(0.f, m_sprite.getGlobalBounds().height);
 	m_sprite.scale(2.f, 2.f);
-	m_location = {300.f, 300.f};
 	m_sprite.setPosition(m_location);
 	health = 2;
 	max_health = 2;
+	respawn();
 }
 
 void Blinker::update()
 {
 	animate();
 	move();
+}
+
+void Blinker::moveAggro()
+{
+
+}
+
+void Blinker::shoot()
+{
+
 }
 
 void Blinker::animate()

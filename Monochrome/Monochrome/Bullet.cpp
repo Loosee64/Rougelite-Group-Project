@@ -1,5 +1,6 @@
 /// <summary> 
 /// @author Stephen Arthur (C00295678)
+/// @author Cialan Patterson (C00297034)
 /// @date April 2024
 /// </summary>
 
@@ -19,56 +20,13 @@ Bullet::Bullet()
 /// Update function for the Bullet class.
 /// Called in Game::update()
 /// </summary>
-/// <param name="t_window">Reference to the game m_window</param>
-/// <param name="t_playerPos">Current position of detective</param>
-/// <param name="t_playerHealth">Current detective health</param>
-/// <param name="t_offset">How offset the current View centre is from the default</param>
-void Bullet::update(sf::Window& t_window, sf::Vector2f t_playerPos, int t_playerHealth, sf::Vector2f t_offset)
+void Bullet::update()
 {
-	mousePos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(t_window)) + t_offset;
-	//std::cout << mousePos.x << std::endl;
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && m_frames >= 60)
-	{
-	
-		prepareFire(mousePos, t_playerPos, t_playerHealth);
-		m_frames = 0;
-	}
-	if (activeCheck())
-	{
-		fire(mousePos, t_playerPos);
-	}
-	if (t_playerHealth == 1)
-	{
-		std::cout << "Low health";
-	}
-
-	if (!m_active)
-	{
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1))
-		{
-			currentWeapon = weapons[0];
-			newWeapon(currentWeapon);
-			m_frames = 60;
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2))
-		{
-			currentWeapon = weapons[1];
-			newWeapon(currentWeapon);
-			m_frames = 180;
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3))
-		{
-			currentWeapon = weapons[2];
-			newWeapon(currentWeapon);
-			m_frames = 30;
-		}
-		m_sprite.setPosition(10000, 10000);
-	}
 	m_frames++;
 	//std::cout << m_frames << "\n";
 }
 
-// <summary>
+/// <summary>
 /// Sets up assets
 /// Called in Bullet constructor
 /// </summary>
@@ -84,65 +42,64 @@ void Bullet::setupSprite()
 	m_flames.setFillColor(sf::Color::Yellow);
 	m_flames.setRadius(5);
 	m_flames.setOrigin(100, 1);
+
+	m_texture.loadFromFile("ASSETS\\IMAGES\\Bullets\\BlinkerOrb.png");
+	m_orb.setTexture(m_texture);
+	m_orb.setOrigin(m_orb.getLocalBounds().width / 2.f, m_orb.getLocalBounds().height / 2.f);
+	m_sprite.setPosition(m_location);
 }
 
 
-// <summary>
+/// <summary>
 /// Calculates the velocity and trajectory of bullets fired.
 /// Called in Game::update()
 /// </summary>
 /// <param name="t_target">Location of where the mouse clicked</param>
-/// <param name="t_playerPos">Location of the detective</param>
-/// <param name="t_playerHealth">Current health of detective</param>
-void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_playerPos, int t_playerHealth)
+/// <param name="t_entityPos">Location of the firing entity</param>
+void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_entityPos)
 {
-	if (t_playerHealth > m_healthLimit)
-	{
-		m_sprite.setPosition(t_playerPos);
-		m_location = t_playerPos;
+	m_location = t_entityPos;
+	m_sprite.setPosition(m_location);
+	m_orb.setPosition(m_location);
 
-		if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
-		{
-			m_velocity = t_target - m_location;
-			length = std::sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
-			m_velocity /= length;
-			m_velocity *= speed;
-		}
-		else //Assisted by Rob
-		{
-			m_degreesTarget = t_target - m_location;
-			m_degreesTarget -= m_degrees0;
-			angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
-			angle *= (180 / 3.14159f);
-			angle -= 270;
-			angle *= -1;
-			m_curveStart = angle - 50;
-			m_curveEnd = angle + 50;
-			lerpy = 0;
-			lerpy2 = 0;
-		}
-		m_active = true;
+	if (currentWeapon == Weapon::Pipe || currentWeapon == Weapon::Pipe2)
+	{
+		m_degreesTarget = t_target - m_location;
+		m_degreesTarget -= m_degrees0;
+		angle = atan2(m_degreesTarget.x, m_degreesTarget.y);
+		angle *= (180 / 3.14159f);
+		angle -= 270;
+		angle *= -1;
+		m_curveStart = angle - 50;
+		m_curveEnd = angle + 50;
+		lerpy = 0;
+		lerpy2 = 0;
 	}
-	
+	else //Assisted by Rob
+	{
+		m_velocity = t_target - m_location;
+		length = sqrtf((m_velocity.x * m_velocity.x) + (m_velocity.y * m_velocity.y));
+		m_velocity /= length;
+		m_velocity *= speed;
+	}
+	m_active = true;
 }
 
-// <summary>
+void Bullet::setFramesZero() {
+	m_frames = 0;
+}
+
+/// <summary>
 /// Calculates the movement of the fired bullet.
 /// Called in Game::update()
 /// </summary>
 /// <param name="t_target">Location of where the mouse clicked</param>
-/// <param name="t_playerPos">Location of the detective</param>
-void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
+/// <param name="t_startPos">Location of the entity to which the bullet belongs</param>
+void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_startPos)
 {
-	if (currentWeapon != Weapon::Pipe && currentWeapon != Weapon::Pipe2)
+	if (currentWeapon == Weapon::Pipe || currentWeapon == Weapon::Pipe2)
 	{
-		m_location = m_sprite.getPosition();
-		m_location += m_velocity;
-		m_sprite.setPosition(m_location);
-	}
-	else //Assisted by Rob
-	{
-		if (lerpy <= m_curveEnd) 
+		if (lerpy <= m_curveEnd)
 		{
 			lerpy = m_curveStart + ((m_frames / 60.0f) * 5) * (m_curveEnd - m_curveStart);
 		}
@@ -152,14 +109,14 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 		}
 
 		m_sprite.setRotation(lerpy);
-		m_sprite.setPosition(t_playerPos);
+		m_sprite.setPosition(t_startPos);
 
 		if (currentWeapon == Weapon::Pipe2)
 		{
 			m_flames.setRotation(lerpy2);
-			m_flames.setPosition(t_playerPos);
+			m_flames.setPosition(t_startPos);
 		}
-		
+
 		if (currentWeapon != Weapon::Pipe2)
 		{
 			if (lerpy >= m_curveEnd)
@@ -175,13 +132,37 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_playerPos)
 			}
 		}
 	}
+	else //Assisted by Rob
+	{
+		m_location = m_sprite.getPosition();
+		m_location += m_velocity;
+		m_sprite.setPosition(m_location);
+		m_orb.setPosition(m_location);
+	}
 
 	boundaryCheck();
 }
 
+/// <summary>
+/// returns true if bullet can fire
+/// </summary>
+/// <returns>true if frame counter is greater than or equals 60</returns>
+bool Bullet::readyToFire()
+{
+	if (m_frames >= 60) {
+		return true;
+	}
+	return false;
+}
 
+void Bullet::swapWeapon(int t_index)
+{
+	currentWeapon = weapons[t_index];
+	newWeapon(currentWeapon);
+	
+}
 
-// <summary>
+/// <summary>
 /// Resets the bullet if it exits the screen.
 /// Called in Bullet::fire()
 /// </summary>
@@ -197,7 +178,7 @@ void Bullet::boundaryCheck()
 	}
 }
 
-// <summary>
+/// <summary>
 /// Resets the bullet to a default position.
 /// Called in Bullet::fire() and Bullet::fire()
 /// </summary>
@@ -206,16 +187,18 @@ void Bullet::reset()
 	m_booming = false;
 	m_active = false;
 	m_sprite.setPosition(10000, 10000); // (10000, 10000);
+	m_orb.setPosition(10000.f, 10000.f);
 	m_flames.setPosition(10000, 10000);
 }
 
-// <summary>
+/// <summary>
 /// Alters bullet behaviour with a switch statement if the weapon is switched.
 /// Called in Bullet::Update()
 /// </summary>
 /// <param name="t_newWeapon">What weapon is being switched to</param>
 void Bullet::newWeapon(Weapon t_newWeapon)
 {
+	m_sprite.setOrigin(m_sprite.getRadius(), m_sprite.getRadius());
 	switch (t_newWeapon)
 	{
 	case Weapon::Revolver:
@@ -223,7 +206,6 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_sprite.setScale(1, 1);
 		m_damagePoints = 2;
 		frameLimit = 60;
-		m_sprite.setOrigin(1, 1);
 		m_healthLimit = 1;
 		break;
 	case Weapon::Shotgun:
@@ -231,7 +213,6 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_sprite.setScale(2, 2);
 		m_damagePoints = 6;
 		frameLimit = 180;
-		m_sprite.setOrigin(1, 1);
 		m_healthLimit = 2;
 		break;
 	case Weapon::Pipe:
@@ -242,12 +223,23 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 		m_sprite.setOrigin(100, 1);
 		m_healthLimit = 0;
 		break;
+	case Weapon::Orb:
+		m_damagePoints = 1;
+		frameLimit = 20;
+		m_healthLimit = -1;
+		break;
+	case Weapon::Beam:
+		m_damagePoints = 2;
+		frameLimit = 300;
+		m_healthLimit = -1;
+		break;
 	default:
 		break;
 	}
+	m_frames = frameLimit;
 }
 
-// <summary>
+/// <summary>
 /// Alters contents of weapons array to add or upgrade weapons. 
 /// Called in 
 /// </summary>
