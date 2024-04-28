@@ -45,24 +45,24 @@ class Player
 	sf::Texture m_playerDeathSide;//texture for the death of player side
 
 	sf::Texture m_playerWalkBack;//texture for the walk of player back
-	sf::Texture m_playerWalkFront;
-	sf::Texture m_playerWalkSide;
+	sf::Texture m_playerWalkFront;//texture for the walk of player front
+	sf::Texture m_playerWalkSide;//texture for the walk of player side
 
-	sf::Texture m_playerIdleBack;
-	sf::Texture m_playerIdleFront;
-	sf::Texture m_playerIdleSide;
+	sf::Texture m_playerIdleBack;//texture for idle of player back
+	sf::Texture m_playerIdleFront;//texture for idle of player front
+	sf::Texture m_playerIdleSide;//texture for idle of player side
 
-	int playerIdleFrames = 0;
+	int playerIdleFrames = 0;//current frame
 	float playerIdleFramesCounter = 0.0f;
-	float playerIdleFramesIncrement = 0.3f;
+	float playerIdleFramesIncrement = 0.3f;//increments frame
 
-	int playerWalkFrames = 0;
+	int playerWalkFrames = 0;//current frame
 	float playerWalkFramesCounter = 0.0f;
-	float playerWalkFramesIncrement = 0.3f;
+	float playerWalkFramesIncrement = 0.3f;//increments frame
 
-	int playerDeathFrames = 0;
+	int playerDeathFrames = 0;//current frame
 	float playerDeathFramesCounter = 0.0f;
-	float playerDeathFramesIncrement = 0.3;
+	float playerDeathFramesIncrement = 0.3;//increments frame
 
 public:
 	Player();

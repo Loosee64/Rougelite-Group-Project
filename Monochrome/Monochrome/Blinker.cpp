@@ -73,11 +73,11 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameIdle != blinkerIdleFrames)
+		if (blinkerIdleFrames != frameIdle)
 		{
 			frameIdle = blinkerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_blinkerIdleBack);
+			m_sprite.setTexture(m_blinkerIdleFront);
 		}
 		
 	}
@@ -85,18 +85,18 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameIdle != blinkerIdleFrames)
+		if (blinkerIdleFrames != frameIdle)
 		{
 			frameIdle = blinkerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_blinkerIdleFront);
+			m_sprite.setTexture(m_blinkerIdleBack);
 		}
 	}
 	else if (m_passive && m_direction == Direction::East)
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameIdle != blinkerIdleFrames)
+		if (blinkerIdleFrames != frameIdle )
 		{
 			frameIdle = blinkerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -108,7 +108,7 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameIdle != blinkerIdleFrames)
+		if (blinkerIdleFrames != frameIdle)
 		{
 			frameIdle = blinkerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -121,22 +121,22 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,38 };
 
-		if (frameAttack != blinkerAttackFrames)
+		if (blinkerAttackFrames != frameAttack)
 		{
 			frameAttack = blinkerAttackFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_blinkerAttackModeFront);
+			m_sprite.setTexture(m_blinkerAttackModeBack);
 		}
 	}
 	else if (!m_passive && m_direction == Direction::North)
 	{
 		m_textureRectSize = { 32,38 };
 
-		if (frameAttack != blinkerAttackFrames)
+		if (blinkerAttackFrames != frameAttack)
 		{
 			frameAttack = blinkerAttackFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_blinkerAttackModeBack);
+			m_sprite.setTexture(m_blinkerAttackModeFront);
 		}
 	}
 	else if (!m_passive && m_direction == Direction::East)
@@ -155,7 +155,7 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,38 };
 
-		if (frameAttack != blinkerAttackFrames)
+		if (blinkerAttackFrames != frameAttack)
 		{
 			frameAttack = blinkerAttackFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -168,29 +168,29 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameDeath != blinkerDeathFrames)
-		{
-			frameDeath = blinkerDeathFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_blinkerDeathBack);
-		}
-	}
-	else if (health == 0 && m_direction == Direction::South)
-	{
-		m_textureRectSize = { 32,32 };
-
-		if (frameDeath != blinkerDeathFrames)
+		if (blinkerDeathFrames != frameDeath)
 		{
 			frameDeath = blinkerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_blinkerDeathFront);
 		}
 	}
+	else if (health == 0 && m_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,32 };
+
+		if (blinkerDeathFrames != frameDeath)
+		{
+			frameDeath = blinkerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerDeathBack);
+		}
+	}
 	else if (health == 0 && m_direction == Direction::East)
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameDeath != blinkerDeathFrames)
+		if (blinkerDeathFrames != frameDeath)
 		{
 			frameDeath = blinkerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -202,7 +202,7 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameDeath != blinkerDeathFrames)
+		if (blinkerDeathFrames != frameDeath)
 		{
 			frameDeath = blinkerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -214,19 +214,7 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameTeleport != blinkerTeleportFrames)
-		{
-			frameTeleport = blinkerTeleportFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameTeleport * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_blinkerTeleportBack);
-		}
-	}
-
-	if (m_teleport && m_direction == Direction::South)
-	{
-		m_textureRectSize = { 32,32 };
-
-		if (frameTeleport != blinkerTeleportFrames)
+		if (blinkerTeleportFrames != frameTeleport)
 		{
 			frameTeleport = blinkerTeleportFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameTeleport * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -234,11 +222,23 @@ void Blinker::animateSprite()
 		}
 	}
 
+	if (m_teleport && m_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,32 };
+
+		if (blinkerTeleportFrames != frameTeleport)
+		{
+			frameTeleport = blinkerTeleportFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameTeleport * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerTeleportBack);
+		}
+	}
+
 	if (m_teleport && m_direction == Direction::East)
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameTeleport != blinkerTeleportFrames)
+		if (blinkerTeleportFrames != frameTeleport)
 		{
 			frameTeleport = blinkerTeleportFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameTeleport * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -251,7 +251,7 @@ void Blinker::animateSprite()
 	{
 		m_textureRectSize = { 32,32 };
 
-		if (frameTeleport != blinkerTeleportFrames)
+		if ( blinkerTeleportFrames != frameTeleport)
 		{
 			frameTeleport = blinkerTeleportFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameTeleport * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));

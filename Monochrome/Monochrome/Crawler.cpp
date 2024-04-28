@@ -153,19 +153,7 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 62,56 };
 
-		if (frameAttack != crawlerAttackFrames)
-		{
-			frameAttack = crawlerAttackFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_crawlerAttackBack);
-		}
-
-	}
-	else if (attacking && m_direction == Direction::North)
-	{
-		m_textureRectSize = { 49,52 };
-
-		if (frameAttack != crawlerAttackFrames)
+		if (crawlerAttackFrames != frameAttack)
 		{
 			frameAttack = crawlerAttackFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -173,11 +161,23 @@ void Crawler::animateSprite()
 		}
 
 	}
+	else if (attacking && m_direction == Direction::North)
+	{
+		m_textureRectSize = { 49,52 };
+
+		if (crawlerAttackFrames != frameAttack)
+		{
+			frameAttack = crawlerAttackFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_crawlerAttackBack);
+		}
+
+	}
 	else if (attacking && m_direction == Direction::East)
 	{
 		m_textureRectSize = { 62,48 };
 
-		if (frameAttack != crawlerAttackFrames)
+		if (crawlerAttackFrames != frameAttack)
 		{
 			frameAttack = crawlerAttackFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -189,7 +189,7 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 62,48 };
 
-		if (frameAttack != crawlerAttackFrames)
+		if (crawlerAttackFrames != frameAttack)
 		{
 			frameAttack = crawlerAttackFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameAttack * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -201,29 +201,29 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 31,52 };
 
-		if (frameDeath != crawlerDeathFrames)
-		{
-			frameDeath = crawlerDeathFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_crawlerDeathBack);
-		}
-	}
-	else if (health == 0 && m_direction == Direction::South)
-	{
-		m_textureRectSize = { 31,55 };
-
-		if (frameDeath != crawlerDeathFrames)
+		if (crawlerDeathFrames != frameDeath)
 		{
 			frameDeath = crawlerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_crawlerDeathFront);
 		}
 	}
+	else if (health == 0 && m_direction == Direction::South)
+	{
+		m_textureRectSize = { 31,55 };
+
+		if (crawlerDeathFrames != frameDeath)
+		{
+			frameDeath = crawlerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_crawlerDeathBack);
+		}
+	}
 	else if (health == 0 && m_direction == Direction::East)
 	{
 		m_textureRectSize = { 57,49 };
 
-		if (frameDeath != crawlerDeathFrames)
+		if (crawlerDeathFrames != frameDeath)
 		{
 			frameDeath = crawlerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -235,7 +235,7 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 57,49 };
 
-		if (frameDeath != crawlerDeathFrames)
+		if (crawlerDeathFrames != frameDeath)
 		{
 			frameDeath = crawlerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -247,29 +247,29 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 31,52 };
 
-		if (frameIdle != crawlerIdleFrames)
-		{
-			frameIdle = crawlerIdleFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_crawlerIdleBack);
-		}
-	}
-	else if (m_idle && m_direction == Direction::South)
-	{
-		m_textureRectSize = { 31,44 };
-
-		if (frameIdle != crawlerIdleFrames)
+		if (crawlerIdleFrames != frameIdle)
 		{
 			frameIdle = crawlerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_crawlerIdleFront);
 		}
 	}
+	else if (m_idle && m_direction == Direction::South)
+	{
+		m_textureRectSize = { 31,44 };
+
+		if (crawlerIdleFrames != frameIdle)
+		{
+			frameIdle = crawlerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_crawlerIdleBack);
+		}
+	}
 	else if (m_idle && m_direction == Direction::East)
 	{
 		m_textureRectSize = { 48,46 };
 
-		if (frameIdle != crawlerIdleFrames)
+		if (crawlerIdleFrames != frameIdle)
 		{
 			frameIdle = crawlerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -281,7 +281,7 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 48,46 };
 
-		if (frameIdle != crawlerIdleFrames)
+		if (crawlerIdleFrames != frameIdle)
 		{
 			frameIdle = crawlerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -294,11 +294,11 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 31,56 };
 
-		if (frameWalk != crawlerWalkFrames)
+		if (crawlerWalkFrames != frameWalk)
 		{
 			frameWalk = crawlerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_crawlerWalkBack);
+			m_sprite.setTexture(m_crawlerWalkFront);
 		}
 	}
 	else if (m_direction == Direction::South)
@@ -309,14 +309,14 @@ void Crawler::animateSprite()
 		{
 			frameWalk = crawlerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_crawlerWalkFront);
+			m_sprite.setTexture(m_crawlerWalkBack);
 		}
 	}
 	else if (m_direction == Direction::East)
 	{
 		m_textureRectSize = { 68,58 };
 
-		if (frameWalk != crawlerWalkFrames)
+		if (crawlerWalkFrames != frameWalk)
 		{
 			frameWalk = crawlerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -328,7 +328,7 @@ void Crawler::animateSprite()
 	{
 		m_textureRectSize = { 68,58 };
 
-		if (frameWalk != crawlerWalkFrames)
+		if (crawlerWalkFrames != frameWalk)
 		{
 			frameWalk = crawlerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));

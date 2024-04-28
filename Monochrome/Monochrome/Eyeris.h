@@ -24,13 +24,12 @@ private:
 	// Cialan variables
 
 	// Kacie variables
-
 	void setUpTexture();
 
-	int coolDown = 0;
-	bool m_firing = false;
+	int coolDown = 0;//used to change the sprite
+	bool m_firing = false;//bool to see if eyeris is firing
 
-	sf::Texture m_eyerisShoot;
+	sf::Texture m_eyerisShoot;//texture for eyeris
 
 	// private member functions
 	void animate();

@@ -29,43 +29,42 @@ private:
 	void shoot();
 
 	// Kacie variables
-
 	void setUpTexture();
 
 	Direction m_direction = Direction::South;
-	bool m_teleport = false;
+	bool m_teleport = false;//bool to check if Blinker is teleporting
 
-	sf::Texture m_blinkerAttackModeBack;
-	sf::Texture m_blinkerAttackModeFront;
-	sf::Texture m_blinkerAttackModeSide;
+	sf::Texture m_blinkerAttackModeBack;//texture for blinker attack back
+	sf::Texture m_blinkerAttackModeFront;//texture for blinker attack front
+	sf::Texture m_blinkerAttackModeSide;//texture for blinker attack side
 
-	sf::Texture m_blinkerDeathBack;
-	sf::Texture m_blinkerDeathFront;
-	sf::Texture m_blinkerDeathSide;
+	sf::Texture m_blinkerDeathBack;//texture for blinker death back
+	sf::Texture m_blinkerDeathFront;//texture for blinker death front
+	sf::Texture m_blinkerDeathSide;//texture for blinker death side 
 
-	sf::Texture m_blinkerTeleportBack;
-	sf::Texture m_blinkerTeleportFront;
-	sf::Texture m_blinkerTeleportSide;
+	sf::Texture m_blinkerTeleportBack;//texture for blinker teleport back
+	sf::Texture m_blinkerTeleportFront;//texture for blinker teleport front
+	sf::Texture m_blinkerTeleportSide;//texture for blinker teleport side
 
-	sf::Texture m_blinkerIdleBack;
-	sf::Texture m_blinkerIdleFront;
-	sf::Texture m_blinkerIdleSide;
+	sf::Texture m_blinkerIdleBack;//texture for blinker idle back
+	sf::Texture m_blinkerIdleFront;//texture for blinker idle front
+	sf::Texture m_blinkerIdleSide;//texture for blinker idle side
 	
-	int blinkerIdleFrames = 0;
+	int blinkerIdleFrames = 0;//current frame
 	float blinkerIdleFramesCounter = 0.0f;
-	float blinkerIdleFramesIncrement = 0.3f;
+	float blinkerIdleFramesIncrement = 0.3f;//increments frame
 
-	int blinkerAttackFrames = 0;
+	int blinkerAttackFrames = 0;//current frame
 	float blinkerAttackFramesCounter = 0.0f;
-	float blinkerAttackFramesIncrement = 0.3f;
+	float blinkerAttackFramesIncrement = 0.3f;//increments frame
 
-	int blinkerTeleportFrames = 0;
+	int blinkerTeleportFrames = 0;//current frame
 	float blinkerTeleportFramesCounter = 0.0f;
-	float blinkerTeleportFramesIncrement = 0.3f;
+	float blinkerTeleportFramesIncrement = 0.3f;//increments frame
 
-	int blinkerDeathFrames = 0;
+	int blinkerDeathFrames = 0;//current frame
 	float blinkerDeathFramesCounter = 0.0f;
-	float blinkerDeathFramesIncrement = 0.3;
+	float blinkerDeathFramesIncrement = 0.3;//increments frame
 	
 	// private member functions
 	void animate();

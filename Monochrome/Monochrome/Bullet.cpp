@@ -8,6 +8,9 @@
 #include "Bullet.h"
 #include <iostream>
 
+/// <summary>
+/// loads textures for weapons and upgrades
+/// </summary>
 void Bullet::setUpWeaponTextures()
 {
 	if (!m_revolverTexture.loadFromFile("ASSETS\\IMAGES\\Weapons\\Revolver.png"))
@@ -70,7 +73,7 @@ void Bullet::setupSprite()
 	{
 		std::cout << "problem loading bullet.png";
 	}
-	//m_sprite.setTexture(m_bulletTexture);
+	m_bulletSprite.setTexture(m_bulletTexture);
 	m_sprite.setPosition(m_location);
 	m_sprite.setFillColor(sf::Color::Red);
 	m_sprite.setRadius(10);
@@ -102,6 +105,7 @@ void Bullet::prepareFire(sf::Vector2f t_target, sf::Vector2f t_entityPos)
 	m_location = t_entityPos;
 	m_sprite.setPosition(m_location);
 	m_orb.setPosition(m_location);
+	m_bulletSprite.setPosition(m_location);
 
 	if (currentWeapon == Weapon::Pipe || currentWeapon == Weapon::Pipe2)
 	{
@@ -179,6 +183,7 @@ void Bullet::fire(sf::Vector2f t_target, sf::Vector2f t_startPos)
 		m_location += m_velocity;
 		m_sprite.setPosition(m_location);
 		m_orb.setPosition(m_location);
+		m_bulletSprite.setPosition(m_location);
 	}
 
 	// boundaryCheck();
@@ -230,6 +235,7 @@ void Bullet::reset()
 	m_active = false;
 	m_sprite.setPosition(10000, 10000); // (10000, 10000);
 	m_orb.setPosition(10000.f, 10000.f);
+	m_bulletSprite.setPosition(10000.f, 10000);
 	m_flames.setPosition(10000, 10000);
 }
 
@@ -246,6 +252,7 @@ void Bullet::newWeapon(Weapon t_newWeapon)
 	case Weapon::Revolver:
 	case Weapon::Revolver2:
 		m_sprite.setScale(1, 1);
+		m_bulletSprite.setScale(1, 1);
 		m_damagePoints = 2;
 		frameLimit = 60;
 		m_healthLimit = 1;

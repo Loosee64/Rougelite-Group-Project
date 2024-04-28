@@ -42,13 +42,15 @@ class Bullet
 
 	//Kacie's variables
 	void setUpWeaponTextures();
-	sf::Texture m_bulletTexture;
-	sf::Texture m_revolverTexture;
-	sf::Texture m_shotgunTexture;
-	sf::Texture m_pipeTexture;
-	sf::Texture m_revolverUpgradeTexture;
-	sf::Texture m_shotgunUpgradeTexture;
-	sf::Texture m_pipeUpgradeTexture;
+	sf::Sprite getBulletSprite() { return m_bulletSprite; };
+	sf::Sprite m_bulletSprite;
+	sf::Texture m_bulletTexture;//texture for player bullet
+	sf::Texture m_revolverTexture;//texture for revolver
+	sf::Texture m_shotgunTexture;//texture for shotgun
+	sf::Texture m_pipeTexture;//texture for pipe
+	sf::Texture m_revolverUpgradeTexture;//texture for revolver upgrade
+	sf::Texture m_shotgunUpgradeTexture;//texture for shotgun upgrade
+	sf::Texture m_pipeUpgradeTexture;//texture for pipe upgrade 
 
 public:
 	Bullet();

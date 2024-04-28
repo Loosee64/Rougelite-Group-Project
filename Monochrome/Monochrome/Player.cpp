@@ -94,29 +94,29 @@ void Player::animationSprite(Direction t_direction)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameWalk != playerWalkFrames)
-		{
-			frameWalk = playerWalkFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_playerWalkBack);
-		}
-	}
-	else if (t_direction == Direction::North)
-	{
-		m_textureRectSize = { 32,48 };
-
-		if (frameWalk != playerWalkFrames)
+		if (playerWalkFrames != frameWalk)
 		{
 			frameWalk = playerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_playerWalkFront);
 		}
 	}
+	else if (t_direction == Direction::North)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (playerWalkFrames != frameWalk)
+		{
+			frameWalk = playerWalkFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerWalkBack);
+		}
+	}
 	else if (t_direction == Direction::East)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameWalk != playerWalkFrames)
+		if (playerWalkFrames != frameWalk)
 		{
 			frameWalk = playerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -128,7 +128,7 @@ void Player::animationSprite(Direction t_direction)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameWalk != playerWalkFrames)
+		if ( playerWalkFrames != frameWalk)
 		{
 			frameWalk = playerWalkFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameWalk * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -140,29 +140,29 @@ void Player::animationSprite(Direction t_direction)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameDeath != playerDeathFrames)
-		{
-			frameDeath = playerDeathFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_playerDeathBack);
-		}
-	}
-	else if (health == 0 && t_direction == Direction::South)
-	{
-		m_textureRectSize = { 32,48 };
-
-		if (frameDeath != playerDeathFrames)
+		if (playerDeathFrames != frameDeath)
 		{
 			frameDeath = playerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_playerDeathFront);
 		}
 	}
+	else if (health == 0 && t_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (playerDeathFrames != frameDeath)
+		{
+			frameDeath = playerDeathFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerDeathBack);
+		}
+	}
 	else if (health == 0 && t_direction == Direction::East)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameDeath != playerDeathFrames)
+		if (playerDeathFrames != frameDeath)
 		{
 			frameDeath = playerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -174,7 +174,7 @@ void Player::animationSprite(Direction t_direction)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameDeath != playerDeathFrames)
+		if (playerDeathFrames != frameDeath)
 		{
 			frameDeath = playerDeathFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameDeath * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -186,29 +186,29 @@ void Player::animationSprite(Direction t_direction)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameIdle != playerIdleFrames)
-		{
-			frameIdle = playerIdleFrames;
-			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
-			m_sprite.setTexture(m_playerIdleBack);
-		}
-	}
-	else if (m_idle && t_direction == Direction::South)
-	{
-		m_textureRectSize = { 32,48 };
-
-		if (frameIdle != playerIdleFrames)
+		if (playerIdleFrames != frameIdle)
 		{
 			frameIdle = playerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
 			m_sprite.setTexture(m_playerIdleFront);
 		}
 	}
+	else if (m_idle && t_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,48 };
+
+		if (playerIdleFrames != frameIdle)
+		{
+			frameIdle = playerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_playerIdleBack);
+		}
+	}
 	else if (m_idle && t_direction == Direction::East)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameIdle != playerIdleFrames)
+		if (playerIdleFrames != frameIdle)
 		{
 			frameIdle = playerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
@@ -220,7 +220,7 @@ void Player::animationSprite(Direction t_direction)
 	{
 		m_textureRectSize = { 32,48 };
 
-		if (frameIdle != playerIdleFrames)
+		if (playerIdleFrames != frameIdle)
 		{
 			frameIdle = playerIdleFrames;
 			m_sprite.setTextureRect(sf::IntRect(frameIdle * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));

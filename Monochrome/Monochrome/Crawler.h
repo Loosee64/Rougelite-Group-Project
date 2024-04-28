@@ -21,43 +21,42 @@ private:
 	// Cialan variables
 
 	// Kacie variables
-	
 	void setUpTextures();
 
 	Direction m_direction = Direction::South;
 	bool m_idle = true;
 
-	sf::Texture m_crawlerAttackBack;
-	sf::Texture m_crawlerAttackFront;
-	sf::Texture m_crawlerAttackSide;
+	sf::Texture m_crawlerAttackBack;//texture for crawler attack back
+	sf::Texture m_crawlerAttackFront;//texture for crawler attack front
+	sf::Texture m_crawlerAttackSide;//texture for crawler attack side
 
-	sf::Texture m_crawlerDeathBack;
-	sf::Texture m_crawlerDeathFront;
-	sf::Texture m_crawlerDeathSide;
+	sf::Texture m_crawlerDeathBack;//texture for crawler death back 
+	sf::Texture m_crawlerDeathFront;//texture for crawler death front
+	sf::Texture m_crawlerDeathSide;//texture for crawler death side
 
-	sf::Texture m_crawlerWalkBack;
-	sf::Texture m_crawlerWalkFront;
-	sf::Texture m_crawlerWalkSide;
+	sf::Texture m_crawlerWalkBack;//texture for crawler walk back
+	sf::Texture m_crawlerWalkFront;//texture for crawler walk front
+	sf::Texture m_crawlerWalkSide;//texture for crawler walk side
 
-	sf::Texture m_crawlerIdleBack;
-	sf::Texture m_crawlerIdleFront;
-	sf::Texture m_crawlerIdleSide;
+	sf::Texture m_crawlerIdleBack;//texture for crawler idle back
+	sf::Texture m_crawlerIdleFront;//texture for crawler idle front
+	sf::Texture m_crawlerIdleSide;//texture for crawler idle side
 
-	int crawlerIdleFrames = 0;
+	int crawlerIdleFrames = 0;//current frame
 	float crawlerIdleFramesCounter = 0.0f;
-	float crawlerIdleFramesIncrement = 0.3f;
+	float crawlerIdleFramesIncrement = 0.3f;//frame increment
 
-	int crawlerAttackFrames = 0;
+	int crawlerAttackFrames = 0;//current frame
 	float crawlerAttackFramesCounter = 0.0f;
-	float crawlerAttackFramesIncrement = 0.3f;
+	float crawlerAttackFramesIncrement = 0.3f;//frame increment
 
-	int crawlerWalkFrames = 0;
+	int crawlerWalkFrames = 0;//current frame
 	float crawlerWalkFramesCounter = 0.0f;
-	float crawlerWalkFramesIncrement = 0.3f;
+	float crawlerWalkFramesIncrement = 0.3f;//frame increment
 
-	int crawlerDeathFrames = 0;
+	int crawlerDeathFrames = 0;//current frame
 	float crawlerDeathFramesCounter = 0.0f;
-	float crawlerDeathFramesIncrement = 0.3;
+	float crawlerDeathFramesIncrement = 0.3;//frame increment
 
 	// private member functions
 	void animate();
