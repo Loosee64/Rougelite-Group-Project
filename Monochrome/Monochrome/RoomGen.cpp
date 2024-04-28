@@ -210,6 +210,9 @@ int RoomGen::getNumObj()
 
 /// <summary>
 /// Handles loop controller for rendering
+/// <para>type 1, blinker</para>
+/// <para>type 2, crawler</para>
+/// <para>type 3, eyeris</para>
 /// </summary>
 /// <param name="t_enemyType">Type of enemies in room</param>
 /// <returns>Number of enemies</returns>

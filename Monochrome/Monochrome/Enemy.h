@@ -22,8 +22,9 @@ public:
 	sf::Sprite getBody();
 	sf::FloatRect getHitBox();
 	sf::Vector2f getPosition();
-	void checkBounds(sf::FloatRect t_bullet);
+	bool checkBounds(sf::FloatRect t_bullet);
 	void setPlayerPos(sf::Vector2f t_pos);
+	void respawn();
 
 protected:
 	// Cialan variables
@@ -40,7 +41,7 @@ protected:
 	int health;
 	int max_health;
 
-	void respawn();
+
 
 private:
 

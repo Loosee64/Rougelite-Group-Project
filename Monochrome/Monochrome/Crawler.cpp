@@ -11,8 +11,7 @@
 /// </summary>
 Crawler::Crawler()
 {
-	m_texture.loadFromFile("ASSETS/IMAGES/Crawler.png");
-	m_sprite.setTexture(m_texture);
+	setUpTextures();
 	m_sprite.setOrigin(0.f, m_sprite.getGlobalBounds().height);
 	m_sprite.scale(2.f, 2.f);
 	respawn();
@@ -23,7 +22,6 @@ Crawler::Crawler()
 /// </summary>
 void Crawler::update()
 {
-	setUpTextures();
 	move();
 	animate();
 }

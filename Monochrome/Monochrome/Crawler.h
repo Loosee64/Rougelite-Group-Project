@@ -56,7 +56,11 @@ private:
 
 	int crawlerDeathFrames = 0;//current frame
 	float crawlerDeathFramesCounter = 0.0f;
+<<<<<<< HEAD
 	float crawlerDeathFramesIncrement = 0.3;//frame increment
+=======
+	float crawlerDeathFramesIncrement = 0.3f;
+>>>>>>> fcafe2704839a89b3ba6a628a0eaffb3237330ef
 
 	// private member functions
 	void animate();

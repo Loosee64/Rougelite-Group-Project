@@ -12,7 +12,8 @@
 /// </summary>
 Eyeris::Eyeris()
 {
-	m_texture.loadFromFile("ASSETS/IMAGES/Eye.png");
+	setUpTexture();
+	// m_texture.loadFromFile("ASSETS/IMAGES/Eye.png");
 	respawn();
 }
 
@@ -21,7 +22,7 @@ Eyeris::Eyeris()
 /// </summary>
 void Eyeris::update()
 {
-	setUpTexture();
+	
 	move();
 	animate();
 	beam();

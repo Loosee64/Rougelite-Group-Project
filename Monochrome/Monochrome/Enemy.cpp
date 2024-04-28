@@ -36,11 +36,14 @@ sf::Vector2f Enemy::getPosition()
 /// Called from blinker / child enemy objects.
 /// </summary>
 /// <param name="t_bullet"></param>
-void Enemy::checkBounds(sf::FloatRect t_bullet)
+/// <returns>true if enemy was hit, false otherwise</returns>
+bool Enemy::checkBounds(sf::FloatRect t_bullet)
 {
     if (getHitBox().intersects(t_bullet)) {
         damage();
+        return true;
     }
+    return false;
 }
 
 void Enemy::setPlayerPos(sf::Vector2f t_pos)

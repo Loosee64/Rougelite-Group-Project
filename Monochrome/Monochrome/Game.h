@@ -22,6 +22,8 @@
 #include "Bullet.h"
 #include "Blinker.h"
 #include "Crawler.h"
+#include "Eyeris.h"
+#include "Giant.h"
 #include "UpgradeStation.h"
 
 // Includes for state classes, with preface 'St
@@ -40,7 +42,6 @@ public:
 	// void processEventsTempKeys(sf::Event t_event);
 	sf::View getCamera();
 	void render();
-	
 
 	void setupGame(sf::RectangleShape t_loading);
 	
@@ -58,6 +59,10 @@ private:
 	Blinker blinker; // temp enemy object
 	Crawler crawler; // temp enemy object
 	// UpgradeStation upStation; 
+	Blinker blinkers[7];
+	Crawler crawlers[5];
+	Eyeris eyes[3];
+	Giant boss;
 	sf::RenderWindow m_window; // main SFML window
 
 	// static GameState s_gameStateCur; // Used to branch overall game behavior.
@@ -75,6 +80,9 @@ private:
 
 	void renderDoors();
 	void updateCamera(sf::Vector2f t_playerPos);
+	void updateEnemies();
+	void renderEnemies();
+	void spawnEnemies();
 	void moveRoom();
 	void moveDoors();
 	void checkCollisions();
