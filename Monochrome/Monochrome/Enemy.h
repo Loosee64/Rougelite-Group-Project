@@ -9,6 +9,7 @@
 
 #include <SFML/Graphics.hpp>
 #include "Globals.h"
+#include <iostream>
 
 /// <summary>
 /// Parent class for game Enemies
@@ -26,7 +27,8 @@ protected:
 	// Cialan variables
 
 	// Kacie variables
-	
+	sf::Vector2i m_textureRectSize;
+
 	// access for enemy types
 	sf::Sprite m_sprite;
 	sf::Texture m_texture;
