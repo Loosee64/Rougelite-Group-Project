@@ -18,11 +18,13 @@ Blinker::Blinker()
 	m_sprite.setPosition(m_location);
 	health = 2;
 	max_health = 2;
+	m_teleport = false;
 	respawn();
 }
 
 void Blinker::update()
 {
+	setUpTexture();
 	animate();
 	move();
 }
@@ -45,6 +47,93 @@ void Blinker::animate()
 
 void Blinker::animateSprite()
 {
+	int frame = 0;
+	
+	blinkerIdleFramesCounter += blinkerIdleFramesIncrement;
+	frame = static_cast<int>(blinkerIdleFramesCounter);
+
+	if (m_passive && m_direction == Direction::South)
+	{
+		m_textureRectSize = { 32,32 };
+
+		if (frame != blinkerIdleFrames)
+		{
+			frame = blinkerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerIdleBack);
+		}
+		
+	}
+	else if (m_passive && m_direction == Direction::North)
+	{
+		m_textureRectSize = { 32,32 };
+
+		if (frame != blinkerIdleFrames)
+		{
+			frame = blinkerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerIdleFront);
+		}
+	}
+	else if (m_passive && m_direction == Direction::East)
+	{
+		m_textureRectSize = { 32,32 };
+
+		if (frame != blinkerIdleFrames)
+		{
+			frame = blinkerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerIdleSide);
+			m_sprite.scale(-1, -1);
+		}
+	}
+	else if (m_passive && m_direction == Direction::West)
+	{
+		m_textureRectSize = { 32,32 };
+
+		if (frame != blinkerIdleFrames)
+		{
+			frame = blinkerIdleFrames;
+			m_sprite.setTextureRect(sf::IntRect(frame * m_textureRectSize.x, 0, m_textureRectSize.x, m_textureRectSize.y));
+			m_sprite.setTexture(m_blinkerIdleSide);
+		}
+	}
+
+
+	if (!m_passive && m_direction == Direction::South)
+	{
+
+	}
+	else if (!m_passive && m_direction == Direction::North)
+	{
+
+	}
+	else if (!m_passive && m_direction == Direction::East)
+	{
+
+	}
+	else if (!m_passive && m_direction == Direction::West)
+	{
+
+	}
+
+
+	if (health == 0 && m_direction == Direction::North)
+	{
+
+	}
+	else if (health == 0 && m_direction == Direction::South)
+	{
+
+	}
+	else if (health == 0 && m_direction == Direction::East)
+	{
+
+	}
+	else if (health == 0 && m_direction == Direction::West)
+	{
+
+	}
 }
 
 void Blinker::animateTransform()
@@ -70,6 +159,81 @@ void Blinker::move()
 	if (m_passive) {
 		movePassive();
 	}
+}
+
+void Blinker::setUpTexture()
+{
+	if (!m_blinkerAttackModeBack.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerAttackModeBack.png"))
+	{
+		std::cout << "Problem loading attack mode back";
+	}
+	m_blinkerAttackModeBack.setRepeated(true);
+
+	if (!m_blinkerAttackModeFront.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerAttackModeFront.png"))
+	{
+		std::cout << "Problem loading attack mode front";
+	}
+	m_blinkerAttackModeFront.setRepeated(true);
+
+	if (!m_blinkerAttackModeSide.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerAttackModeSide.png"))
+	{
+		std::cout << "Problem loading attack mode side";
+	}
+	m_blinkerAttackModeSide.setRepeated(true);
+
+	if (!m_blinkerDeathBack.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerDeathBack.png"))
+	{
+		std::cout << "Problem loading death back";
+	}
+	m_blinkerDeathBack.setRepeated(true);
+
+	if (!m_blinkerDeathFront.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerDeathFront.png"))
+	{
+		std::cout << "Problem loading death front";
+	}
+	m_blinkerDeathFront.setRepeated(true);
+
+	if (!m_blinkerDeathSide.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerDeathSide.png"))
+	{
+		std::cout << "Problem loading death Side";
+	}
+	m_blinkerDeathSide.setRepeated(true);
+
+	if (!m_blinkerTeleportBack.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerTeleportBack.png"))
+	{
+		std::cout << "Problem loading teleport back";
+	}
+	m_blinkerTeleportBack.setRepeated(true);
+
+	if (!m_blinkerTeleportFront.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerTeleportFront.png"))
+	{
+		std::cout << "Problem loading teleport front";
+	}
+	m_blinkerTeleportFront.setRepeated(true);
+	
+	if (!m_blinkerTeleportSide.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerTeleportSide.png"))
+	{
+		std::cout << "Problem loading teleport side";
+	}
+	m_blinkerTeleportFront.setRepeated(true);
+
+	if (!m_blinkerIdleBack.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerIdleBack.png"))
+	{
+		std::cout << "Problem loading idle back";
+	}
+	m_blinkerIdleBack.setRepeated(true);
+
+	if (!m_blinkerIdleFront.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerIdleFront.png"))
+	{
+		std::cout << "Problem loading idle front";
+	}
+	m_blinkerIdleFront.setRepeated(true);
+
+	if (!m_blinkerIdleSide.loadFromFile("ASSETS\\IMAGES\\Animations Blinker\\BlinkerIdleSide.png"))
+	{
+		std::cout << "Problem loading idle side";
+	}
+	m_blinkerIdleSide.setRepeated(true);
 }
 
 void Blinker::movePassive()

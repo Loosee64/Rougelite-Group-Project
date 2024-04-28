@@ -2,6 +2,7 @@
 /// Blinker class declaration
 /// parent: Enemy
 /// @author Cialan Patterson (C00297034)
+/// 'author Kacie Franklin (C00299407)
 /// </summary>
 #pragma once
 #include "Enemy.h"
@@ -28,6 +29,45 @@ private:
 	void shoot();
 
 	// Kacie variables
+
+	void setUpTexture();
+
+	Direction m_direction = Direction::South;
+	bool m_teleport = false;
+
+	sf::Texture m_blinkerAttackModeBack;
+	sf::Texture m_blinkerAttackModeFront;
+	sf::Texture m_blinkerAttackModeSide;
+
+	sf::Texture m_blinkerDeathBack;
+	sf::Texture m_blinkerDeathFront;
+	sf::Texture m_blinkerDeathSide;
+
+	sf::Texture m_blinkerTeleportBack;
+	sf::Texture m_blinkerTeleportFront;
+	sf::Texture m_blinkerTeleportSide;
+
+	sf::Texture m_blinkerIdleBack;
+	sf::Texture m_blinkerIdleFront;
+	sf::Texture m_blinkerIdleSide;
+	//const int IDLE_FRAMES_SIDE;
+	//const int IDLE_FRAMES_BACK;
+	//const int IDLE_FRAMES_FRONT;
+	int blinkerIdleFrames = 0;
+	float blinkerIdleFramesCounter = 0.0f;
+	float blinkerIdleFramesIncrement = 0.3f;
+
+	int blinkerAttackFrames = 0;
+	float blinkerAttackFramesCounter = 0.0f;
+	float blinkerAttackFramesIncrement = 0.3f;
+
+	int blinkerTeleportFrames = 0;
+	float blinkerTeleportFramesCounter = 0.0f;
+	float blinkerTeleportFramesIncrement = 0.3f;
+
+	int blinkerDeathFrames = 0;
+	float blinkerDeathFramesCounter = 0.0f;
+	float blinkerDeathFramesIncrement = 0.3;
 	
 	// private member functions
 	void animate();
